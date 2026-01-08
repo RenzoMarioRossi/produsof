@@ -1,0 +1,42 @@
+2023-02-13 09:10:36  :  Begin Analysis
+2023-02-13 09:10:36  :  C:\Users\Microsoft\AppData\Roaming\IObit\Advanced SystemCare\Main.ini
+2023-02-13 09:10:36  :  getdrivetype: A:\  1
+2023-02-13 09:10:36  :  getdrivetype: B:\  1
+2023-02-13 09:10:36  :  getdrivetype: C:\  3
+2023-02-13 09:10:36  :  getdrivetype: D:\  5
+2023-02-13 09:10:36  :  getdrivetype: E:\  1
+2023-02-13 09:10:36  :  getdrivetype: F:\  1
+2023-02-13 09:10:36  :  getdrivetype: G:\  1
+2023-02-13 09:10:36  :  getdrivetype: H:\  1
+2023-02-13 09:10:36  :  getdrivetype: I:\  1
+2023-02-13 09:10:36  :  getdrivetype: J:\  1
+2023-02-13 09:10:36  :  getdrivetype: K:\  1
+2023-02-13 09:10:36  :  getdrivetype: L:\  1
+2023-02-13 09:10:36  :  getdrivetype: M:\  1
+2023-02-13 09:10:36  :  getdrivetype: N:\  1
+2023-02-13 09:10:36  :  getdrivetype: O:\  1
+2023-02-13 09:10:36  :  getdrivetype: P:\  1
+2023-02-13 09:10:36  :  getdrivetype: Q:\  1
+2023-02-13 09:10:36  :  getdrivetype: R:\  1
+2023-02-13 09:10:36  :  getdrivetype: S:\  1
+2023-02-13 09:10:36  :  getdrivetype: T:\  1
+2023-02-13 09:10:36  :  getdrivetype: U:\  1
+2023-02-13 09:10:36  :  getdrivetype: V:\  1
+2023-02-13 09:10:36  :  getdrivetype: W:\  1
+2023-02-13 09:10:36  :  getdrivetype: X:\  1
+2023-02-13 09:10:36  :  getdrivetype: Y:\  1
+2023-02-13 09:10:36  :  getdrivetype: Z:\  1
+2023-02-13 09:10:36  :  not AIsDeepDateOn
+2023-02-13 09:10:36  :  C:\Windows\System32\config\SOFTWARE     Size: 86769664
+2023-02-13 09:10:39  :  C:\Windows\System32\config\SOFTWARE.oldfile     Size: 86568960
+2023-02-13 09:10:39  :  C:\Windows\System32\config\DEFAULT     Size: 524288
+2023-02-13 09:10:40  :  C:\Windows\System32\config\DEFAULT.oldfile     Size: 372736
+2023-02-13 09:10:40  :  C:\Windows\System32\config\SECURITY     Size: 32768
+2023-02-13 09:10:40  :  C:\Windows\System32\config\SECURITY.oldfile     Size: 32768
+2023-02-13 09:10:40  :  C:\Windows\System32\config\SAM     Size: 65536
+2023-02-13 09:10:40  :  C:\Windows\System32\config\SAM.oldfile     Size: 40960
+2023-02-13 09:10:40  :  C:\Users\Microsoft\AppData\Local\Microsoft\Windows\UsrClass.dat     Size: 4194304
+2023-02-13 09:10:40  :  C:\Users\Microsoft\AppData\Local\Microsoft\Windows\UsrClass.dat.oldfile     Size: 4153344
+2023-02-13 09:10:40  :  C:\Windows\System32\config\DRIVERS     Size: 5586944
+2023-02-13 09:10:40  :  C:\Windows\System32\config\DRIVERS.oldfile     Size: 5586944
+2023-02-13 09:10:40  :  SaveKey Finish!

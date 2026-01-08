@@ -1,0 +1,1332 @@
+
+;=============================================================================
+;
+; Copyright (c) Intel Corporation (2012).
+;
+; INTEL MAKES NO WARRANTY OF ANY KIND REGARDING THE CODE.  THIS CODE IS
+; LICENSED ON AN "AS IS" BASIS AND INTEL WILL NOT PROVIDE ANY SUPPORT,
+; ASSISTANCE, INSTALLATION, TRAINING OR OTHER SERVICES.  INTEL DOES NOT
+; PROVIDE ANY UPDATES, ENHANCEMENTS OR EXTENSIONS.  INTEL SPECIFICALLY
+; DISCLAIMS ANY WARRANTY OF MERCHANTABILITY, NONINFRINGEMENT, FITNESS FOR ANY
+; PARTICULAR PURPOSE, OR ANY OTHER WARRANTY.  Intel disclaims all liability,
+; including liability for infringement of any proprietary rights, relating to
+; use of the code. No license, express or implied, by estoppel or otherwise,
+; to any intellectual property rights is granted herein.
+;
+;=============================================================================
+
+; Installation inf for the Intel Corporation graphics adapter.
+
+[Version]
+Signature="$WINDOWS NT$"
+Provider=%Intel%
+ClassGUID={4D36E968-E325-11CE-BFC1-08002BE10318}
+Class=Display
+DriverVer=03/11/2013,8.15.10.2702
+CatalogFile=igdlh.cat
+
+[DestinationDirs]
+DefaultDestDir      = 11  ; system32
+igfx.Miniport       = 12  ; drivers
+igfx.UserMode       = 11  ; system32
+MedKrnG500.Copy     = 11  ; system32
+MedKrnG500.Copy32   = 10, SysWow64
+MedKrnG575.Copy     = 11  ; system32
+MedKrnG575.Copy32   = 10, SysWow64
+igfx.UMWow          = 10, SysWow64
+
+[SignatureAttributes]
+igdumd32.dll=SignatureAttributes.PETrust
+igdumd64.dll=SignatureAttributes.PETrust
+igd10umd32.dll=SignatureAttributes.PETrust
+igd10umd64.dll=SignatureAttributes.PETrust
+
+
+[SignatureAttributes.PETrust]
+PETrust=true
+
+;
+; Driver information
+;
+
+[Manufacturer]
+%Intel%   = Intel.Mfg,NTamd64...1
+
+[Intel.Mfg.NTamd64...1]
+%iCNTG0% = iCNT0, PCI\VEN_8086&DEV_2A42
+%iCNTG1% = iCNT1, PCI\VEN_8086&DEV_2A43
+%iEGLG0% = iEGL0, PCI\VEN_8086&DEV_2E02
+%iEGLG1% = iEGL1, PCI\VEN_8086&DEV_2E03
+%iEGLQ4G0%  = iEGL0, PCI\VEN_8086&DEV_2E12
+%iEGLQ4G1%  = iEGL1, PCI\VEN_8086&DEV_2E13
+%iEGLG4G0%  = iEGL0, PCI\VEN_8086&DEV_2E22
+%iEGLG4G1%  = iEGL1, PCI\VEN_8086&DEV_2E23
+%iEGLGVG0%  = iEGL0, PCI\VEN_8086&DEV_2E32
+%iEGLGVG1%  = iEGL1, PCI\VEN_8086&DEV_2E33
+%iEGLGB0%  = iEGL0, PCI\VEN_8086&DEV_2E42
+%iEGLGB1%  = iEGL1, PCI\VEN_8086&DEV_2E43
+%iEGLGBU0%  = iEGL0, PCI\VEN_8086&DEV_2E92
+%iEGLGBU1%  = iEGL1, PCI\VEN_8086&DEV_2E93
+
+;
+; General installation section
+;
+
+[iCNT0]
+FeatureScore=EC
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, MedKrnG500.Copy, MedKrnG500.Copy32, Opm.Copy, igfx.UMWow
+AddReg = igfx_SoftwareDX10Settings
+AddReg = igfx_SoftwareCommonSettings
+DelReg  = igfx_RemoveDeviceSettings
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+AddReg = OEMStaticMode_AddSwSettings
+DelReg  = OEMStaticMode_DelSwSettings
+AddReg = HotPlug_AddSwSettings
+DelReg  = HotPlug_DelSwSettings
+AddReg = General_AddSwSettings
+DelReg  = General_DelSwSettings
+AddReg = Underscan_AddSwSettings
+DelReg  = Underscan_DelSwSettings
+AddReg = PwrCons_Cantiga_AddSwSettings
+DelReg  = PwrCons_Cantiga_DelSwSettings
+AddReg = PwrCons_DPS_AddSwSettings
+DelReg  = PwrCons_DPS_DelSwSettings
+AddReg = SDVOHDMI_VSI_AddSwSettings
+DelReg  = SDVOHDMI_VSI_DelSwSettings
+AddReg = NonEDIDMode_AddSwSettings
+DelReg  = NonEDIDMode_DelSwSettings
+AddReg = DynamicScaling_AddSwSettings
+DelReg  = DynamicScaling_DelSwSettings
+AddReg = Enable3DContexts_CNTEGL_AddSwSettings
+DelReg  = Enable3DContexts_CNTEGL_DelSwSettings
+AddReg = CRTHotPlugDefaultVrefVoltage_AddSwSettings
+DelReg  = CRTHotPlugDefaultVrefVoltage_DelSwSettings
+AddReg = MediaSrcMode_AddSwSettings
+DelReg  = MediaSrcMode_DelSwSettings
+AddReg = MediaScaling_AddSwSettings
+DelReg  = MediaScaling_DelSwSettings
+AddReg = HDMICEATimings_AddSwSettings
+DelReg  = HDMICEATimings_DelSwSettings
+AddReg = SdvoDdcEdidRead_AddSwSettings
+DelReg  = SdvoDdcEdidRead_DelSwSettings
+AddReg = PipeOptimization_AddSwSettings
+DelReg  = PipeOptimization_DelSwSettings
+AddReg = AsyncFlips_AddSwSettings
+DelReg  = AsyncFlips_DelSwSettings
+AddReg = DelayedDetectionForDP_AddSwSettings
+DelReg  = DelayedDetectionForDP_DelSwSettings
+AddReg = DelayedDetectionForHDMI_AddSwSettings
+DelReg  = DelayedDetectionForHDMI_DelSwSettings
+AddReg = EnableInterlacedModeRemoval_AddSwSettings
+DelReg  = EnableInterlacedModeRemoval_DelSwSettings
+AddReg = ForceBorderForMAR_AddSwSettings
+DelReg  = ForceBorderForMAR_DelSwSettings
+AddReg = IntLVDSSwing_AddSwSettings
+DelReg  = IntLVDSSwing_DelSwSettings
+AddReg = INFHotPlug_AddSwSettings
+DelReg  = INFHotPlug_DelSwSettings
+AddReg = INFVBTOverride_AddSwSettings
+DelReg  = INFVBTOverride_DelSwSettings
+AddReg = CRTScaler_AddSwSettings
+DelReg  = CRTScaler_DelSwSettings
+AddReg = IncFixedSegWA_AddSwSettings
+DelReg  = IncFixedSegWA_DelSwSettings
+AddReg = igfx_TPV_AddSwSettings
+DelReg  = igfx_TPV_DelSwSettings
+AddReg = RedBlankingPnl_AddSwSettings
+DelReg  = RedBlankingPnl_DelSwSettings
+AddReg = PNM_AddSwSettings
+DelReg  = PNM_DelSwSettings
+AddReg = BitBashingSupport_AddSwSettings
+DelReg  = BitBashingSupport_DelSwSettings
+AddReg = BitBashingForHDCP_AddSwSettings
+DelReg  = BitBashingForHDCP_DelSwSettings
+AddReg = PanelFitterOnDP_AddSwSettings
+DelReg  = PanelFitterOnDP_DelSwSettings
+AddReg = UseEDIDTimingForCRTClone_AddSwSettings
+DelReg  = UseEDIDTimingForCRTClone_DelSwSettings
+AddReg = MediaRefreshRateMode_AddSwSettings
+DelReg  = MediaRefreshRateMode_DelSwSettings
+AddReg = CompensationsForDVI_AddSwSettings
+DelReg = CompensationsForDVI_DelSwSettings
+AddReg = DisableCommonUserInterface_AddSwSettings
+DelReg = DisableCommonUserInterface_DelSwSettings
+
+[iCNT0.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iCNT1]
+FeatureScore=EC
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, MedKrnG500.Copy, MedKrnG500.Copy32, Opm.Copy, igfx.UMWow
+AddReg = igfx_SoftwareDX10Settings
+AddReg = igfx_SoftwareCommonSettings
+DelReg  = igfx_RemoveDeviceSettings
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+AddReg = OEMStaticMode_AddSwSettings
+DelReg  = OEMStaticMode_DelSwSettings
+AddReg = HotPlug_AddSwSettings
+DelReg  = HotPlug_DelSwSettings
+AddReg = General_AddSwSettings
+DelReg  = General_DelSwSettings
+AddReg = Underscan_AddSwSettings
+DelReg  = Underscan_DelSwSettings
+AddReg = PwrCons_Cantiga_AddSwSettings
+DelReg  = PwrCons_Cantiga_DelSwSettings
+AddReg = PwrCons_DPS_AddSwSettings
+DelReg  = PwrCons_DPS_DelSwSettings
+AddReg = SDVOHDMI_VSI_AddSwSettings
+DelReg  = SDVOHDMI_VSI_DelSwSettings
+AddReg = NonEDIDMode_AddSwSettings
+DelReg  = NonEDIDMode_DelSwSettings
+AddReg = DynamicScaling_AddSwSettings
+DelReg  = DynamicScaling_DelSwSettings
+AddReg = Enable3DContexts_CNTEGL_AddSwSettings
+DelReg  = Enable3DContexts_CNTEGL_DelSwSettings
+AddReg = CRTHotPlugDefaultVrefVoltage_AddSwSettings
+DelReg  = CRTHotPlugDefaultVrefVoltage_DelSwSettings
+AddReg = MediaSrcMode_AddSwSettings
+DelReg  = MediaSrcMode_DelSwSettings
+AddReg = MediaScaling_AddSwSettings
+DelReg  = MediaScaling_DelSwSettings
+AddReg = HDMICEATimings_AddSwSettings
+DelReg  = HDMICEATimings_DelSwSettings
+AddReg = SdvoDdcEdidRead_AddSwSettings
+DelReg  = SdvoDdcEdidRead_DelSwSettings
+AddReg = PipeOptimization_AddSwSettings
+DelReg  = PipeOptimization_DelSwSettings
+AddReg = AsyncFlips_AddSwSettings
+DelReg  = AsyncFlips_DelSwSettings
+AddReg = DelayedDetectionForDP_AddSwSettings
+DelReg  = DelayedDetectionForDP_DelSwSettings
+AddReg = DelayedDetectionForHDMI_AddSwSettings
+DelReg  = DelayedDetectionForHDMI_DelSwSettings
+AddReg = EnableInterlacedModeRemoval_AddSwSettings
+DelReg  = EnableInterlacedModeRemoval_DelSwSettings
+AddReg = ForceBorderForMAR_AddSwSettings
+DelReg  = ForceBorderForMAR_DelSwSettings
+AddReg = IntLVDSSwing_AddSwSettings
+DelReg  = IntLVDSSwing_DelSwSettings
+AddReg = INFHotPlug_AddSwSettings
+DelReg  = INFHotPlug_DelSwSettings
+AddReg = INFVBTOverride_AddSwSettings
+DelReg  = INFVBTOverride_DelSwSettings
+AddReg = CRTScaler_AddSwSettings
+DelReg  = CRTScaler_DelSwSettings
+AddReg = IncFixedSegWA_AddSwSettings
+DelReg  = IncFixedSegWA_DelSwSettings
+AddReg = igfx_TPV_AddSwSettings
+DelReg  = igfx_TPV_DelSwSettings
+AddReg = RedBlankingPnl_AddSwSettings
+DelReg  = RedBlankingPnl_DelSwSettings
+AddReg = PNM_AddSwSettings
+DelReg  = PNM_DelSwSettings
+AddReg = BitBashingSupport_AddSwSettings
+DelReg  = BitBashingSupport_DelSwSettings
+AddReg = BitBashingForHDCP_AddSwSettings
+DelReg  = BitBashingForHDCP_DelSwSettings
+AddReg = PanelFitterOnDP_AddSwSettings
+DelReg  = PanelFitterOnDP_DelSwSettings
+AddReg = UseEDIDTimingForCRTClone_AddSwSettings
+DelReg  = UseEDIDTimingForCRTClone_DelSwSettings
+AddReg = MediaRefreshRateMode_AddSwSettings
+DelReg  = MediaRefreshRateMode_DelSwSettings
+AddReg = CompensationsForDVI_AddSwSettings
+DelReg = CompensationsForDVI_DelSwSettings
+AddReg = DisableCommonUserInterface_AddSwSettings
+DelReg = DisableCommonUserInterface_DelSwSettings
+
+[iEGL0]
+FeatureScore=EC
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, MedKrnG500.Copy, MedKrnG500.Copy32, Opm.Copy, igfx.UMWow
+AddReg =  igfx_SoftwareDX10Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =   igfx_RemoveDeviceSettings
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+AddReg =  OEMStaticMode_AddSwSettings
+DelReg  =  OEMStaticMode_DelSwSettings
+AddReg =  HotPlug_AddSwSettings
+DelReg  =  HotPlug_DelSwSettings
+AddReg =  Underscan_AddSwSettings
+DelReg  =  Underscan_DelSwSettings
+AddReg =  SDVOHDMI_VSI_AddSwSettings
+DelReg  =  SDVOHDMI_VSI_DelSwSettings
+AddReg =  NonEDIDMode_AddSwSettings
+DelReg  =  NonEDIDMode_DelSwSettings
+AddReg =  DynamicScaling_AddSwSettings
+DelReg  =  DynamicScaling_DelSwSettings
+AddReg =  Enable3DContexts_CNTEGL_AddSwSettings
+DelReg  =  Enable3DContexts_CNTEGL_DelSwSettings
+AddReg =  CRTHotPlugDefaultVrefVoltage_AddSwSettings
+DelReg  =  CRTHotPlugDefaultVrefVoltage_DelSwSettings
+AddReg =  MediaSrcMode_AddSwSettings
+DelReg  =  MediaSrcMode_DelSwSettings
+AddReg =  MediaScaling_AddSwSettings
+DelReg  =  MediaScaling_DelSwSettings
+AddReg =  HDMICEATimings_AddSwSettings
+DelReg  =  HDMICEATimings_DelSwSettings
+AddReg =  SdvoDdcEdidRead_AddSwSettings
+DelReg  =  SdvoDdcEdidRead_DelSwSettings
+AddReg =  PipeOptimization_AddSwSettings
+DelReg  =  PipeOptimization_DelSwSettings
+AddReg =  AsyncFlips_AddSwSettings
+DelReg  =  AsyncFlips_DelSwSettings
+AddReg = DelayedDetectionForDP_AddSwSettings
+DelReg  = DelayedDetectionForDP_DelSwSettings
+AddReg = DelayedDetectionForHDMI_AddSwSettings
+DelReg  = DelayedDetectionForHDMI_DelSwSettings
+AddReg =  EnableInterlacedModeRemoval_AddSwSettings
+DelReg  =  EnableInterlacedModeRemoval_DelSwSettings
+AddReg =  ForceBorderForMAR_AddSwSettings
+DelReg  =  ForceBorderForMAR_DelSwSettings
+AddReg =  CRTScaler_AddSwSettings
+DelReg  =  CRTScaler_DelSwSettings
+AddReg =  IncFixedSegWA_AddSwSettings
+DelReg  =  IncFixedSegWA_DelSwSettings
+AddReg = igfx_TPV_AddSwSettings
+DelReg  = igfx_TPV_DelSwSettings
+AddReg =  BitBashingSupport_AddSwSettings
+DelReg  =  BitBashingSupport_DelSwSettings
+AddReg =  BitBashingForHDCP_AddSwSettings
+DelReg  =  BitBashingForHDCP_DelSwSettings
+AddReg =  PanelFitterOnDP_AddSwSettings
+DelReg  =  PanelFitterOnDP_DelSwSettings
+AddReg =  InternalScaler_AddSwSettings
+DelReg  =  InternalScaler_DelSwSettings
+AddReg =  UseEDIDTimingForCRTClone_AddSwSettings
+DelReg  =  UseEDIDTimingForCRTClone_DelSwSettings 
+AddReg = MediaRefreshRateMode_AddSwSettings
+DelReg  = MediaRefreshRateMode_DelSwSettings
+AddReg = CompensationsForDVI_AddSwSettings
+DelReg = CompensationsForDVI_DelSwSettings
+AddReg = DisableCommonUserInterface_AddSwSettings
+DelReg = DisableCommonUserInterface_DelSwSettings
+
+[iEGL1]
+FeatureScore=EC
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, MedKrnG500.Copy, MedKrnG500.Copy32, Opm.Copy, igfx.UMWow
+AddReg =  igfx_SoftwareDX10Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =   igfx_RemoveDeviceSettings
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+AddReg =  OEMStaticMode_AddSwSettings
+DelReg  =  OEMStaticMode_DelSwSettings
+AddReg =  HotPlug_AddSwSettings
+DelReg  =  HotPlug_DelSwSettings
+AddReg =  Underscan_AddSwSettings
+DelReg  =  Underscan_DelSwSettings
+AddReg =  SDVOHDMI_VSI_AddSwSettings
+DelReg  =  SDVOHDMI_VSI_DelSwSettings
+AddReg =  NonEDIDMode_AddSwSettings
+DelReg  =  NonEDIDMode_DelSwSettings
+AddReg =  DynamicScaling_AddSwSettings
+DelReg  =  DynamicScaling_DelSwSettings
+AddReg =  Enable3DContexts_CNTEGL_AddSwSettings
+DelReg  =  Enable3DContexts_CNTEGL_DelSwSettings
+AddReg =  CRTHotPlugDefaultVrefVoltage_AddSwSettings
+DelReg  =  CRTHotPlugDefaultVrefVoltage_DelSwSettings
+AddReg =  MediaSrcMode_AddSwSettings
+DelReg  =  MediaSrcMode_DelSwSettings
+AddReg =  MediaScaling_AddSwSettings
+DelReg  =  MediaScaling_DelSwSettings
+AddReg =  HDMICEATimings_AddSwSettings
+DelReg  =  HDMICEATimings_DelSwSettings
+AddReg =  SdvoDdcEdidRead_AddSwSettings
+DelReg  =  SdvoDdcEdidRead_DelSwSettings
+AddReg =  PipeOptimization_AddSwSettings
+DelReg  =  PipeOptimization_DelSwSettings
+AddReg =  AsyncFlips_AddSwSettings
+DelReg  =  AsyncFlips_DelSwSettings
+AddReg = DelayedDetectionForDP_AddSwSettings
+DelReg  = DelayedDetectionForDP_DelSwSettings
+AddReg = DelayedDetectionForHDMI_AddSwSettings
+DelReg  = DelayedDetectionForHDMI_DelSwSettings
+AddReg =  EnableInterlacedModeRemoval_AddSwSettings
+DelReg  =  EnableInterlacedModeRemoval_DelSwSettings
+AddReg =  ForceBorderForMAR_AddSwSettings
+DelReg  =  ForceBorderForMAR_DelSwSettings
+AddReg =  CRTScaler_AddSwSettings
+DelReg  =  CRTScaler_DelSwSettings
+AddReg =  IncFixedSegWA_AddSwSettings
+DelReg  =  IncFixedSegWA_DelSwSettings
+AddReg = igfx_TPV_AddSwSettings
+DelReg  = igfx_TPV_DelSwSettings
+AddReg =  BitBashingSupport_AddSwSettings
+DelReg  =  BitBashingSupport_DelSwSettings
+AddReg =  BitBashingForHDCP_AddSwSettings
+DelReg  =  BitBashingForHDCP_DelSwSettings
+AddReg =  PanelFitterOnDP_AddSwSettings
+DelReg  =  PanelFitterOnDP_DelSwSettings
+AddReg =  InternalScaler_AddSwSettings
+DelReg  =  InternalScaler_DelSwSettings
+AddReg =  UseEDIDTimingForCRTClone_AddSwSettings
+DelReg  =  UseEDIDTimingForCRTClone_DelSwSettings 
+AddReg = MediaRefreshRateMode_AddSwSettings
+DelReg  = MediaRefreshRateMode_DelSwSettings
+AddReg = CompensationsForDVI_AddSwSettings
+DelReg = CompensationsForDVI_DelSwSettings
+AddReg = DisableCommonUserInterface_AddSwSettings
+DelReg = DisableCommonUserInterface_DelSwSettings
+
+[iEGL0.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iILKM0]
+FeatureScore=EC
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, MedKrnG575.Copy, MedKrnG575.Copy32, Opm.Copy, igfx.UMWow
+AddReg = igfx_SoftwareDX10Settings
+AddReg = igfx_SoftwareCommonSettings
+DelReg  = igfx_RemoveDeviceSettings
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+AddReg = OEMStaticMode_AddSwSettings
+DelReg  = OEMStaticMode_DelSwSettings
+AddReg = HotPlug_AddSwSettings
+DelReg  = HotPlug_DelSwSettings
+AddReg = General_AddSwSettings
+DelReg  = General_DelSwSettings
+AddReg = Underscan_AddSwSettings
+DelReg  = Underscan_DelSwSettings
+AddReg = PwrCons_ILK_AddSwSettings
+DelReg  = PwrCons_ILK_DelSwSettings
+AddReg = PwrCons_DPS_AddSwSettings
+DelReg  = PwrCons_DPS_DelSwSettings
+AddReg = SDVOHDMI_VSI_AddSwSettings
+DelReg  = SDVOHDMI_VSI_DelSwSettings
+AddReg = NonEDIDMode_AddSwSettings
+DelReg  = NonEDIDMode_DelSwSettings
+AddReg = DynamicScaling_AddSwSettings
+DelReg  = DynamicScaling_DelSwSettings
+AddReg = CRTHotPlugDefaultVrefVoltage_AddSwSettings
+DelReg  = CRTHotPlugDefaultVrefVoltage_DelSwSettings
+AddReg = MediaSrcMode_AddSwSettings
+DelReg  = MediaSrcMode_DelSwSettings
+AddReg = MediaScaling_AddSwSettings
+DelReg  = MediaScaling_DelSwSettings
+AddReg = HDMICEATimings_AddSwSettings
+DelReg  = HDMICEATimings_DelSwSettings
+AddReg = SdvoDdcEdidRead_AddSwSettings
+DelReg  = SdvoDdcEdidRead_DelSwSettings
+AddReg = PipeOptimization_AddSwSettings
+DelReg  = PipeOptimization_DelSwSettings
+AddReg = AsyncFlips_AddSwSettings
+DelReg  = AsyncFlips_DelSwSettings
+AddReg = DelayedDetectionForDP_AddSwSettings
+DelReg  = DelayedDetectionForDP_DelSwSettings
+AddReg = DelayedDetectionForHDMI_AddSwSettings
+DelReg  = DelayedDetectionForHDMI_DelSwSettings
+AddReg = EnableInterlacedModeRemoval_AddSwSettings
+DelReg  = EnableInterlacedModeRemoval_DelSwSettings
+AddReg = ForceBorderForMAR_AddSwSettings
+DelReg  = ForceBorderForMAR_DelSwSettings
+AddReg = Gen6IntLVDSSwing_AddSwSettings
+DelReg  = Gen6IntLVDSSwing_DelSwSettings
+AddReg = INFHotPlug_AddSwSettings
+DelReg  = INFHotPlug_DelSwSettings
+AddReg = INFVBTOverride_AddSwSettings
+DelReg  = INFVBTOverride_DelSwSettings
+AddReg = CRTScaler_AddSwSettings
+DelReg  = CRTScaler_DelSwSettings
+AddReg = IncFixedSegWA_AddSwSettings
+DelReg  = IncFixedSegWA_DelSwSettings
+AddReg = igfx_TPV_AddSwSettings
+DelReg  = igfx_TPV_DelSwSettings
+AddReg = RedBlankingPnl_AddSwSettings
+DelReg  = RedBlankingPnl_DelSwSettings
+AddReg = PNM_AddSwSettings
+DelReg  = PNM_DelSwSettings
+AddReg = BitBashingSupport_AddSwSettings
+DelReg  = BitBashingSupport_DelSwSettings
+AddReg = BitBashingForHDCP_AddSwSettings
+DelReg  = BitBashingForHDCP_DelSwSettings
+AddReg = PanelFitterOnDP_AddSwSettings
+DelReg  = PanelFitterOnDP_DelSwSettings
+AddReg = XVYCCFeatture_AddSwSettings
+DelReg  = XVYCCFeatture_DelSwSettings
+AddReg = DeepColorHDMI_AddSwSettings
+DelReg  = DeepColorHDMI_DelSwSettings
+AddReg = WGFeature_AddSwSettings
+DelReg = WGFeature_DelSwSettings
+AddReg = MediaRefreshRateMode_AddSwSettings
+DelReg  = MediaRefreshRateMode_DelSwSettings
+AddReg = ILKM_MBMSettings_AddSwSettings
+DelReg  = ILKM_MBMSettings_DelSwSettings
+AddReg = CompensationsForDVI_AddSwSettings
+DelReg = CompensationsForDVI_DelSwSettings
+AddReg = eDPNoFLT_AddSwSettings
+DelReg = eDPNoFLT_DelSwSettings
+AddReg = DisableCommonUserInterface_AddSwSettings
+DelReg = DisableCommonUserInterface_DelSwSettings
+
+AddPowerSetting = PowerPlanSettings
+
+[iILKM0.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iILKD0]
+FeatureScore=EC
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, MedKrnG575.Copy, MedKrnG575.Copy32, Opm.Copy, igfx.UMWow
+AddReg =  igfx_SoftwareDX10Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =   igfx_RemoveDeviceSettings
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+AddReg =  OEMStaticMode_AddSwSettings
+DelReg  =  OEMStaticMode_DelSwSettings
+AddReg =  HotPlug_AddSwSettings
+DelReg  =  HotPlug_DelSwSettings
+AddReg =  Underscan_AddSwSettings
+DelReg  =  Underscan_DelSwSettings
+AddReg = PwrCons_ILK_AddSwSettings
+DelReg  = PwrCons_ILK_DelSwSettings
+AddReg =  SDVOHDMI_VSI_AddSwSettings
+DelReg  =  SDVOHDMI_VSI_DelSwSettings
+AddReg =  NonEDIDMode_AddSwSettings
+DelReg  =  NonEDIDMode_DelSwSettings
+AddReg =  DynamicScaling_AddSwSettings
+DelReg  =  DynamicScaling_DelSwSettings
+DelReg  = Enable3DContexts_ILK_DT_DelSwSettings
+AddReg =  CRTHotPlugDefaultVrefVoltage_AddSwSettings
+DelReg  =  CRTHotPlugDefaultVrefVoltage_DelSwSettings
+AddReg =  MediaSrcMode_AddSwSettings
+DelReg  =  MediaSrcMode_DelSwSettings
+AddReg =  MediaScaling_AddSwSettings
+DelReg  =  MediaScaling_DelSwSettings
+AddReg =  HDMICEATimings_AddSwSettings
+DelReg  =  HDMICEATimings_DelSwSettings
+AddReg =  SdvoDdcEdidRead_AddSwSettings
+DelReg  =  SdvoDdcEdidRead_DelSwSettings
+AddReg =  PipeOptimization_AddSwSettings
+DelReg  =  PipeOptimization_DelSwSettings
+AddReg =  AsyncFlips_AddSwSettings
+DelReg  =  AsyncFlips_DelSwSettings
+AddReg = DelayedDetectionForDP_AddSwSettings
+DelReg  = DelayedDetectionForDP_DelSwSettings
+AddReg = DelayedDetectionForHDMI_AddSwSettings
+DelReg  = DelayedDetectionForHDMI_DelSwSettings
+AddReg =  EnableInterlacedModeRemoval_AddSwSettings
+DelReg  =  EnableInterlacedModeRemoval_DelSwSettings
+AddReg =  ForceBorderForMAR_AddSwSettings
+DelReg  =  ForceBorderForMAR_DelSwSettings
+AddReg =  CRTScaler_AddSwSettings
+DelReg  =  CRTScaler_DelSwSettings
+AddReg =  IncFixedSegWA_AddSwSettings
+DelReg  =  IncFixedSegWA_DelSwSettings
+AddReg =  igfx_TPV_AddSwSettings
+DelReg  =  igfx_TPV_DelSwSettings
+AddReg =  BitBashingSupport_AddSwSettings
+DelReg  =  BitBashingSupport_DelSwSettings
+AddReg =  BitBashingForHDCP_AddSwSettings
+DelReg  =  BitBashingForHDCP_DelSwSettings
+AddReg =  PanelFitterOnDP_AddSwSettings
+DelReg  =  PanelFitterOnDP_DelSwSettings
+AddReg = XVYCCFeatture_AddSwSettings
+DelReg  = XVYCCFeatture_DelSwSettings
+AddReg = DeepColorHDMI_AddSwSettings
+DelReg  = DeepColorHDMI_DelSwSettings
+AddReg = WGFeature_AddSwSettings
+DelReg = WGFeature_DelSwSettings
+AddReg =  InternalScaler_AddSwSettings
+DelReg  =  InternalScaler_DelSwSettings
+AddReg =  UseEDIDTimingForCRTClone_AddSwSettings
+DelReg  =  UseEDIDTimingForCRTClone_DelSwSettings
+AddReg =  MediaRefreshRateMode_AddSwSettings
+DelReg  =  MediaRefreshRateMode_DelSwSettings
+AddReg = CompensationsForDVI_AddSwSettings
+DelReg = CompensationsForDVI_DelSwSettings
+AddReg = eDPNoFLT_AddSwSettings
+DelReg = eDPNoFLT_DelSwSettings
+AddReg = DisableCommonUserInterface_AddSwSettings
+DelReg = DisableCommonUserInterface_DelSwSettings
+
+[iILKD0.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+;
+; File sections
+;
+[CUI.DelFiles]
+igfxres.dll,,,1
+igfxpph.dll,,,1		
+igfxcfg.exe,,,1		
+igfxtray.exe,,,1	
+igfxpers.exe,,,1	
+hkcmd.exe,,,1		
+igfxress.dll,,,1
+
+
+[igfx.Miniport]
+igdkmd64.sys
+
+[igfx.UserMode]
+igdumd64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igd10umd64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[Opm.Copy]
+iglhxs64.vp
+iglhxo64.vp
+iglhxc64.vp
+iglhxg64.vp
+iglhxa64.vp
+iglhxa64.cpa
+iglhcp64.dll
+iglhsip64.dll
+
+[MedKrnG500.Copy]
+igkrng500.bin,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igcompkrng500.bin,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igfcg500m.bin,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[MedKrnG500.Copy32]
+igkrng500.bin,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igcompkrng500.bin,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igfcg500m.bin,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[MedKrnG575.Copy]
+igkrng575.bin,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igcompkrng575.bin,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igfcg575m.bin,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[MedKrnG575.Copy32]
+igkrng575.bin,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igcompkrng575.bin,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igfcg575m.bin,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[igfx.UMWow]
+igdumd32.dll,,,0x00004000	; COPYFLG_IN_USE_TRY_RENAME
+igd10umd32.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+iglhcp32.dll,,,0x00004000	; COPYFLG_IN_USE_TRY_RENAME
+iglhsip32.dll,,,0x00004000	; COPYFLG_IN_USE_TRY_RENAME
+
+[CUI.DelReg]
+HKLM,%CUIDeviceIndependentKey%
+HKLM,%DisplayKey%
+; Delete old style cui/driver share key
+HKLM,%CUIDriverOldShareKey%
+; Delete old style cui keys which are device dependent
+HKLM,Software\INTEL\igfxcui
+HKR,igfxdiag
+HKR,igfxeud
+HKR,igfxcfg
+HKR,igfxcpl
+HKR,igfxpph
+HKR,igfxsrvc
+HKR,igfxhk
+HKR,hkcmd
+HKR,igfxtray
+HKR,shellex\PropertySheetHandlers
+HKR,, Display1_EnableLFPPrimaryInDDC
+;
+; Delete the CUI registry entry which registers for winlogon events
+;
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon\Notify\igfxcui"
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;
+; Service Installation
+;
+
+[iCNT0.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+
+[iCNT1.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+
+[iEGL0.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+
+[iEGL1.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+
+[iILKM0.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+
+[iILKD0.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+
+[igfx_Service_Inst]
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 0               ; SERVICE_ERROR_IGNORE
+LoadOrderGroup = Video
+ServiceBinary  = %12%\igdkmd64.sys
+;
+; DX10 Capable SKUs
+;
+[igfx_SoftwareDX10Settings]
+
+; DX10
+
+HKR,, InstalledDisplayDrivers,     %REG_MULTI_SZ%, igdumd64, igd10umd64, igdumd32, igd10umd32
+HKR,, UserModeDriverName,        %REG_MULTI_SZ%, igdumd64.dll,  igd10umd64.dll
+HKR,, UserModeDriverNameWow,  %REG_MULTI_SZ%, igdumd32.dll, igd10umd32.dll
+
+;
+;MBM Specific settings
+;
+[ILKM_MBMSettings_AddSwSettings]
+HKR,, Display1_ENABLEMBM,%REG_DWORD%, 0
+HKR,, PrefCUIMBM,%REG_DWORD%, 0
+HKR,, PanelLUTTableValidSize,%REG_DWORD%, 0 ; 63 -need to put 63 here i.e size has to be 63 
+HKR,, PanelLUTTable,%REG_BINARY%, 0 ;default sample- 33,30,38,10,13,3,17,0,0,70,71,64,56,51,48,4,35,24,114,116,103,96,88,81,72,59,44,155,152,145,137,128,117,105,86,61,194,191,188,181,173,160,145,120,83,225,225,223,219,215,207,192,163,119,248,248,248,246,244,240,237,224,170  Default sample
+
+[ILKM_MBMSettings_DelSwSettings]
+HKR,, Display1_ENABLEMBM
+HKR,, PrefCUIMBM
+HKR,, PanelLUTTableValidSize
+HKR,, PanelLUTTable
+
+;
+; TPV Specific Settings
+;
+[igfx_TPV_AddSwSettings]
+HKR,, TPVSolutionEnabled,       %REG_DWORD%,    1
+HKR,, MAXViews,                 %REG_DWORD%,    2
+HKR,, MAXDevicesInView,         %REG_DWORD%,    2
+HKR,, MAXIntelDevicesActive,    %REG_DWORD%,    2
+HKR,, MAXOtherDevicesActive,    %REG_DWORD%,    2
+HKR,, IsExtCloneSuppt,          %REG_DWORD%,    0
+
+[igfx_TPV_DelSwSettings]
+HKR,, TPVSolutionEnabled
+HKR,, MAXViews
+HKR,, MAXDevicesInView
+HKR,, MAXIntelDevicesActive
+HKR,, MAXOtherDevicesActive
+HKR,, IsExtCloneSuppt
+
+[igfx_SoftwareCommonSettings]
+HKR,, UserModeDriverGUID,  %REG_SZ%, "{6C4BE3D5-831A-42ED-AA62-2AEB34C8CBA4}"
+HKR,, MultifunctionSupported,   %REG_DWORD%,    1
+HKR,, VgaCompatible,            %REG_DWORD%,    0
+HKR,, NativeResolution,         %REG_DWORD%,    1
+HKR,, NativeBPP,                %REG_DWORD%,    1
+HKR,, ConfigID,                 %REG_DWORD%,    0
+HKR,, PC_Release_Major,         %REG_DWORD%,    15           ;Dummy value
+HKR,, PC_Release_Minor,         %REG_DWORD%,    16          ; 15.16
+HKR,, BIOSHPDSupport,           %REG_DWORD%,    00
+HKR,, EnableFakeTV,             %REG_DWORD%,    01
+HKR,, EnableFakeCRT,            %REG_DWORD%,    01
+HKR,, IntelDefaultPers,         %REG_DWORD%,    00
+
+; OVERLAY SPECIFIC INF SETTINGS START HERE
+HKR,, Disable_OverlayDSQualityEnhancement,  %REG_DWORD%,     0
+; OVERLAY SPECIFIC INF SETTING END
+
+;ROTATION SPECIFIC INF SETTINGS START HERE
+
+HKR,,   Display1_EnableRotation,    %REG_DWORD%,    0x1
+HKR,,   Display1_RotationCaps,      %REG_DWORD%,    0x7     ;Portrait, Inverted Landscape, Inverted Portrait
+HKR,,   Display2_RotationCaps,      %REG_DWORD%,    0x7     ;Portrait, Inverted Landscape, Inverted Portrait
+HKR,,   Display1_IndependentRotation,    %REG_DWORD%,    0x00
+HKR,,   Display1_EnableIndependentRotation,    %REG_DWORD%,    0x00
+HKR,,   Display1_EnableIDDC_WA,    	       %REG_DWORD%,    0x00
+HKR,,   RotationSPLCase,    %REG_DWORD%,    0x00
+
+;ROTATION SPECIFIC INF SETTINGS END HERE
+
+;EVENT MANAGER SPECIFIC INF SETTINGS START HERE
+
+;HKR,,	DisplayPriority,		0x00000001, 	0x08, 0x80, 0x01, 0x10, 0x04, 0x40, 0x02, 0x20 ;descending
+;HKR,, 	EDIDDefaultXX,			%REG_DWORD%,	0x320
+;HKR,,	EDIDDefaultYY,			%REG_DWORD%,	0x258
+;HKR,,	EDIDDefaultRR,			%REG_DWORD%,	0x3c
+;HKR,,	EDIDDefaultBPP,			%REG_DWORD%,	0x20
+;HKR,,	LegacyDefaultXX,		%REG_DWORD%,	0x320
+;HKR,,	LegacyDefaultYY,		%REG_DWORD%,	0x258
+;HKR,,	LegacyDefaultRR,		%REG_DWORD%,	0x3c
+;HKR,,	LegacyDefaultBPP,		%REG_DWORD%,	0x20
+
+HKR,,	OpenGLInstalled,		%REG_DWORD%, 	0x01  	; Open GL drivers installed
+
+;EVENT MANAGER SPECIFIC INF SETTINGS END HERE
+
+HKLM,"SYSTEM\CurrentControlSet\Control\GraphicsDrivers",UseXPModel,%REG_DWORD%,0
+HKLM,"SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Scheduler",EnablePreemption,%REG_DWORD%,1
+
+[igfx_MSI_HardwareDeviceSettings]
+; MSI Support
+HKR, "Interrupt Management", 0x00000010
+HKR, "Interrupt Management\MessageSignaledInterruptProperties", 0x00000010
+HKR, "Interrupt Management\MessageSignaledInterruptProperties", MSISupported, 0x00010001, 1
+
+[igfx_RemoveDeviceSettings]
+HKR,, VgaCompatible
+HKR,, NativeResolution
+HKR,, NativeBPP
+HKR,, ConfigID
+HKR,, PC_Release_Major
+HKR,, PC_Release_Minor
+
+; OVERLAY SPECIFIC INF SETTINGS START HERE
+HKR,, Disable_OverlayDSQualityEnhancement
+; OVERLAY SPECIFIC INF SETTING END
+
+;ROTATION SPECIFIC INF SETTINGS START HERE
+
+HKR,,   Display1_EnableRotation
+HKR,,   Display1_RotationCaps
+HKR,,   Display2_RotationCaps
+HKR,,   Display1_IndependentRotation
+HKR,,   Display1_EnableIndependentRotation
+HKR,,   Display1_EnableIDDC_WA
+HKR,,   RotationSPLCase
+
+;ROTATION SPECIFIC INF SETTINGS END HERE
+
+;EVENT MANAGER SPECIFIC INF SETTINGS START HERE
+
+HKR,,	DisplayPriority
+HKR,, 	EDIDDefaultXX
+HKR,,	EDIDDefaultYY
+HKR,,	EDIDDefaultRR
+HKR,,	EDIDDefaultBPP
+HKR,,	LegacyDefaultXX
+HKR,,	LegacyDefaultYY
+HKR,,	LegacyDefaultRR
+HKR,,	LegacyDefaultBPP
+
+HKR,,	PerUserPersistence
+HKR,,	UseBIOSDataforDock
+HKR,,	HpDock
+HKR,,	TMM_Active
+HKR,,	RequestSig
+HKR,,	RequestedXRes
+HKR,,	RequestedYRes
+HKR,,	RequestedBPP
+HKR,,	RequestedRate
+
+HKR,,	HotKeyPersistence
+HKR,,	HotKeyPersistMDS
+HKR,,	LidPersistence
+HKR,,	DockPersistence
+HKR,,	HotPlugPersistence
+HKR,,	PowerPersistence
+HKR,,	EdidPersistence
+HKR,,	LFPAlwaysPrimary
+HKR,,	OpenGLInstalled
+
+;EVENT MANAGER SPECIFIC INF SETTINGS END HERE
+
+;DEVICE SPECIFIC INF SWITCHES
+
+[Enable3DContexts_CNTEGL_AddSwSettings]
+
+HKR,, ~3DMark03.exe, %REG_DWORD%, 1
+HKR,, ~3DMark06.exe, %REG_DWORD%, 1
+HKR,, ~dreamfall.exe, %REG_DWORD%, 1
+HKR,, ~FEAR.exe, %REG_DWORD%, 1
+HKR,, ~FEARMP.exe, %REG_DWORD%, 1
+HKR,, ~HL2.exe, %REG_DWORD%, 1
+HKR,, ~LEGOIndy.exe, %REG_DWORD%, 1 
+HKR,, ~RelicCOH.exe, %REG_DWORD%, 1
+HKR,, ~Sam2.exe, %REG_DWORD%, 1
+HKR,, ~witcher.exe, %REG_DWORD%, 1
+HKR,, ~Wow.exe, %REG_DWORD%, 1
+
+HKR,, ~3DMarkVantage.exe, %REG_DWORD%, 2
+HKR,, ~3DMarkVantageCmd.exe, %REG_DWORD%, 2
+HKR,, ~CoJ_DX10.exe, %REG_DWORD%, 2
+HKR,, ~Crysis.exe, %REG_DWORD%, 2
+HKR,, ~LostPlanetDX10.exe, %REG_DWORD%, 2
+HKR,, ~RelicCoH.exe, %REG_DWORD%, 2
+HKR,, ~UAWEA.exe, %REG_DWORD%, 2
+
+[Enable3DContexts_CNTEGL_DelSwSettings]
+
+HKR,, ~3DMark03.exe
+HKR,, ~3DMark06.exe
+HKR,, ~dreamfall.exe
+HKR,, ~FEAR.exe
+HKR,, ~FEARMP.exe
+HKR,, ~HL2.exe
+HKR,, ~LEGOIndy.exe
+HKR,, ~RelicCOH.exe
+HKR,, ~Sam2.exe
+HKR,, ~witcher.exe
+HKR,, ~Wow.exe
+
+HKR,, ~3DMarkVantage.exe
+HKR,, ~3DMarkVantageCmd.exe
+HKR,, ~CoJ_DX10.exe
+HKR,, ~Crysis.exe
+HKR,, ~LostPlanetDX10.exe
+HKR,, ~RelicCoH.exe
+HKR,, ~UAWEA.exe
+
+[Enable3DContexts_ILK_DT_DelSwSettings]
+
+HKR,, ~3DMarkVantage.exe
+HKR,, ~3DMarkVantageCmd.exe
+HKR,, ~RelicCoH.exe
+
+[NonEDIDMode_AddSwSettings]
+HKR,, TotalDTDCount, %REG_DWORD%, 0  	; This shows number of DTDs to be used. ;  0-->Disable the feature.
+;Following keys have 20 bytes (18 byte DTD + 2 Byte flags).
+HKR,, DTD_1,%REG_BINARY%, 01,1D,80,18,71,1C,16,20,58,2C,1A,00,00,00,00,00,00,86,37,01		;1920x1080@60...Interlaced
+HKR,, DTD_2, %REG_BINARY%, 01,1D,80,D0,72,1C,16,20,10,2C,1A,80,00,00,00,00,00,86,37, 01		;1920x1080@50...Interlaced
+HKR,, DTD_3,%REG_BINARY%, 01,1D,00,BC,52,D0,1E,20,B8,28,25,40,00,00,00,00,00,04,37, 01		;1280x720@50....Non-interlaced
+HKR,, DTD_4, %REG_BINARY%, 01,1D,00,72,51,D0,1E,20,6E,28,25,00,00,00,00,00,00,06,37,01		;1280x720@60....Non-interlaced	
+HKR,, DTD_5,%REG_BINARY%, 00, 00, 00 ,00, 00, 00,00, 00, 00,00, 00, 00,00, 00, 00,00, 00, 00,00, 00	;Fifth DTD
+
+[NonEDIDMode_DelSwSettings]
+HKR,, TotalDTDCount
+HKR,, DTD_1
+HKR,, DTD_2
+HKR,, DTD_3
+HKR,, DTD_4
+HKR,, DTD_5
+
+[CRTHotPlugDefaultVrefVoltage_AddSwSettings]
+HKR,, Display1_EnableCRTHotPlugDefaultVrefVoltage,	%REG_DWORD%, 1  	; 1 - Enable(Default Value) and 0 - Disable(Customized Value)
+
+[CRTHotPlugDefaultVrefVoltage_DelSwSettings]
+HKR,, Display1_EnableCRTHotPlugDefaultVrefVoltage
+
+[DynamicScaling_AddSwSettings]
+HKR,, Display1_EnableDynamicScaling,%REG_DWORD%, 0  		; 1 - Enable and 0 - Disable
+
+[DynamicScaling_DelSwSettings]
+HKR,, Display1_EnableDynamicScaling
+
+[eDPNoFLT_AddSwSettings]
+;If this Registry is set to 1 then it will ignore the Fast Link Training and will always do Normal Link Training everytime
+HKR,, NoFastLinkTrainingForeDP, %REG_DWORD%, 0
+
+[eDPNoFLT_DelSwSettings]
+HKR,, NoFastLinkTrainingForeDP
+
+[EnableInterlacedModeRemoval_AddSwSettings]
+HKR,, EnableInterlacedModeRemoval,%REG_DWORD%, 1		    ; 1 - Enable and 0 - Disable
+
+[EnableInterlacedModeRemoval_DelSwSettings]
+HKR,, EnableInterlacedModeRemoval
+
+[DelayedDetectionForDP_AddSwSettings]
+HKR,, DelayedDetectionForDP,%REG_DWORD%, 1000  		; Delay in ms Range - 0 - 1000
+
+[DelayedDetectionForDP_DelSwSettings]
+HKR,, DelayedDetectionForDP
+
+[DelayedDetectionForHDMI_AddSwSettings]
+HKR,, DelayedDetectionForHDMI,%REG_DWORD%, 1000  	; Delay in ms Range - 0 - 1000
+
+[DelayedDetectionForHDMI_DelSwSettings]
+HKR,, DelayedDetectionForHDMI
+
+[ForceBorderForMAR_AddSwSettings]
+HKR,, ForceBorderForMAR,%REG_DWORD%, 0					    ; 1 - Enable and 0 - Disable
+
+[ForceBorderForMAR_DelSwSettings]
+HKR,, ForceBorderForMAR
+
+[IntLVDSSwing_AddSwSettings]
+HKR,, IntLVDSSwingSetting,%REG_DWORD%, 0x00 ;0x00- Medium(Default), 0x80-High, 0x20-Low1, 0x10-Low2, 0x08-Low3, 0x04-Low4
+
+[IntLVDSSwing_DelSwSettings]
+HKR,, IntLVDSSwingSetting
+
+[Gen6IntLVDSSwing_AddSwSettings]
+;0x00 - Medium - Data and Clk Swing set to 298 mV
+;0x01 - High - Data and Clk Swing set to 320 mV
+;0x02 - Low1 - Data and Clk Swing set to 144 mV
+;0x04 - Low2 - Data and Clk Swing set to 170 mV
+;0x08 - Low3 - Data and Clk Swing set to 196 mV
+;0x10 - Low4 - Data and Clk Swing set to 220 mV
+;0x20 - Low5 - Data and Clk Swing set to 247 mV
+;0x40 - Low6 - Data and Clk Swing set to 273 mV
+HKR,, IntLVDSSwingSetting,%REG_DWORD%, 0x00 
+
+[Gen6IntLVDSSwing_DelSwSettings]
+HKR,, IntLVDSSwingSetting
+
+[RedBlankingPnl_AddSwSettings]
+HKR,, EnableReducedBlankingPnlWA,%REG_DWORD%, 0x00 ; 0x00- Disable, 0x01 - Enable
+
+[RedBlankingPnl_DelSwSettings]
+HKR,, EnableReducedBlankingPnlWA
+
+[AsyncFlips_AddSwSettings]
+HKR,, Display1_DisableAsyncFlips,%REG_DWORD%, 0  		; 1 - Disable and 0 - Enable
+
+[AsyncFlips_DelSwSettings]
+HKR,, Display1_DisableAsyncFlips
+
+[HDMICEATimings_AddSwSettings]
+HKR,, Display1_EnableHDMICEATimingsOnly,%REG_DWORD%, 0  		; 1 - Enable and 0 - Disable
+
+[HDMICEATimings_DelSwSettings]
+HKR,, Display1_EnableHDMICEATimingsOnly
+
+[SdvoDdcEdidRead_AddSwSettings]
+HKR,, Display1_DisableSdvoCrtEdidRead ,%REG_DWORD%, 0  		; 1 - Enable and 0 - Disable
+
+[SdvoDdcEdidRead_DelSwSettings]
+HKR,, Display1_DisableSdvoCrtEdidRead
+
+[MediaScaling_AddSwSettings]
+HKR,, Display1_EnableMediaScaling,%REG_DWORD%, 0  		; 1 - Enable and 0 - Disable
+
+[MediaScaling_DelSwSettings]
+HKR,, Display1_EnableMediaScaling
+
+;To enable VBT override through INF
+[INFVBTOverride_AddSwSettings]
+HKR,, INF_VBT_Override_EnableFeature,%REG_DWORD%, 0 
+
+[INFVBTOverride_DelSwSettings]
+HKR,, INF_VBT_Override_EnableFeature
+
+;    OPTIONS FOR HOTPLUG THROUGH INF 
+;2 - Apply logic selected in VBT
+;0 - Disable Hot Plug
+;1 - Enable Hot Plug
+;NOTE: Enable "INF_VBT_Override_EnableFeature" flag to use below given INF entries
+
+[INFHotPlug_AddSwSettings]
+HKR,, HotPlug_DVO_SDVO,%REG_DWORD%, 2 
+HKR,, HotPlug_CRT,%REG_DWORD%, 2
+
+[INFHotPlug_DelSwSettings]
+HKR,,HotPlug_DVO_SDVO
+HKR,,HotPlug_CRT
+
+[OEMStaticMode_AddSwSettings]
+HKR,, TotalStaticModes, %REG_DWORD%, 0	; This shows number of Static modes to be used. 
+;TotalStaticModes = 0-->Disable the feature.
+;Following keys have 8 bytes:
+; 2B XRes + 2B YRes
+; + 2B RRMask (Bit 0 - 60, 1 -70, 2 - 72, 3 - 75, 4 - 85,5 - 100,6 - 120,7-15 reserved)
+; + 1B BppMask(Bit 0 - 8bpp,1 - 16bpp,2 - 32bpp, 3-7 reserved)
+; + 1B reserved. 
+; all values in Hex; l->low byte, h->high byte
+;Examples:
+;								   xl xh yl yh rl rh bp Rv
+;HKR,, STATIC_MODE_1,%REG_BINARY%, 20,03,58,02,03,00,07,0F ;8x6 60,70
+;HKR,, STATIC_MODE_2,%REG_BINARY%, 20,03,58,02,20,00,04,0F ;8x6 100 : 32bpp
+
+[OEMStaticMode_DelSwSettings]
+;HKR,, STATIC_MODE_1
+;HKR,, STATIC_MODE_2
+
+[MediaSrcMode_AddSwSettings]
+HKR,, TotalMediaSrcModes, %REG_DWORD%, 0	; This shows number of Media Source to be used. 
+;TotalMediaSrcModes = 0-->No Modes Added.
+;Modes added must be < 10x7
+;Following keys have 8 bytes:
+; 2B XRes + 2B YRes
+; + 1B reserved. 
+; all values in Hex; l->low byte, h->high byte
+;Examples:
+;								   xl xh yl yh Rv
+;HKR,, MEDIA_MODE_1,%REG_BINARY%, D0,02,E0,01,0F ;720x480
+;HKR,, MEDIA_MODE_2,%REG_BINARY%, 20,03,58,02,0F ; 800x600
+
+[MediaSrcMode_DelSwSettings]
+;HKR,, MEDIA_MODE_1
+;HKR,, MEDIA_MODE_2
+
+[MediaRefreshRateMode_AddSwSettings]
+HKR,, MediaRefreshRateMask, %REG_DWORD%, 0 ; Mask to enable media refresh rates BIT0 - LFP BIT1-7 :Reserved
+
+[MediaRefreshRateMode_DelSwSettings]
+HKR,, MediaRefreshRateMask
+
+[BitBashingSupport_AddSwSettings]
+; This is used to enable Bit Bashing instead of GMBUS to read monitor EDID for each
+; Display Type.
+; CRTType - BIT0, DFPType - BIT1, LFPType - BIT2, BIT[3:7] - Reserved.
+HKR,, BitBashingSupport, %REG_BINARY%, 0
+
+[BitBashingSupport_DelSwSettings]
+HKR,, BitBashingSupport
+
+[BitBashingForHDCP_AddSwSettings]
+;This is to use BitBashing instead of GMBUS for HDCP
+HKR,, BitBashingForHDCP, %REG_BINARY%, 0
+
+[BitBashingForHDCP_DelSwSettings]
+HKR,, BitBashingForHDCP
+
+[SDVOHDMI_VSI_AddSwSettings]
+HKR,, SPDIFVendorName,%REG_SZ%, "Intel" ; max 8 characters
+HKR,, SPDIFVendorDesc,%REG_SZ%, "9xxxx" ; max 16 characters
+HKR,, SDVOHDMI_OptionalIFPriority,%REG_DWORD%, 0x21 ; default to priority 1 for SPD Infoframe and priority 2 for VS Infoframe
+HKR,, SDVOHDMI_SupportCEA861D,%REG_DWORD%, 0 ;To enable support for 861D spec, 1-Support IT Content and RGB Quantization, 0- No 861D support. Default to 0.
+
+[SDVOHDMI_VSI_DelSwSettings]
+HKR,, SPDIFVendorName
+HKR,, SPDIFVendorDesc
+HKR,, SDVOHDMI_OptionalIFPriority
+HKR,, SDVOHDMI_SupportCEA861D
+
+[PwrCons_Cantiga_AddSwSettings]
+HKR,, FeatureTestControl,%REG_DWORD%, 0x210  ; Disable GPMT
+
+[PwrCons_Cantiga_DelSwSettings]
+HKR,, FeatureTestControl
+
+[PwrCons_ILK_AddSwSettings]
+HKR,, FeatureTestControl,%REG_DWORD%, 0xF810 ; Enable FBC, GSV, RC6, DPS, DPST5, Vista Backlight Control, GPMT, Turbo
+
+[PwrCons_ILK_DelSwSettings]
+HKR,, FeatureTestControl
+
+[PwrCons_DPS_AddSwSettings]
+HKR,, DPSCheckboxDefault,%REG_DWORD%, 0x1
+HKR,, DPSBaseLoRRValue,%REG_DWORD%, 0x0
+HKR,, Display1_DPSPanel_Type,%REG_DWORD%, 0xFF ;0 Normal or Static DRRS,1 D2PO,2 Seamless,0xFF inf option disabled
+HKR,, DPSMotionArtifactMitigation,%REG_DWORD%, 0x1
+HKR,, SupportForStaticDRRS,%REG_DWORD%, 0x0
+
+[PwrCons_DPS_DelSwSettings]
+HKR,, DPSCheckboxDefault
+HKR,, DPSControlMode
+HKR,, DPSBaseLoRRValue
+HKR,, Display1_DPSPanel_Type
+HKR,, DPSMotionArtifactMitigation
+HKR,, SupportForStaticDRRS
+
+[HotPlug_AddSwSettings]
+HKR,, Display1_DVIHotPlugWAFlag,%REG_DWORD%, 0  ; 1 - Enable and 0 - Disable
+
+[HotPlug_DelSwSettings]
+HKR,, Display1_DVIHotPlugWAFlag
+
+[CRTScaler_AddSwSettings]
+; This is used to enable Scaler on CRT
+HKR,, EnableCRTScaler, %REG_DWORD%, 1
+
+[CRTScaler_DelSwSettings]
+HKR,, EnableCRTScaler
+
+[InternalScaler_AddSwSettings]
+; This is used to enable Scaler on CRT
+HKR,, EnableInternalScalar, %REG_DWORD%, 0
+
+[InternalScaler_DelSwSettings]
+HKR,, EnableInternalScalar
+
+[CompensationsForDVI_AddSwSettings]
+HKR,, EnableCompensationForDVI, %REG_DWORD%, 1
+
+[CompensationsForDVI_DelSwSettings]
+HKR,, EnableCompensationForDVI
+
+[PNM_AddSwSettings]
+HKR,, PNMClkDeviation, %REG_DWORD%, 0   ;Clock deviation value which is multiplied by 10.
+HKR,, PNMFlags, %REG_DWORD%, 0   ; Bit0:Downward Deviation, Bit1: Upward Deviation. Bit2-31: Reserved.
+
+[PNM_DelSwSettings]
+HKR,, PNMClkDeviation
+HKR,, PNMFlags
+
+[Underscan_AddSwSettings]
+;INTTVOUT
+HKR,, Display1_UnderScanPercentageIntTvOut,%REG_DWORD%, 0  ; 0 - default 7.5% under scan and OEM's can give under scan like 8,9 an 10 ..upto 25
+;HDMI
+HKR,, Display1_AddUnderscanPercentageHDMI,%REG_DWORD%, 0  ; 0 - default 7.5% under scan and OEM's can give under scan like 8,9 an 10 ..
+
+[Underscan_DelSwSettings]
+HKR,, Display1_UnderScanPercentageIntTvOut
+HKR,, Display1_AddUnderscanPercentageHDMI
+
+[PipeOptimization_AddSwSettings]
+HKR,, Display1_PipeOptimizationEnable,%REG_DWORD%, 1  ; 0 - disabled, 1 - enabled
+
+[PipeOptimization_DelSwSettings]
+HKR,, Display1_PipeOptimizationEnable
+
+[General_AddSwSettings]
+HKR,, ModeEnumerationPreference,%REG_DWORD%, 0xFFFFFFFF     ; BitMask for Displays. If Set to 1, it indicates OEM Mode is preferred over EDID.
+							    ; Default Value is OEM is preferred over EDID
+		     	                                    ; Bit 0- CRT:Bit 2- DFP:Bit 1 and 3 reserved.
+
+[General_DelSwSettings]
+HKR,, ModeEnumerationPreference
+
+[IncFixedSegWA_AddSwSettings]
+HKR,, IncreaseFixedSegment,%REG_DWORD%, 0   ; 0 - disabled, 1- enabled           
+
+[IncFixedSegWA_DelSwSettings]
+HKR,, IncreaseFixedSegment
+
+[PanelFitterOnDP_AddSwSettings]
+HKR,, DisablePFonDP,%REG_DWORD%, 0x00 ; 0x00- Enable, 0x01 - Disable... Not applicable for eDP panels.
+
+[PanelFitterOnDP_DelSwSettings]
+HKR,, DisablePFonDP
+
+[XVYCCFeatture_AddSwSettings]
+HKR,, XVYCCFeatureEnable,%REG_DWORD%, 0x01 ; 0x00- Disable, 0x01 - Enable... 
+
+[XVYCCFeatture_DelSwSettings]
+HKR,, XVYCCFeatureEnable
+
+[DeepColorHDMI_AddSwSettings]
+HKR,, DeepColorHDMIDisable,%REG_DWORD%, 0 ; 0-Enable Deep Color, 1-Disable Deep Color
+
+[DeepColorHDMI_DelSwSettings]
+HKR,, DeepColorHDMIDisable
+
+[WGFeature_AddSwSettings]
+HKR,, WideGamutLFPFeatureEnable,%REG_DWORD%, 0x00 ; 0x00- Disable, 0x01 - Enable... 
+					   ; When Wide Gamut feature is enabled on LFP , Hue and Saturation feature is disabled
+
+[WGFeature_DelSwSettings]
+HKR,, WideGamutLFPFeatureEnable
+
+[UseEDIDTimingForCRTClone_AddSwSettings]
+HKR,, UseEDIDOnlyCRTMode,%REG_DWORD%, 0x00 ; 0x00- Disable, 0x01 - Enable. Use Only EDID Timing for CRT on Clone Mode
+
+[UseEDIDTimingForCRTClone_DelSwSettings]
+HKR,, UseEDIDOnlyCRTMode
+
+[DisableCommonUserInterface_AddSwSettings]
+;If this Registry key is set to 1 then CUI is not Loaded by INBOX driver.
+HKR,, CUINotRequired, %REG_DWORD%, 1
+
+[DisableCommonUserInterface_DelSwSettings]
+HKR,, CUINotRequired
+
+
+; END DEVICE SPECIFIC INF SWITCHES
+
+[iCNT0.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iCNT1.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iEGL0.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iEGL1.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iILKM0.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iILKD0.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+;
+; Source file information
+;
+
+[SourceDisksNames]
+3426=windows cd
+
+[SourceDisksFiles]
+igdkmd64.sys = 3426
+igdumd64.dll = 3426
+igdumd32.dll = 3426
+
+igkrng500.bin = 3426
+igkrng575.bin = 3426
+
+igcompkrng500.bin = 3426
+igcompkrng575.bin = 3426
+
+igfcg500m.bin = 3426
+igfcg575m.bin = 3426
+
+iglhxs64.vp = 3426
+iglhxo64.vp = 3426
+iglhxc64.vp = 3426
+iglhxg64.vp = 3426
+iglhxa64.vp = 3426
+iglhxa64.cpa = 3426
+
+iglhcp64.dll = 3426
+iglhcp32.dll = 3426
+iglhsip64.dll = 3426
+iglhsip32.dll = 3426
+
+igd10umd32.dll = 3426
+igd10umd64.dll = 3426
+
+
+[CUISDK.DelReg]
+HKR,Igfxext
+
+[PowerPlanSettings]
+;Intel Graphics Power Plan
+Subgroup = {44F3BECA-A7C0-460e-9DF2-BB8B99E0CBA6}, "Intel(R) Graphics Settings", "Configure Intel(R) Graphics Settings"
+Setting = {3619C3F2-AFB2-4afc-B0E9-E7FEF372DE36},"Intel(R) Graphics Power Plan", "Configure Intel(R) Graphics Power Plan"
+
+Value = 0, "Maximum Battery Life", "Maximum Battery", %REG_DWORD%, 0
+Value = 1, "Balanced", "Balanced", %REG_DWORD%, 1
+Value = 2, "Maximum Performance", "Maximum Performance", %REG_DWORD%, 2
+
+Default = %GUID_MAX_POWER_SAVINGS%, %AC%, 0
+Default = %GUID_MAX_POWER_SAVINGS%, %DC%, 0
+Default = %GUID_TYPICAL_POWER_SAVINGS%, %AC%, 1
+Default = %GUID_TYPICAL_POWER_SAVINGS%, %DC%, 1 
+Default = %GUID_MIN_POWER_SAVINGS%, %AC%, 2
+Default = %GUID_MIN_POWER_SAVINGS%, %DC%, 2
+
+[Strings]
+
+;DPPE
+GUID_MAX_POWER_SAVINGS = "{a1841308-3541-4fab-bc81-f71556f20b4a}"
+GUID_TYPICAL_POWER_SAVINGS = "{381b4222-f694-41f0-9685-ff5bb260df2e}"
+GUID_MIN_POWER_SAVINGS = "{8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c}"
+AC = 0
+DC = 1
+
+;
+; Customizable Strings
+;
+CUIDeviceIndependentKey="Software\Intel\Display\igfxcui"
+DisplayKey="Software\Intel\Display"
+CUIDriverOldShareKey="Software\Intel\CUI"
+
+;
+; Non-Localizable Strings
+;
+
+REG_SZ         = 0x00000000
+REG_MULTI_SZ   = 0x00010000
+REG_DWORD      = 0x00010001
+REG_BINARY     = 0x00000001
+SERVICEROOT    = "System\CurrentControlSet\Services"
+
+;
+; Localizable Strings
+;
+DiskId      = "Intel(R) Graphics Media Accelerator Driver for Windows"
+Intel       = "Intel Corporation"
+iCNTG0      = "Mobile Intel(R) 4 Series Express Chipset Family (Microsoft Corporation - WDDM 1.1)"
+iCNTG1      = "Mobile Intel(R) 4 Series Express Chipset Family (Microsoft Corporation - WDDM 1.1)"
+iEGLG0      = "Intel(R) 4 Series Internal Chipset (Microsoft Corporation - WDDM 1.1)"
+iEGLG1      = "Intel(R) 4 Series Internal Chipset (Microsoft Corporation - WDDM 1.1)"
+iEGLQ4G0    = "Intel(R) Q45/Q43 Express Chipset (Microsoft Corporation - WDDM 1.1)"
+iEGLQ4G1    = "Intel(R) Q45/Q43 Express Chipset (Microsoft Corporation - WDDM 1.1)"
+iEGLG4G0    = "Intel(R) G45/G43 Express Chipset (Microsoft Corporation - WDDM 1.1)"
+iEGLG4G1    = "Intel(R) G45/G43 Express Chipset (Microsoft Corporation - WDDM 1.1)"
+iEGLGVG0    = "Intel(R) G41 Express Chipset (Microsoft Corporation - WDDM 1.1)"
+iEGLGVG1    = "Intel(R) G41 Express Chipset (Microsoft Corporation - WDDM 1.1)"
+iEGLGB0      = "Intel(R) B43 Express Chipset (Microsoft Corporation - WDDM 1.1)"
+iEGLGB1      = "Intel(R) B43 Express Chipset (Microsoft Corporation - WDDM 1.1)"
+iEGLGBU0    = "Intel(R) B43 Express Chipset (Microsoft Corporation - WDDM 1.1)"
+iEGLGBU1    = "Intel(R) B43 Express Chipset (Microsoft Corporation - WDDM 1.1)"
+iILKGM0     = "Intel(R) HD Graphics (Microsoft Corporation - WDDM 1.1)"
+iILKG0      = "Intel(R) HD Graphics (Microsoft Corporation - WDDM 1.1)"

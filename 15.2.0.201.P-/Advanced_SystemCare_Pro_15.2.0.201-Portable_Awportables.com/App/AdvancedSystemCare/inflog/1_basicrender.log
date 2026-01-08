@@ -1,0 +1,85 @@
+;++
+;
+; Copyright (c) 2010 Microsoft Corporation
+;
+; Module Name:
+;
+;    BasicRender.inf
+;
+; Abstract:
+;
+;    Inf file for the BasicRender driver
+;
+;--
+
+[Version]
+Signature = "$Windows NT$"
+Class=System
+ClassGuid={4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider=%MS%
+DriverVer = 06/21/2006,10.0.19041.2006
+
+[SourceDisksNames]
+3426=windows cd
+
+[SourceDisksFiles]
+BasicRender.sys = 3426
+
+[DestinationDirs]
+BasicRender.Miniport = 13
+
+[Manufacturer]
+%MS%=BasicRender.Mfg,NTamd64
+
+[ControlFlags]
+ExcludeFromSelect=*
+
+[BasicRender.Mfg.NTamd64]
+%BasicRender% = BasicRender,ROOT\BASICRENDER
+
+[BasicRender]
+FeatureScore=FB
+CopyFiles=BasicRender.Miniport
+
+[BasicRender.Miniport]
+BasicRender.sys,,,0x100
+
+; Service Installation
+
+[BasicRender.Services]
+AddService = BasicRender, 0x00000002, BasicRender_Generic_Service_Inst, BasicRender_EventLog_Inst
+
+[BasicRender_EventLog_Inst]
+AddReg = BasicRender_EventLog_AddReg
+
+[BasicRender_EventLog_AddReg]
+HKR,,EventMessageFile,%REG_EXPAND_SZ%,"%%SystemRoot%%\System32\IoLogMsg.dll"
+HKR,,TypesSupported,%REG_DWORD%,7
+
+[BasicRender_Generic_Service_Inst]
+ServiceType    = 1                  ; SERVICE_KERNEL_DRIVER
+StartType      = 1                  ; SERVICE_SYSTEM_START
+ErrorControl   = 0                  ; SERVICE_ERROR_IGNORE
+LoadOrderGroup = Video
+ServiceBinary  = %13%\BasicRender.sys
+AddReg         = BasicRender_Generic_Service_AddReg
+
+[BasicRender_Generic_Service_AddReg]
+HKR,Parameters,SingleDeviceInstall,%REG_DWORD%,1
+
+[Strings]
+
+;
+; Non-Localizable Strings
+;
+
+REG_MULTI_SZ  = 0x00010000
+REG_EXPAND_SZ = 0x00020000
+REG_DWORD     = 0x00010001
+
+;
+; Localizable Strings
+;
+
+MS= "Microsoft"
+BasicRender="Microsoft Basic Render Driver"

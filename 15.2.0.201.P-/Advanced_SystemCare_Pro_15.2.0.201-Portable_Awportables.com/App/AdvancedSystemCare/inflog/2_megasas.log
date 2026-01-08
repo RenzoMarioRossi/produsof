@@ -1,0 +1,185 @@
+; INF file for MegaRaid family of RAID controllers.
+;********************************************************************
+;                                                                    *
+;   Copyright 2014 LSI Corp., Inc. All rights reserved.              *
+;                                                                    *
+;   This file is property of LSI Corp., Inc. and is licensed for     *
+;   use as is.  The receipt of or possession of this file does not   *
+;   convey any rights to modify its contents, in whole, or in part,  *
+;   without the specific written consent of LSI Corp., Inc.          *
+;                                                                    *
+;								     *
+; LSI is a trademark of LSI Corporation in the United States and     *
+; other countries.						     *
+; Avago Technologies is a trademark of Avago Technologies in the     *
+; United States and other countries.				     *
+;								     *
+; Copyright © 2013-2014 LSI Corporation.			     *
+; Copyright © 2013-2014 Avago Technologies All rights reserved       *
+;                                                                    *
+;********************************************************************
+
+[version]
+Signature   ="$Windows NT$"
+Class       = SCSIAdapter
+ClassGUID   = {4D36E97B-E325-11CE-BFC1-08002BE10318}
+Provider    = %LSI%
+DriverVer   = 03/02/2015,6.706.06.00
+
+
+[Manufacturer]
+%LSI% = LSI, NTx86, NTamd64
+%DELL% = DELL, NTx86, NTamd64
+
+[SourceDisksNames]
+3426 = windows cd
+
+[SourceDisksFiles]
+megasas.sys = 3426
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[ControlFlags]
+ExcludeFromSelect = *
+
+[Install_INT.NT]
+CopyFiles = @megasas.sys
+
+[Install_INT.NT.HW]
+Include = machine.inf
+Needs   = PciIoSpaceNotRequired.HW
+
+[Install_INT.NT.Services]
+AddService = megasas, %SPSVCINST_ASSOCSERVICE%, Driver_Install, EventLog_Install
+
+[Install_MSI.NT]
+CopyFiles = @megasas.sys
+
+[Install_MSI.NT.HW]
+Include = machine.inf
+Needs   = PciIoSpaceNotRequired.HW
+AddReg  = Install_AddReg_HW
+
+[Install_AddReg_HW]
+HKR, Interrupt Management\MessageSignaledInterruptProperties, MSISupported, %REG_DWORD%, %MSI_ENABLED%
+HKR, Interrupt Management\Affinity Policy, DevicePolicy, %REG_DWORD%, %AcrossAllProcessors%
+HKR, Interrupt Management\Affinity Policy, DevicePriority, %REG_DWORD%, %IrqPriorityHigh%
+HKR, Interrupt Management\Affinity Policy, GroupPolicy, %REG_DWORD%, 1
+
+[Install_MSI.NT.Services]
+AddService = megasas, %SPSVCINST_ASSOCSERVICE%, Driver_Install, EventLog_Install
+
+[Driver_Install]
+ServiceType    = %SERVICE_KERNEL_DRIVER% 
+StartType      = %SERVICE_BOOT_START% 
+ErrorControl   = %SERVICE_ERROR_NORMAL% 
+ServiceBinary  = %12%\megasas.sys
+LoadOrderGroup = SCSI Miniport
+AddReg         = Parms_AddReg
+
+[Parms_AddReg]
+HKR, "Parameters", %BUSTYPE_NAME%, %REG_DWORD%, %BUSTYPE_RAID%
+HKR, "Parameters\PnpInterface", %PCIBUS%, %REG_DWORD%, 1
+HKR, "Parameters\Device", DriverParameter, 0x00000000, "nobusywait=1"
+HKR, "Parameters\Device", %512eKey%, %REG_DWORD%, %ENABLED%
+HKR, "Parameters", %TIMEOUT_VALUE%, %REG_DWORD%, %TIMEOUT_SECONDS%
+
+[EventLog_Install]
+AddReg = EventLog_AddReg
+
+[EventLog_AddReg]
+HKR,,EventMessageFile, %REG_EXPAND_SZ%, %%SystemRoot%%\System32\IoLogMsg.dll
+HKR,,TypesSupported, %REG_DWORD%, 7
+
+[LSI.NTx86]
+; LSI - 1068 Series:
+%mraidsasGeneric.DeviceDesc%        = Install_INT, PCI\VEN_1000&DEV_0409
+%mraidsasGeneric.DeviceDesc%        = Install_INT, PCI\VEN_1000&DEV_0411
+%mraidsasGeneric.DeviceDesc%        = Install_INT, PCI\VEN_1000&DEV_0413
+
+; LSI - 1078 Series:
+%mraidsasGeneric.DeviceDesc%        = Install_INT, PCI\VEN_1000&DEV_0060
+
+; LSI - 2004 Series:
+%mraidsasGenericROMB.DeviceDesc%    = Install_MSI, PCI\VEN_1000&DEV_0071
+
+; LSI - 2008 Series:
+%mraidsasGeneric.DeviceDesc%        = Install_MSI, PCI\VEN_1000&DEV_0073
+
+; LSI - 2108 Series:
+%mraidsasGeneric.DeviceDesc%        = Install_MSI, PCI\VEN_1000&DEV_0078
+%mraidsasGeneric.DeviceDesc%        = Install_MSI, PCI\VEN_1000&DEV_0079
+
+
+
+[LSI.NTamd64]
+; LSI - 1068 Series:
+%mraidsasGeneric.DeviceDesc%        = Install_INT, PCI\VEN_1000&DEV_0409
+%mraidsasGeneric.DeviceDesc%        = Install_INT, PCI\VEN_1000&DEV_0411
+%mraidsasGeneric.DeviceDesc%        = Install_INT, PCI\VEN_1000&DEV_0413
+
+; LSI - 1078 Series:
+%mraidsasGeneric.DeviceDesc%        = Install_INT, PCI\VEN_1000&DEV_0060
+
+; LSI - 2004 Series:
+%mraidsasGenericROMB.DeviceDesc%    = Install_MSI, PCI\VEN_1000&DEV_0071
+
+; LSI - 2008 Series:
+%mraidsasGeneric.DeviceDesc%        = Install_MSI, PCI\VEN_1000&DEV_0073
+
+; LSI - 2108 Series:
+%mraidsasGeneric.DeviceDesc%        = Install_MSI, PCI\VEN_1000&DEV_0078
+%mraidsasGeneric.DeviceDesc%        = Install_MSI, PCI\VEN_1000&DEV_0079
+
+
+
+[DELL]
+
+[DELL.NTx86]
+;Dell - PERC5 Series:
+%perc5E.DeviceDesc%                 = Install_INT, PCI\VEN_1028&DEV_0015&SUBSYS_1F011028
+%perc5I.DeviceDesc%                 = Install_INT, PCI\VEN_1028&DEV_0015&SUBSYS_1F021028
+%perc5in.DeviceDesc%                = Install_INT, PCI\VEN_1028&DEV_0015&SUBSYS_1F031028
+
+[DELL.NTamd64]
+; Dell - PERC5 Series:
+%perc5E.DeviceDesc%                 = Install_INT, PCI\VEN_1028&DEV_0015&SUBSYS_1F011028
+%perc5I.DeviceDesc%                 = Install_INT, PCI\VEN_1028&DEV_0015&SUBSYS_1F021028
+%perc5in.DeviceDesc%                = Install_INT, PCI\VEN_1028&DEV_0015&SUBSYS_1F031028
+
+[Strings]
+;Localizable Strings needed for HBA naming in Windows UI
+
+LSI = "AvagoTech"
+mraidsasGeneric.DeviceDesc          = "AVAGO MegaRAID SAS Adapter"
+mraidsasGenericROMB.DeviceDesc      = "AVAGO MegaRAID SAS PCI Express ROMB"
+
+DELL = "DELL"
+perc5E.DeviceDesc                   = "DELL PERC 5/E Adapter"
+perc5I.DeviceDesc                   = "DELL PERC 5/i Adapter"
+perc5in.DeviceDesc                  = "DELL PERC 5/i Integrated"
+
+;*******************************************
+;Non-Localizable strings
+
+SPSVCINST_ASSOCSERVICE = 0x00000002
+SERVICE_KERNEL_DRIVER  = 1
+SERVICE_BOOT_START     = 0
+SERVICE_ERROR_NORMAL   = 1
+REG_EXPAND_SZ          = 0x00020000
+REG_DWORD              = 0x00010001
+
+PCIBUS                  = 5
+TIMEOUT_SECONDS         = 60
+TIMEOUT_VALUE           = "IoTimeoutValue"
+BUSTYPE_NAME            = "BusType"
+BUSTYPE_RAID            = 8
+
+MSI_ENABLED             = 1
+AcrossAllProcessors     = 5
+IrqPriorityHigh         = 3
+
+512eKey 		= "EnableQueryAccessAlignment"
+ENABLED 		= 1
+DISABLED		= 0

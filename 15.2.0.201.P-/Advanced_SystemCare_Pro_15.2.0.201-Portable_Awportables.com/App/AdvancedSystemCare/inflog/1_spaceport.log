@@ -1,0 +1,60 @@
+;
+; Copyright (c) Microsoft Corporation.  All rights reserved.
+;
+
+[Version]
+Signature = "$WINDOWS NT$"
+Class     = SCSIAdapter
+ClassGUID = {4D36E97B-E325-11CE-BFC1-08002BE10318}
+Provider  = %MSFT%
+DriverVer = 06/21/2006,10.0.19041.1949
+
+[SourceDisksNames]
+3426 = windows cd
+
+[SourceDisksFiles]
+spaceport.sys = 3426
+spacedump.sys = 3426
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[Manufacturer]
+%MSFT% = Microsoft, NTamd64
+
+[Microsoft.NTamd64]
+%Spaceport_DeviceDesc% = Spaceport_Install, Root\Spaceport
+
+[Spaceport_Install]
+CopyFiles = Spaceport_CopyFiles
+
+[Spaceport_CopyFiles]
+spaceport.sys,,, 0x100
+spacedump.sys,,, 0x100
+
+[Spaceport_Install.Services]
+AddService = spaceport, 2, Spaceport_Service, Spaceport_Eventlog
+
+[Spaceport_Service]
+DisplayName    = %Spaceport_ServiceDesc%
+ServiceType    = 1
+StartType      = 0
+ErrorControl   = 3
+ServiceBinary  = %12%\spaceport.sys
+LoadOrderGroup = "System Bus Extender"
+AddReg         = Spaceport_Service_AddReg
+
+[Spaceport_Service_AddReg]
+HKR,, Tag, 0x00010001, 8
+
+[Spaceport_Eventlog]
+AddReg = Spaceport_Eventlog_AddReg
+
+[Spaceport_Eventlog_AddReg]
+HKR,, EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\iologmsg.dll"
+HKR,, TypesSupported,   0x00010001, 7
+
+[Strings]
+MSFT                  = "Microsoft"
+Spaceport_DeviceDesc  = "Microsoft Storage Spaces Controller"
+Spaceport_ServiceDesc = "Storage Spaces Driver"

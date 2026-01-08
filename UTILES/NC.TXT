@@ -1,0 +1,16 @@
+                                NORTON
+                                ~~~~~~
+Norton es una serie de aplicaciones de software, en versiones para DOS y 
+Windows.
+
+Los m s conocidos son:    
+
+- Norton Antivirus (tambi‚n conocido como NAV)
+- Norton Utilidades: incluye NDD (Norton Disk Doctor), 
+                             NDiags (Norton Diagnostics), 
+                             Sysinfo (System Information), entre otros.
+- Norton Comander (o Comandante Norton, NC, CN): Este es un Entorno Operativo,
+                 un modo de trabajo que permite realizar operaciones con 
+                 archivos (copiar, renombrar, borrar, crear, editar, etc.) sin
+                 necesidad de memorizar los comandos del Sistema Operativo.
+

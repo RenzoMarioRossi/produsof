@@ -1,0 +1,73 @@
+; NETSSTPA.INF -- Secure Socket Tunneling Protocol WAN Miniport
+;
+; Copyright (c) Microsoft Corporation.  All rights reserved.
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %Msft%
+DriverVer = 06/21/2006,10.0.19041.1
+
+[ControlFlags]
+ExcludeFromSelect = *
+PreConfigureDriver = *
+
+[Manufacturer]
+%Msft% = Msft, NTamd64
+
+[Msft.NTamd64]
+; DisplayName                 Section               DeviceID
+; -----------                 -------               --------
+%Mp-Sstp-Dispname%          = Ndi-Mp-Sstp,          "MS_SstpMiniport"
+
+[Ndi-Mp-Sstp]
+Characteristics = 0x0029    ; NCF_VIRTUAL | NCF_HIDDEN | NCF_NOT_USER_REMOVABLE
+AddReg          = Ndi-Reg-Mp-Sstp
+*IfType         = 131		; IF_TYPE_TUNNEL. 
+*MediaType      = 12		; NdisMediumCoWan 
+*PhysicalMediaType = 0		; NdisPhysicalMediumUnspecified 
+
+;-------------------------------------------------------------------------
+; NDI AddReg sections.
+;-------------------------------------------------------------------------
+
+[Ndi-Reg-Mp-Sstp]
+HKR, Ndi,            Service,           0,          "RasSstp"
+HKR, Ndi\Interfaces, UpperRange,        0,          "ndiscowan"
+HKR, Ndi\Interfaces, LowerRange,        0,          "nolower"
+HKR, ,               MinWanEndpoints,   0x00010001, 0
+HKR, ,               MaxWanEndpoints,   0x00010001, 3
+HKR, ,               WanEndpoints,      0x00010003, 2
+
+;-------------------------------------------------------------------------
+; [Services] sections.
+;   1 = SPSVCINST_TAGTOFRONT
+;   2 = SPSVCINST_ASSOCSERVICE
+;   4 = SPSVCINST_DELETEEVENTLOGENTRY
+;-------------------------------------------------------------------------
+
+[Ndi-Mp-Sstp.Services]
+AddService = RasSstp,      2, Svc-Mp-Sstp
+
+;-------------------------------------------------------------------------
+; [Service Install] sections.
+;-------------------------------------------------------------------------
+
+
+[Svc-Mp-Sstp]
+DisplayName     = "@%%systemroot%%\system32\sstpsvc.dll,-202"
+ServiceType     = 1 ;SERVICE_KERNEL_DRIVER
+StartType       = 3 ;SERVICE_DEMAND_START
+ErrorControl    = 1 ;SERVICE_ERROR_NORMAL
+ServiceBinary   = %12%\rassstp.sys
+Description     = "@%%systemroot%%\system32\sstpsvc.dll,-202"
+
+;-------------------------------------------------------------------------
+; [Event Log] sections.
+;-------------------------------------------------------------------------
+
+[Strings]
+Msft = "Microsoft"
+
+Mp-Sstp-DispName            = "WAN Miniport (SSTP)"

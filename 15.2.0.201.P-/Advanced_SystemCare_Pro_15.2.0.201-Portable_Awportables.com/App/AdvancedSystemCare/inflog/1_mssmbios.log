@@ -1,0 +1,80 @@
+; Copyright (c) Microsoft Corporation.  All rights reserved.
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider=%MSFT%
+DriverVer = 06/21/2006,10.0.19041.1
+
+[SourceDisksNames]
+3426=windows cd
+
+[SourceDisksFiles]
+mssmbios.sys       = 3426
+
+[DestinationDirs]
+DefaultDestDir = 12                ; DIRID_DRIVERS
+
+[ControlFlags]
+BasicDriverOk=*
+ExcludeFromSelect=*
+
+[Manufacturer]
+%GENDEV_MFG%=GENDEV_SYS,NTamd64
+
+[GENDEV_SYS.NTamd64]
+%Root\MSSMBios.DeviceDesc%     = MSSMBIOS_DRV, Root\MSSMBios ; MSSMBios Driver
+
+;
+; General installation section
+;
+
+[MSSMBIOS_DRV]
+CopyFiles=Mssmbios_CopyFiles
+
+[Mssmbios_CopyFiles]
+mssmbios.sys,,,0x100 ;COPYFLG_PROTECTED_WINDOWS_DRIVER_FILE
+
+;
+; Service Installation
+;
+
+[MSSMBIOS_DRV.Services]
+AddService = mssmbios, %SPSVCINST_ASSOCSERVICE%, MSSMBIOS_DRV.ServiceInstall
+
+[MSSMBIOS_DRV.ServiceInstall]
+DisplayName    = %mssmbios_svcdesc%
+ServiceType    = %SERVICE_KERNEL_DRIVER%
+StartType      = %SERVICE_SYSTEM_START%
+ErrorControl   = %SERVICE_ERROR_NORMAL%
+ServiceBinary  = %12%\mssmbios.sys
+
+[Strings]
+
+;
+; localizable
+;
+
+MSFT = "Microsoft"
+
+;*******************************************
+;device descriptions
+
+GENDEV_MFG = "(Standard system devices)"
+Root\MSSMBios.DeviceDesc      = "Microsoft System Management BIOS Driver"
+
+;*******************************************
+;service descriptions
+mssmbios_svcdesc = "Microsoft System Management BIOS Driver"
+
+;
+; Non-Localizable Strings
+;
+
+SPSVCINST_ASSOCSERVICE = 0x00000002
+SERVICE_KERNEL_DRIVER  = 1
+SERVICE_SYSTEM_START   = 1
+SERVICE_BOOT_START     = 0
+SERVICE_ERROR_NORMAL   = 1
+SERVICE_ERROR_CRITICAL = 3

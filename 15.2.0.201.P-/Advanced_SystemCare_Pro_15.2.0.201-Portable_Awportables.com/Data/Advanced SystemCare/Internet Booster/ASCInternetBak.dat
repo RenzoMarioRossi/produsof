@@ -1,0 +1,12 @@
+[IETCPBooster]
+1000=2147483650=\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters=EnablePMTUDiscovery=-1
+1001=2147483650=\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters=EnablePMTUBHDetect=-1
+1002=2147483650=\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters=SackOpts=-1
+1003=2147483650=\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters=DefaultTTL=-1
+1004=2147483650=\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters=TcpMaxDupAcks=-1
+1005=2147483650=\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters=Tcp1323Opts=-1
+1006=2147483650=\SOFTWARE\Microsoft\Internet Explorer\MAIN\FeatureControl\FEATURE_MAXCONNECTIONSPERSERVER=explorer.exe=2
+1007=2147483650=\SOFTWARE\Microsoft\Internet Explorer\MAIN\FeatureControl\FEATURE_MAXCONNECTIONSPERSERVER=iexplore.exe=-1
+1008=2147483650=\SOFTWARE\Microsoft\Internet Explorer\MAIN\FeatureControl\FEATURE_MAXCONNECTIONSPER1_0SERVER=explorer.exe=4
+1009=2147483650=\SOFTWARE\Microsoft\Internet Explorer\MAIN\FeatureControl\FEATURE_MAXCONNECTIONSPER1_0SERVER=iexplore.exe=-1
+1010=2147483650=\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters=SizReqBuf=-1

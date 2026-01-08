@@ -1,0 +1,779 @@
+<CFGRIDCOLUMN><CFRGRIDROW>&times;&times;&times;IMPRESION DE COMPROBANTES
+
+Palabras-Clave :
+
+Variables de la imputaci¢n contable :
+
+   ~9999-9999  : Suma de los montos del asiento que entran 
+                 dentro del intervalo de cuentas. 
+   ~C9999-9999 : C¢digo de la primer cuenta del asiento que entra 
+                 dentro del intervalo de cuentas. 
+   ~N9999-9999 : Nombre de la primer cuenta del asiento que entra 
+                 dentro del intervalo de cuentas. 
+   ~U9999-9999 : C.U.I.T. de la primer cuenta del asiento que entra 
+                 dentro del intervalo de cuentas. 
+   ~K9999-9999 : Comentario del primer registro en el que la cuenta entra
+                 dentro del intervalo de cuentas. 
+   ~S9999-9999 : Saldo de la primer cuenta del asiento que entra
+                 dentro del intervalo de cuentas. A la fecha del
+                 comprobante que se est  registrando.
+   ~Z9999-9999 : Monto Cancelado  de la primer cuenta del asiento que entra
+                 dentro del intervalo de cuentas.
+   ~W9999-9999 : Monto Pendiente  de la primer cuenta del asiento que entra
+                 dentro del intervalo de cuentas.
+   ~E9999-9999 : Suma de los DEBES CONTABLES de las cuentas que entran en el 
+                 intervalo. En d¡gitos.
+   ~F9999-9999 : Suma de los HABERES CONTABLES de las cuentas que entran en el 
+                 intervalo. En d¡gitos.
+   ~G9999-9999 : Suma de los DEBES NO CONTABLES de las cuentas que entran 
+                 en el intervalo. En d¡gitos.
+   ~H9999-9999 : Suma de los HABERES NO CONTABLES de las cuentas que entran 
+                 en el intervalo. En d¡gitos.
+   ~X9999-9999 : Suma de los DEBES de las cuentas que entran en el 
+                 intervalo. En letras.
+   ~R9999-9999 : Suma de los HABERES de las cuentas que entran en el 
+                 intervalo. En Letras
+   ~V9999-9999 : Fecha de Vencimiento  de la primer cuenta del asiento que 
+                 entra dentro del intervalo de cuentas.
+   ~CD99       : Comentario del 99‚simo d‚bito del asiento contable.
+   ~CH99       : Comentario del 99‚simo cr‚dito del asiento contable.
+   ~MD99       : Monto del 99‚simo d‚bito del asiento contable.
+   ~MH99       : Monto del 99‚simo cr‚dito del asiento contable.
+   ~VD99       : Fecha de vencimiento del 99‚simo d‚bito del asiento contable.
+   ~VH99       : Fecha de vencimiento del 99‚simo cr‚dito del asiento contable.
+   ~ND99       : Nombre de la cuenta del 99‚simo d‚bito del asiento contable.
+   ~NH99       : Nombre de la cuenta del 99‚simo cr‚dito del asiento contable.
+   ~MCA        : Monto cancelado 
+   ~MCP        : Monto cancelado pendiente
+Variables de la lista de ¡tems del comprobante :
+   
+   ~QXXXXXXYYYYYY : Suma de las cantidades de los ¡tems cuyo c¢digo entra
+                    dentro del intervalo XXXXXX e YYYYYY
+   ~PXXXXXXYYYYYY : Suma de cantidad*precio de los ¡tems cuyo c¢digo entra
+                    dentro del intervalo XXXXXX e YYYYYY
+
+Observaciones del documento   
+   ~O99        : Observaciones del 99 orden en el asiento.
+
+////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////
+{"~EDI", TEmpDir},    {"~ENU", TEmpNum},    {"~EDO", TEmpDom},
+{"~ETE", TEmpTel},    {"~ELO", TEmpLoc},    {"~EPR", TEmpPro},
+{"~ETD", TEmpTip},    {"~ECU", TEmpCui},    {"~EIV", TEmpIva},
+{"~EIB", TEmpIng},    {"~ERS", TEmpRaz},    {"~SDA", TDesArtic},
+////////////////////////////////////////////////////////////////
+{"~ACC", IActCodigo},    
+{"~ACN", IActNombre},    
+{"~ACD", IActDomicilio}, 
+{"~ACT", IActTelefono},  
+{"~ACL", IActLocalidad}, 
+{"~ACP", IActProvincia}, 
+{"~ACU", IActCuit},      
+{"~ACI", IActIva},       
+{"~ACQ", IActTipoDoc},   
+{"~ACZ", IActZona},
+{"~ACA", IActLista},
+{"~ACF", IActLetraFiscal},
+{"~ACG", IActTipoDocDGI},
+{"~ACB", IActIngBrut},
+{"~ACS", IActSaldo},
+{"~ACH", IActCheques},
+////////////////// Datos de Cheques /////////
+{"~HOI", TChequeOrden},
+{"~HNU", TChequeNumero},
+{"~HMO", TChequeMonto},
+{"~HBA", TChequeBanco},
+{"~HCG", TChequeClearing},
+{"~HFE", TChequeFecha},
+{"~HOD", TChequeOtroDato},
+{"~HFI", TChequeFirma},
+{"~HCL", TChequeCtaCliente},
+{"~HDE", TChequeOrdenDeb},
+{"~HDI", TChequeDocIngreso},
+{"~HCR", TChequeOrdenCre},
+{"~HDS", TChequeDocSalida},
+{"~HCU", TChequeCuitLibr},
+{"~HSU", TChequeSucBanco},
+{"~HVA", TChequeCtaValores},
+{"~HTO", TChequeTotalCheq},
+//////////////// Datos Adicionales Cliente /////////
+{"~DA1", TDAAct1},
+
+
+////////////////////////////////////////////////////////////////////////////////
+Informe de Usuarios
+como primer caracter poner ù(ALT 249)G
+para que haga una pausa ùP
+en fecha : Primer dia del mes actual ~FHI 
+en fecha : Ultimo dia del mes actual ~FAF 
+en fecha : Primer dia del mes aNTERIOR ~FAI
+en fecha : Ultimo del mes aNTERIOR ~ 
+~F+ un numero  1-9 suma 
+~F- un numero  1-9 resta
+////////////////////////////////////////////////////////////////////////////////
+Informes de Saldos
+^^^^^^^^^^^^^^^^^^  Debe, Haber o Saldo
+                    ³   Inicial. Final (Ejercicio) o Periodo
+                    ³   ³   Inicial o Vencimiento
+                    ³   ³   ³   Contable, No Contable o Ambos
+                             
+                   ÚÄÄÂÄÄÄÂÄÄÄÂÄÄÄ¿
+En la Linea:    ~LS³D ³ I ³ I ³ C ³
+                   ³H ³ F ³ V ³ N ³
+                   ³S ³ P ³I/V³ A ³
+                   ÀÄÄÁÄÄÄÁÄÄÄÁÄÄÄÙ
+
+En el Total ~TS Idem Linea
+
+Ej:    Para Debe  del Periodo con orden inical y contable   :  ~LSDPIC
+
+Ej:    Para debe Final con orden inical y contable:  ~LSDFIC
+
+              
+~VA43   Pago en valores   VA45  totales
+~VA44   Deuda real (~VA36 o LSSFVC) + VA43    VA46 Total
+~VA30   Saldo que tendra a 15 d¡as VA27 Total
+~VA50   Saldo que tendra a 30 d¡as VA59 Total
+~VA53   Saldo que tendra a 60 d¡as VA62 Total
+~VA56   Saldo que tendra a + de 60 d¡as VA65 Total
+
+
+Fecha Inicial 
+saldos antes de la fecha inicial del informe
+VA22  = LSDIIC
+VA23  = LSHIIC
+VA24  = LSSIIC
+  Totales
+VA19  = TSDIIC
+VA20  = TSHIIC
+VA21  = TSSIIC
+Fecha Inicial 
+saldos hasta la fecha final del informe
+
+VA28  =  ?
+VA29  =  ?    Ver si andan bien
+VA30  =       esta en comflicto con saldo a 15 d¡as
+  Totales
+VA25  =  ?
+VA26  =  ?
+VA27  =       esta en comflicto con saldo a 15 d¡as  total
+
+Fecha Inicial 
+saldos del periodo entre las fechas del informe
+
+~VA1011 =   ~LSDPIC    
+~VA1111 =   ~LSHPIC    
+~VA1211 =   ~LSSPIC   
+Totales
+
+~VA0711 =   ~TSDPIC    
+~VA0811 =   ~TSHPIC    
+~VA0911 =   ~TSSPIC   
+
+
+Fecha Vencimiento
+saldos antes de la fecha inicial del informe
+~VA1611  =  ~LSDIVC    
+~VA1711  =  ~LSHIVC    
+~VA1811  =  ~LSSIVC    
+Totales
+
+~VA1311  =  ~TSDIVC    
+~VA1411  =  ~TSHIVC    
+~VA1511  =  ~TSSIVC    
+
+Fecha Vencimiento
+saldos hasta la fecha final del informe
+~VA3411   = ~LSDFVC    
+~VA3511   = ~LSHFVC    
+~VA3611   = ~LSSFVC    
+
+Totales
+~VA3111   = ~TSDFVC    
+~VA3211   = ~TSHFVC    
+~VA3311   = ~TSSFVC    
+
+
+Fecha Vencimiento
+saldos del periodo entre las fechas del informe
+
+~VA4011 =   ~LSDPVC  
+~VA4111 =   ~LSHPVC  
+~VA4211 =   ~LSSPVC  
+Totales
+~VA3711 =   ~TSDPVC  
+~VA3811 =   ~TSHPVC  
+~VA3911 =   ~TSSPVC  
+  
+  
+Ejercicio
+~VA0411 =  ~LSDFIC
+~VA0511 =  ~LSHFIC
+~VA0611 =  ~LSSFIC
+Totales
+~VA0111 =  ~TSDFIC
+~VA0211 =  ~TSHFIC
+~VA0311 =  ~TSSFIC
+
+  
+////////////////////////////////////////////////////////////////////////////////
+
+
+
+INFORME DE STOCK
+
+Palabras-Clave :
+
+Datos generales de ¡tem
+   ~SCO : Codigo de Stock
+   ~SDE: Descripci¢n de Stock
+   ~SAR: Articulo de Stock
+   ~SMI: Stock Minimo
+   ~SUB: Ubicacion de Stock
+   ~SXT: Existencia de Stock
+   ~SUN: Unidades de Stock
+   ~LAC: Lista Actual	
+   ~SRC : C¢digo del rubro
+   ~SRU : Descripci¢n del rubro
+   ~SMC : C¢digo de la marca
+   ~MAR : Descripci¢n de la marca
+Precios
+   ~$99 : Precio seg£n lista 99, sin IVA, mas Imp. Interno.
+   ~%99 : Precio seg£n lista 99, con IVA, mas Imp. Interno.
+   ~&99 : Precio seg£n lista 99, sin IVA ni Imp. Interno.
+   ~^99 : IVA seg£n lista 99.
+   ~#99 : El Impuesto interno, seg£n lista 99.
+   ~*99 : Precio seg£n lista 99, con IVA y sin ImpInt. (?)
+   ~$CO: Precio de Costo
+
+ÚÄÄÄÄÄÄÄÂÄÄÄÄÄÄÂÄÄÄÄÄÄÂÄÄÄÄÄÄÄ¿
+³Simbolo³ Neto ³I.V.A.³Imp.Int³
+ÃÄÄÄÄÄÄÄÅÄÄÄÄÄÄÅÄÄÄÄÄÄÅÄÄÄÄÄÄÄ´
+³   $   ³   x  ³      ³ x     ³
+ÃÄÄÄÄÄÄÄÅÄÄÄÄÄÄÅÄÄÄÄÄÄÅÄÄÄÄÄÄÄ´
+³   %   ³   x  ³  x   ³ x     ³
+ÃÄÄÄÄÄÄÄÅÄÄÄÄÄÄÅÄÄÄÄÄÄÅÄÄÄÄÄÄÄ´
+³   &   ³   x  ³      ³       ³
+ÃÄÄÄÄÄÄÄÅÄÄÄÄÄÄÅÄÄÄÄÄÄÅÄÄÄÄÄÄÄ´
+³   *   ³   x  ³  x   ³       ³
+ÃÄÄÄÄÄÄÄÅÄÄÄÄÄÄÅÄÄÄÄÄÄÅÄÄÄÄÄÄÄ´
+³   #   ³      ³      ³ x     ³
+ÃÄÄÄÄÄÄÄÅÄÄÄÄÄÄÅÄÄÄÄÄÄÅÄÄÄÄÄÄÄ´
+³   ^   ³      ³  x   ³       ³
+ÀÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÙ
+
+
+Valorizado de Stock (movxdep)
+==============================
+
+   Medio general
+------------------
+Valor[1]  : UniEnt  
+Valor[2]  : UniSal  
+Valor[5]  : UniEnt - UniSal 
+
+Valor[3]  : PesosEnt
+Valor[4]  : PesosSal
+Valor[6]  : PesosEnt - PesosSal
+
+Valor[7]  : SalCost  
+Valor[9]  : EntCost
+Valor[10] : EntCost - SalCost
+
+Valor[8]  : PesosSal - SalCost
+
+Valor[11] : ImpIntSal
+Valor[21] : ImpIntEnt
+
+Valor[12] : NetoSal
+Valor[22] : NetoEnt
+Valor[25] : NetoEnt - NetoSal
+
+Valor[13] : NetoSal * c4atod(RegParam->IVA, 5) / 100
+Valor[23] : NetoEnt * c4atod(RegParam->IVA, 5) / 100
+
+Valor[14] : FinalSal
+Valor[24] : FinalEnt
+Valor[26] : FinalEnt - FinalSal
+
+Valor[15] : SalVent
+Valor[16] : EntVent
+
+Valor[17] : SalVentIVA
+Valor[18] : EntVentIVA
+
+Valor[19] : (UniEnt - UniSal) * PrecVenta
+Valor[20] : (UniEnt - UniSal) * PrecVentaIVA
+
+////////////////////////////////////////////////////////////////////////////
+Variables de Resumen y Mayor
+VA01  Debes
+VA02  haberes
+VA03  Saldo
+
+VA04  Total de Debes
+VA05  Total de Haberes
+
+VA06  Total de Debes No Contabes
+VA07  Total de Haberes No Contabes
+VA08  Saldo no Contables
+
+VA09  Monto No cancelado
+
+
+
+
+ATENCION!!!! ABAJO DETALLE DE PALABRAS CLAVE DE RENDICION 
+
+
+!~IA[~TOR]
+RENDICION DE TURNO
+==================
+Playa : ~PLA - Fecha : ~TFE     - Orden : ~TOR- Encargado : ~TEN                              
+Detalle de estados de surtidores (s14H
+Surtidor           Inicial   Final     Venta  
+~SURTI                       
+~TAK              ~TAN       ~TAE       ~TAD            
+==============================================
+
+(s08H
+Detalle de cuentas corrientes
+(s3BCliente                        Venta(s0B
+~CTACT         
+~TCT                           ~TMO          
+============================================
+TOTAL CUENTAS CORRIENTES :   ~TCC               
+-1Detalle de cobranzas-0
+-1Cliente                            Cobranza -0
+~COBRA        
+~TCT                           ~TMO          
+============================================
+             TOTAL COBRANZAS : ~TTC            
+ 
+
+(s3BSalidas de caja
+Comentario                  | Monto  (s0B
+~SCAJA                      
+~TCO                        |~TMO           
+============================================
+    TOTAL SALIDAS DE CAJA :~TSC                
+
+(s14H
+(s3BVentas por Rubro     (s0B
+Item                     |Can.Cont  |$ Cont.   |Can C/C   | $ C/C    | Cant.NF  |$ NF      |Cant.Tot  |$ Total   |
+~RUBRO                    
+~TVC   ~TVS              |~RCO      |~PCO      |~RCC      |~PCC      |~NCA      |~NPR      |~TRT      |~TPP      |      
+
+(s08H
+(s3BT O T A L E S
+~IPAN
+
+Total venta combustible :~TRC          
+Total cobranza          :~TTC                     
+Total varios            :~VAR          
+Caja inicial            :~TCI          
+                     
+Subtotal                :~TSV          
+
+Total cuenta corriente  :~TCC          
+Total salidas           :~TSC          
+Saldo final             :~SAT          
+~FPAN                    
+============================================(s0B
+!~IA[]
+!~VA[~TOR]
+
+
+
+DETALLE DE PALABRAS CLAVE DE RENDICION
+
+{"~PLA", TPlaya   },  // 01 : N§ de playa. De RegPlaya
+{"~TFE", TTurFec  },  // 02 : Fecha del turno. De Regturnos->Fecha
+{"~TOR", TTurOrd  },  // 03 : RegDetTur->Orden
+{"~TEN", TTurEncar},  // 04 : N§ y nombre del encargado de turno (RegInterno)
+{"~TAK", TTurDesc },  // 05 : RegSurtidor->Descrip del RegDetTur->Surtidor
+{"~TAN", TTurEsAn },  // 06 : RegDetTur->EstAnt
+{"~TAE", TTurEsad },  // 07 : RegDetTur->Estado
+{"~TAD", TTurDife },  // 08 : RegDetTur->Estado - RegDetTur->EstAnt
+{"~TAF", TTurFact },  // 09 : Lo Facturado del ¡tem en el turno
+{"~TAP", TTurPrec },  // 10 : El precio del item facturado. RegDetTur->Precio
+{"~TAT", TTurPrTo },  // 11 : 08 * 10
+{"~TST", TTuSurTo },  // 12 : 08 * 10 acumulado de todos los surtidores. (var. TotalSurtContado)
+{"~TVI", TTuVaItCo},  // 13 : RegStock->Codigo, de RegDetTur->ITem
+{"~TVD", TTuVaItDe},  // 14 : RegStock->Descrip, de RegDetTur->ITem
+{"~TVT", TTuVarTo },  // 15 : 08 * 10 acumulado de todos los varios. (var. TotalVarios)
+{"~TCT", TTuNomCu },  // 16 : Nombre de la cuenta de RegContRend->Ente
+{"~TCO", TTuNomCo },  // 17 : RegContRend->Comentario 
+{"~TMO", TTuConMo },  // 18 : RegContRend->Monto
+{"~TTC", TTuTotCo },  // 19 : Total de cobranzas. (var. TotalCobran)
+{"~TCI", TTuCajIn },  // 20 : Caja inicial del encargado (var. CajaInic)
+{"~TSS", TTuSubTo },  // 21 : TotalSurtContado + TotalCobran + TotalVarios + CajaInic
+{"~TCC", TTuCtaCt },  // 22 : TotalCtaCte
+{"~TSC", TTuSalCa },  // 23 : Total de salidas de caja (var. TotalSalCaj)
+{"~TSA", TTuSaldo },  // 24 : TotalSurtContado + TotalCobran + TotalVarios +
+                      //      CajaInic - TotalCtaCte - TotalSalCaj
+{"~TCH", TTuTotCh },  // 25 : var. TotalCheques
+{"~TVC", TTuVenCo },  // 26 : RegEstCarga->CodiPro
+{"~TVS", TTuVenDe },  // 27 : RegStock->Descrip, de RegEstCarga->CodiPro
+{"~TVK", TTuVenCa },  // 28 : RegEstCarga->Facturado
+{"~TVP", TTuVenPr },  // 29 : RegEstCarga->Precio
+{"~TVV", TTuVenCP },  // 30 : RegEstCarga->Precio * RegEstCarga->Facturado
+{"~TTO", TTuVenTo },  // 31 : TotalEstCarga
+{"~TDC", TTuDifCa },  // 32 : TotalEstCarga + CajaInic - TotalSalCaj
+{"~TMC", TTuSubMi },  // 33 : TotalEstCarga + CajaInic
+{"~EXI", TTuExist },  // 34 : Existencia del Item RegEstCarga->CodiPro
+{"~HOY", TTurHoy  },  // 35 : Fecha de hoy
+{"~TVO", TTuTotVe },  // 36 : Total vendido de un item
+{"~TRT", TTurTota },  // 37 : RegEstCarga->Facturado + RegEstCarga->DifSurt
+{"~TPP", TTurPreT },  // 38 : 
+{"~TDO", TTurDocu },  // 39 : 
+{"~VAR", TRubVar},  // 40 : 
+{"~TNA", TNumAgru },  // 41 : 
+{"~TNP", TNumPAgr },  // 42 : 
+{"~TND", TNumDesd },  // 43 : 
+{"~TNH", TNumHast },  // 44 : 
+{"~TVM", TVenCtCt },  // 45 : 
+{"~TVA", TVenVarios },     // 46 :  Total del Turno - Total del Surtidor
+{"~SAT", TTuSaldoTot },    // 47 :  
+{"~TSV", TTuSubToVarios }, // 48 :  
+{"~HOR", THoraAct},   // 49 :  
+{"~RCO", TTurTotCon},  // 50 :  
+{"~RCC", TTurTotCC},    // 51 :  
+{"~PCO", TTurPesosCon}, // 52 :  
+{"~PCC", TTurPesosCC},    // 53 :  
+{"~NCA", TTurTotNF}, // 54 :  
+{"~NPR", TTurPesosNF},   // 55 :  
+{"~TEC", TTuIngCa},   // 56 :  
+{"~OTI", TotalOtrIng},    // 57 :
+{"~TTS", SubTotalOtrIng},    // 58 :
+{"~TTT", TTotalOtrIng},    // 59 :
+{"~ENT", TTotalAEntre },  // 60 :  
+{"~SA1", TTuSaldoTot1 },  // 61 :  
+{"~TRC", TRubComb },   // 62 :  
+{"~TS1", SubTot1 },   // 63 :  
+{"~TT1", TTotal1 },   // 64 :  
+{"~EHE", TEntreHern }   // 65 :  
+
+
+
+
+~TTO   = TotalEstCarIVA   =   Total General de Venta del Turno
+~TRC   = TotRubroComb     =   Total del Rubro Combustible
+~TST   = TotalSurtContado =   Total de Combustible de Contado 
+~TAF   = RendCtaCte       =   
+~TCC   = TotalCtaCte      =   Total de Cta. Cte.
+~TTC   = TotalCobran      =   Total de Cobranza
+~TVT   = TotalVarios      =   Total de Varios
+~TSC   = TotalSalCaj      =   Total de Salidas de Caja
+~TEC   = TotalIngCaj      =   Total de Ingresos a Caja
+~TCI   = CajaInic         =   Caja Inicial
+~RUBRO 
+~RCO   = TotCon           =   Cantidad de Contado
+~PCO   = PesosCon         =   Pesos de Contado
+~RCC   = TotCC            =   Cantidad de Cta.Cte.
+~PCC   = PesosCC          =   Pesos de Cta.Cte.
+~TRT   = TotCant          =   Cantidad Total 
+~TPP   = TotPrec          =   Pesos Total
+
+~NCA   = Cantidad no Facturada
+                TotCant - TotCon - TotCC    
+                ~TRT - ~RCO - ~RCC
+~NPR   = Pesos no Facturado
+                TotPrec - PesosCon - PesosCC
+                ~TPP - ~PCO - PCC
+
+~TSS   =  Subtotal (Del Surtidores de Contado +
+                        Total de lo que se cobro +
+                        Total de Varios +
+                        Caja Inicial
+
+                TotalSurtContado + TotalCobran + TotalVarios + CajaInic
+                ~TST + ~TTC + ~TVT + ~TCI
+
+~TSV   =       SUBTOTAL
+               Surtidores de Contado +
+               Total de lo que se cobro +
+               Venta de Cta.Cte. + Varios (Venta del Turno - Surt. de Contado) +
+               Caja Inicial del Turno
+
+               TotalSurtContado + TotalCobran + (TotalEstCarIVA - TotalSurtContado) 
+               + CajaInic
+
+               ~TST + ~TTC + (~TTO - ~TST) +~TCI
+
+~TSA   =  SALDO FINAL
+              Surtidores de Contado +
+              Total de lo que se cobro +
+              Total de Varios +
+              Caja Inicial -
+              Total de Cta.Cte. -
+              Total de Salidas de Caja
+
+              TotalSurtContado + TotalCobran + TotalVarios + CajaInic - 
+              TotalCtaCte - TotalSalCaj
+
+             ~TST + ~TTC + ~TVT + ~TCI - ~TCC - ~TSC
+
+~SAT   =       SALDO FINAL
+               Surtidores de Contado +
+               Total de lo que se cobro +
+               Venta de Cta.Cte. + Varios (Venta del Turno - Surt. de Contado) +
+               Caja Inicial del Turno -
+               Total de Cta.Cte.-
+               Total de Salidas de Caja
+
+               TotalSurtContado + TotalCobran + 
+               (TotalEstCarIVA - TotalSurtContado) +
+               CajaInic - TotalCtaCte - TotalSalCaj
+
+                ~TST + ~TTC + (~TTO - ~TST) +~TCI - ~TCC - ~TSC
+
+~ENT   =  TOTAL A RENDIRT (BUZON)
+                Total de Ingreso de Caja -
+                Total de Salida de Caja
+                
+                TotalIngCaj - TotalSalCaj
+                ~TEC - ~TSC
+
+
+~SA1   =   SALDO FINAL PARA TOTAL A RENDIR    
+               Surtidores de Contado +
+               Total de lo que se cobro +
+               Venta de Cta.Cte. mas los Varios (Venta del Turno - Surt. de Contado) +
+               Caja Inicial del Turno -
+               Total de Cta.Cte.-
+               Total de Salidas de Caja  -
+               Total a Rendir (Total de Ingreso de Caja - Total de Salida de Caja)
+                
+                TotalSurtContado + TotalCobran + 
+                (TotalEstCarIVA - TotalSurtContado) 
+                + CajaInic - TotalCtaCte - TotalSalCaj - 
+                (TotalIngCaj - TotalSalCaj)
+
+                ~TST + ~TTC + (~TTO - ~TST) + ~TCI - ~TCC - ~TSC - (~TEC - ~TSC)
+
+~OTI   =   OTROS INGRESOS
+                Total de Ingresos de Caja -
+                (Total de surtidor de Contado +
+                Venta de Cta.Cte. mas los Varios (Venta del Turno - Surt. de Contado) +
+                Total de Cobranza) +
+                Total de Cta.Cte.
+
+                TotalIngCaj - 
+               (TotalSurtContado + (TotalEstCarIVA - TotalSurtContado)
+               + TotalCobran) + TotalCtaCte
+
+               ~TEC - (~TST + (~TTO - ~TST) +  ~TTC) + ~TCC
+
+~TTS   =    SUBTOTAL PARA OTROS INGRESOS
+
+         TotalSurtContado + (TotalEstCarIVA - TotalSurtContado)+ TotalCobran +
+         (TotalIngCaj - (TotalSurtContado + (TotalEstCarIVA - TotalSurtContado)
+         + TotalCobran)+ TotalCtaCte) + CajaInic
+
+          ~TST + (~TTO - ~TST)+ ~TTC + (TEC - (~TST + (~TTO - ~TST) + ~TTC)+  ~TCC) + ~TCI
+
+~TTT   = TOTAL PARA OTROS INGRESOS
+
+         (TotalSurtContado + (TotalEstCarIVA - TotalSurtContado)+ TotalCobran 
+         + (TotalIngCaj - (TotalSurtContado + (TotalEstCarIVA - Total urtContado)
+         +  TotalCobran)+ TotalCtaCte) + CajaInic) - (TotalCtaCte + TotalSalCaj)
+ 
+        (~TST + (~TTO - ~TST)+ ~TTC + (TEC - (~TST + (~TTO - ~TSC) +  ~TTC)
+         + ~TCC) + ~TCI) - (~TCC + ~TSC)
+
+~TVM   =  TOTAL DE EFECTIVO
+                Total de Venta -
+                Total de Cta.Cte.
+
+                TotalEstCarIVA - TotalCtaCte
+                ~TTO - ~TCC
+
+~TVA   =    VARIOS + CTA.CTE.    
+                Total de Varios mas Cta.Cte.
+                TotalEstCarIVA - TotalSurtContado
+                
+                ~TTO - ~TST
+
+
+~TDC   =        SALDO FINAL
+                Venta del Turno + Caja Inicial - Salida de Caja
+
+                TotalEstCarIVA + CajaInic - TotalSalCaj
+                ~TTO + ~TCI - ~TSC
+
+~TMC   =        
+                Venta del Turno + Caja Inicial
+                TotalEstCarIVA + CajaInic
+                ~TTO + ~TCI
+
+~TT1   =
+                TotRubroComb + TotalCobran + TotalVarios +  CajaInic -
+                      TotalCtaCte - TotalSalCaj
+
+
+
+
+
+
+
+
+
+   //                     PARA EXPORTAR  MONTOS
+   //~m14.3 [~3000-3001] relleno con spac con punto dec 14 largo total 3 dec
+   //~m14,3 [~3000-3001] relleno con spac con coma dec 14 largo total 3 dec
+   //~m14 30[~3000-3001] relleno con cero sin punto dec 14 largo total 3 dec
+   //               (se come el espacio del punto decimal queda 1 entero mas)
+   //~m14,3+[~3000-3001] siempre positivo relleno con 0 14 largo total 3 dec
+
+
+
+   //                     PARA EXPORTAR  CADENAS
+   //~t1403-[~3000-3001] 14 de largo , empieza en el 3er caracter sacando
+   //                     todos los -
+   //~t1403[~3000-3001] idem no sacando nada
+
+////////////////////////////////////////////////////////////////////////////
+////////////////// Datos de Cheques /////////
+{"~HOI", TChequeOrden},
+{"~HNU", TChequeNumero},
+{"~HMO", TChequeMonto},
+{"~HBA", TChequeBanco},
+{"~HCG", TChequeClearing},
+{"~HFE", TChequeFecha},
+{"~HOD", TChequeOtroDato},
+{"~HFI", TChequeFirma},
+{"~HCL", TChequeCtaCliente},
+{"~HDE", TChequeOrdenDeb},
+{"~HDI", TChequeDocIngreso},
+{"~HCR", TChequeOrdenCre},
+{"~HDS", TChequeDocSalida},
+{"~HCU", TChequeCuitLibr},
+{"~HSU", TChequeSucBanco},
+{"~HVA", TChequeCtaValores},
+{"~HTO", TChequeTotalCheq}, // PIE
+
+
+/////ENTE ACTUAL////////////////////
+
+{"~ACC", IActCodigo},    
+{"~ACN", IActNombre},    
+{"~ACD", IActDomicilio}, 
+{"~ACT", IActTelefono},  
+{"~ACL", IActLocalidad}, 
+{"~ACP", IActProvincia}, 
+{"~ACU", IActCuit},      
+{"~ACI", IActIva},       
+{"~ACQ", IActTipoDoc},   
+{"~ACZ", IActZona},
+{"~ACA", IActLista},
+{"~ACF", IActLetraFiscal},
+{"~ACG", IActTipoDocDGI},
+{"~ACB", IActIngBrut},
+{"~ACS", IActSaldo},
+{"~ACH", IActCheques},
+
+////////////////////////////////////////////////////////////////////////////
+
+
+
+{"~CLI", TCliente},   {"~DCL", TDomClie},   {"~NCL", TNumeCli},
+{"~LCL", TLocaCli},   {"~CCU", TCuiClie},   {"~IVC", TIVAClie},
+{"~FEC", TLaFecha},   {"~DOC", TNumeDoc},   {"~CDP", TCondPag},
+{"~CAR", TCodArti},   {"~DAR", TDesArti},   {"~ART", TArtArti},
+{"~CAN", TCanArti},   {"~PRE", TPreArti},   {"~UAC", TUniArCi},
+{"~CAU", TCanUnit},   {"~XXX", TCliente},   {"~XXX", TCliente}, // <- 2 mas
+{"~UAS", TUniArSi},   {"~TAC", TTotArCi},   {"~TAS", TTotArSi},
+{"~PCA", TPCodArt},   {"~PDA", TPDesArt},   {"~PCN", TPCanArt},
+{"~PPA", TPPreArt},   {"~PTA", TPTotArt},   {"~STT", TSubTot2},
+{"~IIN", TIVAInsc},   {"~INI", TIVANIns},   {"~TOT", TSubTot1},
+{"~TRI", TTotaFa1},   {"~TNI", TTotNoIn},   {"~TCF", TTotCF  },
+{"~BON", TBonific},   {"~TBO", TTotBoni},   {"~CDV", TCondVen},
+{"~OB1", TObserv1},   {"~OB2", TObserv2},   {"~OB3", TObserv3},  
+{"~OB4", TObserv4},   {"~OB5", TObserv5},   {"~FFF", TFraseFe},
+{"~UNE", TUniNeCi},   {"~TNE", TTotNeCi},   {"~ZON", TZonClie},
+{"~TCL", TTelClie},   {"~FE2", TLaFech2},   {"~EMP", TNomEmpr},
+{"~HOJ", TNumHoja},   {"~DIA", TElDia  },   {"~MES", TElMes  },
+{"~A¥O", TElAno  },   {"~DES", TDescrip},   {"~FE3", TLaFech3},
+{"~GEN", TGeneral},   {"~HOY", THoy    },   {"~SCO", TSCod   },
+{"~SRU", TRubro  },   {"~SDE", TDesSto },   {"~SPR", TPrecio },
+{"~SPI", TPreCIVA},   {"~MAR", TMarca  },   {"~SAR", TArticul},
+{"~NPR", TNumePro},   {"~PRO", TProvee },   {"~DPR", TDomProv},
+{"~TPR", TTelProv},   {"~LPR", TLocaPro},   {"~PCU", TCuiProv},
+{"~TDO", TTipoDoc},   {"~BIN", TBonIndi},   {"~OB7", TObserv7},
+{"~ACO", ProxCol },   {"~OB6", TObserv6},   {"~OB8", TObserv8},
+{"~OB9", TObserv9},   {"~CDO", TCodDoc },   {"~PEC", TCodPed },
+{"~EMP", TNomEmpr},   {"~ASI", TAsiento},   {"~PEF", TFecPed },  //aca esta EMP por segunda vez
+{"~PCP", TPedPed },   {"~PCE", TPedEnt },   {"~PCT", TPedPen },
+{"~$CO", TPreCos },   {"~TOP", TTopCar },   {"~OTR", TDescrip},
+{"~NOT", TNumOtr },   {"~PRF", TPedRef },   {"~CPL", TCuePla },
+{"~LME", TMesLetr},   {"~FCA", TCanFal },   {"~SUN", TUnSto  },
+{"~SMI", TStoMin },   {"~SPC", TPSCod  },   {"~SUB", TStoUbi },
+{"~TII", TImpInt },   {"~FE4", TLaFech4},   {"~SXT", TStoExis},
+{"~TCB", TTotaFa2},   {"~ST1", TSubTot1},   {"~CCA", TCancelado},
+{"~NCO", TNoContable},{"~U4S", TUn4ArSi},   {"~U4C", TUn4ArCi},
+{"~LAC", TListAct},   {"~CHE", PrimChec},   {"~PCH", ProxChec},
+{"~DEB", PrimDeb },   {"~PDE", ProxDeb },   {"~HAB", PrimHab },
+{"~PHA", ProxHab },   {"~VAR", TVarian },   {"~PVA", TPVarian},
+{"~VCA", TVarCan },   {"~MSC", TCodMova},   {"~MSD", TDesMova},
+{"~INT", TInterno},   {"~NIN", TNumeVend},  {"~DIN", TDomVend},
+{"~LIN", TLocaVend},  {"~TIN", TTelVend},   {"~SRC", TRubSto },
+{"~SMC", TMarSto  },  {"~USU", TNomUsu },   {"~VAD", TVarAdi2},
+{"~VAV", TVarAdi1 },  {"~VAE", TVarAdi3},   {"~VAA", TVarAdi4},
+{"~VAS", TVarAdi5 },  {"~TAD", TAgruDoc},   {"~DEA", TDepAct },
+{"~PVS", TPVarSi  },  {"~ARP", TArtPart },  {"~DCT", TDeCarSt},
+{"~BI$", TBonIndP },  {"~CCO", TVaCoOr  },  {"~CVO", TVaVaOr },
+{"~CCD", TVaCoDe  },  {"~CVD", TVaVaDe  },  {"~CVC", TVaCant },
+{"~CCM", TVaComp  },  {"~CBB", TVaBul   },  {"~BAR", TVarArti},
+{"~TUN", TTotUnid },  {"~BNU", TBalNum  },  {"~BFE", TBalFec },
+{"~BHO", TBalHora },  {"~BCL", TBalCli  },  {"~BS1", TBalSol1},
+{"~BS2", TBalSol2 },  {"~BPC", TBalPatC },  {"~BPA", TBalPatA},
+{"~BIC", TBalIteC },  {"~BIA", TBalIteA },  {"~BBC", TBalBruC},
+{"~BTC", TBalTarC },  {"~BBA", TBalBruA },  {"~BTA", TBalTarA},
+{"~BNC", TBalNetC },  {"~BNA", TBalNetA },  {"~BFL", TBalFlet},
+{"~BEF", TBalEmpF },  {"~BCH", TBalChof },  {"~BOC", TBalOCar},
+{"~BTO", TBalTot  },  {"~DEP", TDeposit },  {"~>DE", TProxDep},
+{"~NPP", TDocPenT },  {"~HOR", THoraAct },  {"~VLV", TValVar },
+{"~BHB", TBalHorBr},  {"~SHO", TSHoy    },  {"~TRC", TTurAct },
+{"~NP2", TDocPen2 },  {"~NP3", TDocPen3 },  {"~NP4", TDocPen4},
+{"~NP5", TDocPen5 },  {"~NP6", TDocPen6 },  {"~NP7", TDocPen7},
+{"~TAR", TNumTuAc },  {"~SEV", TExValVta},  {"~TEV", TExValVtaTot},
+{"~SVK", TExValCto},  {"~STK", TExValCtoTot},  {"~CDD", TVaDeOr},
+{"~TIP", TAgrIVA  },  {"~FCO", TFichCom },  {"~PAU", TPausa },
+{"~PXM", TProxCar },  {"~DOL", TNumeDoL },  {"~DOV", TNumeDocIVA},
+{"~PCL", TProvCli },  {"~SEE", TStoEsEn },  {"~FOR", TForSto},
+{"~JF1", FecUlCo1 },  {"~JF2", FecUlCo2 },  {"~JF3", FecUlCo3 },
+{"~JF4", FecUlCo4 },  {"~JF5", FecUlCo5 },  {"~JF6", FecUlCo6 },
+{"~JF7", FecUlCo7 },  {"~JF8", FecUlCo8 },  {"~JF9", FecUlCo9 },
+{"~JD1", DocUlCo1 },  {"~JD2", DocUlCo2 },  {"~JD3", DocUlCo3 },
+{"~JD4", DocUlCo4 },  {"~JD5", DocUlCo5 },  {"~JD6", DocUlCo6 },
+{"~JD7", DocUlCo7 },  {"~JD8", DocUlCo8 },  {"~JD9", DocUlCo9 },
+{"~JP1", PreUlCo1 },  {"~JP2", PreUlCo2 },  {"~JP3", PreUlCo3 },
+{"~JP4", PreUlCo4 },  {"~JP5", PreUlCo5 },  {"~JP6", PreUlCo6 },
+{"~JP7", PreUlCo7 },  {"~JP8", PreUlCo8 },  {"~JP9", PreUlCo9 },
+{"~JR1", ProUlCo1 },  {"~JR2", ProUlCo2 },  {"~JR3", ProUlCo3 },
+{"~JR4", ProUlCo4 },  {"~JR5", ProUlCo5 },  {"~JR6", ProUlCo6 },
+{"~JR7", ProUlCo7 },  {"~JR8", ProUlCo8 },  {"~JR9", ProUlCo9 },
+{"~SME", TMesLetrk},  {"~SAN", TAnoLetrk},  {"~SRE", TStoRef  },
+{"~NCC", TSumaEn  },  {"~CIB", TIBClie  },  {"~PIB", TIBProv  },
+{"~AGN", TAgeNom  },  {"~AGD", TAgeDom  },  {"~AGL", TAgeLoc  },
+{"~AGC", TAgeCoPos},  {"~AG1", TAgeTel1 },  {"~AG2", TAgeTel2 },
+{"~AG3", TAgeTel3 },  {"~AG4", TAgeTel4 },  {"~AGR", TAgeCarac},
+{"~EDI", TEmpDir},    {"~ENU", TEmpNum},    {"~EDO", TEmpDom},
+{"~ETE", TEmpTel},    {"~ELO", TEmpLoc},    {"~EPR", TEmpPro},
+{"~ETD", TEmpTip},    {"~ECU", TEmpCui},    {"~EIV", TEmpIva},
+{"~EIB", TEmpIng},    {"~ERS", TEmpRaz},    {"~SDA", TDesArtic},
+{"~TTC", TteConIva},  {"~TTS", TteSinIva},  {"~SAC", SubConIva},
+{"~SAS", SubSinIva},  {"~CON", TContinuacion}, {"~SUC", TStoUniCaj}
+                   };
+
+COMBUSTIBLES  (INFOTAR.MOD)
+
+kValor[1], LongToStr(lKm, "99999999999999", ' '), 14);
+kValor[2], LongToStr(KmRecor, "99999999999999", ' '), 14);
+kValor[3], LongToStr(TotKm, "99999999999999", ' '), 14);
+kValor[4], LongToStr(AntKm, "99999999999999", ' '), 14);
+kValor[5], DoubleToStr(lLt, "9999999999.999", '.'), 14);
+kValor[6], DoubleToStr(lPromed, "9999999999.999", '.'), 14);
+kValor[7], DoubleToStr(TotLt, "9999999999.999", '.'), 14);
+kValor[8], DoubleToStr((TotLt * 100) / TotKm, "9999999999.999", '.'), 14);

@@ -1,0 +1,74 @@
+; NETAVPNA.INF -- Agile VPN Tunneling Protocol WAN Miniport
+;
+; Copyright (c) Microsoft Corporation.  All rights reserved.
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %Msft%
+DriverVer = 06/21/2006,10.0.19041.1
+
+[ControlFlags]
+ExcludeFromSelect = *
+PreConfigureDriver = *
+
+[Manufacturer]
+%Msft% = Msft, NTamd64
+
+
+[Msft.NTamd64]
+; DisplayName                 Section               DeviceID
+; -----------                 -------               --------
+%Mp-AgileVpn-Dispname%          = Ndi-Mp-AgileVpn,          "MS_AgileVpnMiniport"
+
+[Ndi-Mp-AgileVpn]
+Characteristics = 0x0029    ; NCF_VIRTUAL | NCF_HIDDEN | NCF_NOT_USER_REMOVABLE
+AddReg          = Ndi-Reg-Mp-AgileVpn
+*IfType         = 131		; IF_TYPE_TUNNEL. 
+*MediaType      = 12		; NdisMediumCoWan 
+*PhysicalMediaType = 0		; NdisPhysicalMediumUnspecified 
+
+;-------------------------------------------------------------------------
+; NDI AddReg sections.
+;-------------------------------------------------------------------------
+
+[Ndi-Reg-Mp-AgileVpn]
+HKR, Ndi,            Service,           0,          "RasAgileVpn"
+HKR, Ndi\Interfaces, UpperRange,        0,          "ndiscowan"
+HKR, Ndi\Interfaces, LowerRange,        0,          "nolower"
+HKR, ,               MinWanEndpoints,   0x00010001, 0
+HKR, ,               MaxWanEndpoints,   0x00010001, 3
+HKR, ,               WanEndpoints,      0x00010003, 2
+
+;-------------------------------------------------------------------------
+; [Services] sections.
+;   1 = SPSVCINST_TAGTOFRONT
+;   2 = SPSVCINST_ASSOCSERVICE
+;   4 = SPSVCINST_DELETEEVENTLOGENTRY
+;-------------------------------------------------------------------------
+
+[Ndi-Mp-AgileVpn.Services]
+AddService = RasAgileVpn,      2, Svc-Mp-AgileVpn
+
+;-------------------------------------------------------------------------
+; [Service Install] sections.
+;-------------------------------------------------------------------------
+
+[Svc-Mp-AgileVpn]
+DisplayName     = %Svc-Mp-AgileVpn-DispName%
+ServiceType     = 1 ;SERVICE_KERNEL_DRIVER
+StartType       = 3 ;SERVICE_DEMAND_START
+ErrorControl    = 1 ;SERVICE_ERROR_NORMAL
+ServiceBinary   = %12%\AgileVpn.sys
+Description     = %Svc-Mp-AgileVpn-DispName%
+
+;-------------------------------------------------------------------------
+; [Event Log] sections.
+;-------------------------------------------------------------------------
+
+[Strings]
+Msft = "Microsoft"
+
+Mp-AgileVpn-DispName            = "WAN Miniport (IKEv2)"
+Svc-Mp-AgileVpn-DispName        = "WAN Miniport (IKEv2)"

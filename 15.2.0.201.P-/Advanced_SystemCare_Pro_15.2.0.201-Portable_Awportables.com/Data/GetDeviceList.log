@@ -1,0 +1,2961 @@
++ GetDeviceList
+
+#1
+ GUID : {4d36e967-e325-11ce-bfc1-08002be10318}
+ ClassName : DiskDrive
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e967-e325-11ce-bfc1-08002be10318}\0010
+ MatchID : GENDISK
+ CharCode : 0
+ Name : WDC WD2500AAKX-07U6AA0
+ Desc : Unidad de disco
+ Vendor : (Unidades de disco estándar)
+ Location : Bus Number 0, Target Id 0, LUN 0
+ TypeCode : 0
+ Address : 65535
+ Instance : 1
+ InstState : 0
+ CompIDs : SCSI\Disk,SCSI\RAW
+ HardIDs : SCSI\DiskWDC_____WD2500AAKX-07U6A17.0,SCSI\DiskWDC_____WD2500AAKX-07U6A,SCSI\DiskWDC_____,SCSI\WDC_____WD2500AAKX-07U6A1,WDC_____WD2500AAKX-07U6A1,GenDisk
+ InstPath : SCSI\DISK&VEN_WDC&PROD_WD2500AAKX-07U6A\4&1CF46E65&0&000000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\disk.inf
+ DriverName : Disk drive
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1865
+ LocalDate : 38889
+ ClassGUID : {4d36e967-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Unidades de disco
+ Rollback : False
+
+#2
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0118
+ MatchID : *PNP0C01
+ CharCode : 0
+ Name : 
+ Desc : Placa del sistema
+ Vendor : (Dispositivos de sistema estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 2
+ InstState : 0
+ CompIDs : 
+ HardIDs : ACPI\VEN_PNP&DEV_0C01,ACPI\PNP0C01,*PNP0C01
+ InstPath : ACPI\PNP0C01\B
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\machine.inf
+ DriverName : System board
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1202
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#3
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0124
+ MatchID : *PNP0100
+ CharCode : 0
+ Name : 
+ Desc : Temporizador del sistema
+ Vendor : (Dispositivos de sistema estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 3
+ InstState : 0
+ CompIDs : 
+ HardIDs : ACPI\VEN_PNP&DEV_0100,ACPI\PNP0100,*PNP0100
+ InstPath : ACPI\PNP0100\4&22C93E6&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\machine.inf
+ DriverName : System timer
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1202
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#4
+ GUID : {71a27cdd-812a-11d0-bec7-08002be2092f}
+ ClassName : Volume
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{71a27cdd-812a-11d0-bec7-08002be2092f}\0027
+ MatchID : STORAGE\VOLUME
+ CharCode : 0
+ Name : 
+ Desc : Volumen
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 1
+ Instance : 4
+ InstState : 0
+ CompIDs : 
+ HardIDs : STORAGE\Volume
+ InstPath : STORAGE\VOLUME\{7EE7AD0B-7C60-11ED-9079-806E6F6E6963}#0000000000100000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\volume.inf
+ DriverName : Volume
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {71a27cdd-812a-11d0-bec7-08002be2092f}
+ ClassDesc : Volúmenes de almacenamiento
+ Rollback : False
+
+#5
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0052
+ MatchID : USB\ROOT_HUB
+ CharCode : 0
+ Name : 
+ Desc : Concentrador raíz USB
+ Vendor : (Controladora de host USB estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 5
+ InstState : 0
+ CompIDs : 
+ HardIDs : USB\ROOT_HUB&VID8086&PID3A67&REV0002,USB\ROOT_HUB&VID8086&PID3A67,USB\ROOT_HUB
+ InstPath : USB\ROOT_HUB\4&7C52E67&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\usbport.inf
+ DriverName : USB Root Hub
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : False
+
+#6
+ GUID : {50127dc3-0f36-415e-a6cc-4cb3be910b65}
+ ClassName : Processor
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{50127dc3-0f36-415e-a6cc-4cb3be910b65}\0018
+ MatchID : ACPI\GENUINEINTEL_-_INTEL64
+ CharCode : 0
+ Name : Intel(R) Core(TM)2 Duo CPU     E8600  @ 3.33GHz
+ Desc : Procesador Intel
+ Vendor : Intel
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 6
+ InstState : 0
+ CompIDs : ACPI\Processor
+ HardIDs : ACPI\GenuineIntel_-_Intel64_Family_6_Model_23,*GenuineIntel_-_Intel64_Family_6_Model_23,ACPI\GenuineIntel_-_Intel64_Family_6,*GenuineIntel_-_Intel64_Family_6,ACPI\GenuineIntel_-_Intel64,*GenuineIntel_-_Intel64
+ InstPath : ACPI\GENUINEINTEL_-_INTEL64_FAMILY_6_MODEL_23_-_INTEL(R)_CORE(TM)2_DUO_CPU_____E8600__@_3.33GHZ\_1
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\cpu.inf
+ DriverName : Intel Processor
+ Provider : Microsoft
+ LocalVer : 10.0.19041.2251
+ LocalDate : 39924
+ ClassGUID : {50127dc3-0f36-415e-a6cc-4cb3be910b65}
+ ClassDesc : Procesadores
+ Rollback : False
+
+#7
+ GUID : {50127dc3-0f36-415e-a6cc-4cb3be910b65}
+ ClassName : Processor
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{50127dc3-0f36-415e-a6cc-4cb3be910b65}\0019
+ MatchID : ACPI\GENUINEINTEL_-_INTEL64
+ CharCode : 0
+ Name : Intel(R) Core(TM)2 Duo CPU     E8600  @ 3.33GHz
+ Desc : Procesador Intel
+ Vendor : Intel
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 7
+ InstState : 0
+ CompIDs : ACPI\Processor
+ HardIDs : ACPI\GenuineIntel_-_Intel64_Family_6_Model_23,*GenuineIntel_-_Intel64_Family_6_Model_23,ACPI\GenuineIntel_-_Intel64_Family_6,*GenuineIntel_-_Intel64_Family_6,ACPI\GenuineIntel_-_Intel64,*GenuineIntel_-_Intel64
+ InstPath : ACPI\GENUINEINTEL_-_INTEL64_FAMILY_6_MODEL_23_-_INTEL(R)_CORE(TM)2_DUO_CPU_____E8600__@_3.33GHZ\_2
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\cpu.inf
+ DriverName : Intel Processor
+ Provider : Microsoft
+ LocalVer : 10.0.19041.2251
+ LocalDate : 39924
+ ClassGUID : {50127dc3-0f36-415e-a6cc-4cb3be910b65}
+ ClassDesc : Procesadores
+ Rollback : False
+
+#8
+ GUID : {1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}
+ ClassName : PrintQueue
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}\0000
+ MatchID : PRINTENUM\LOCALPRINTQUEUE
+ CharCode : 0
+ Name : Cola de impresión raíz
+ Desc : Cola de impresión local
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 8
+ InstState : 0
+ CompIDs : SWD\GenericRaw,SWD\Generic
+ HardIDs : PRINTENUM\LocalPrintQueue
+ InstPath : SWD\PRINTENUM\PRINTQUEUES
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\printqueue.inf
+ DriverName : Local Print Queue
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}
+ ClassDesc : Colas de impresión
+ Rollback : False
+
+#9
+ GUID : {4d36e96e-e325-11ce-bfc1-08002be10318}
+ ClassName : Monitor
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e96e-e325-11ce-bfc1-08002be10318}\0011
+ MatchID : *PNP09FF
+ CharCode : 0
+ Name : 
+ Desc : Monitor PnP genérico
+ Vendor : (Tipo de monitor estándar)
+ Location : 
+ TypeCode : 0
+ Address : 16843008
+ Instance : 9
+ InstState : 0
+ CompIDs : *PNP09FF
+ HardIDs : MONITOR\SAM0788
+ InstPath : DISPLAY\SAM0788\4&8371761&0&UID16843008
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\monitor.inf
+ DriverName : Generic PnP Monitor
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1151
+ LocalDate : 38889
+ ClassGUID : {4d36e96e-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Monitores
+ Rollback : False
+
+#10
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0038
+ MatchID : ROOT\VOLMGR
+ CharCode : 0
+ Name : 
+ Desc : Administrador de volúmenes
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 10
+ InstState : 0
+ CompIDs : DETECTEDInternal\volmgr,DETECTED\volmgr
+ HardIDs : ROOT\VOLMGR
+ InstPath : ROOT\VOLMGR\0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\volmgr.inf
+ DriverName : Volume Manager
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1806
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#11
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0109
+ MatchID : *PNP0103
+ CharCode : 0
+ Name : 
+ Desc : Temporizador de eventos de alta precisión
+ Vendor : (Dispositivos de sistema estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 11
+ InstState : 0
+ CompIDs : 
+ HardIDs : ACPI\VEN_PNP&DEV_0103,ACPI\PNP0103,*PNP0103
+ InstPath : ACPI\PNP0103\2&DABA3FF&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\machine.inf
+ DriverName : High precision event timer
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1202
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#12
+ GUID : {1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}
+ ClassName : PrintQueue
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}\0003
+ MatchID : PRINTENUM\LOCALPRINTQUEUE
+ CharCode : 0
+ Name : Microsoft XPS Document Writer
+ Desc : Cola de impresión local
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 12
+ InstState : 0
+ CompIDs : GenPrintQueue,SWD\GenericRaw,SWD\Generic
+ HardIDs : PRINTENUM\{0f4130dd-19c7-7ab6-99a1-980f03b2ee4e},PRINTENUM\LocalPrintQueue,{0f4130dd-19c7-7ab6-99a1-980f03b2ee4e}
+ InstPath : SWD\PRINTENUM\{F7B407CB-B6E7-4BE4-9F3D-AB4DCEC3A89D}
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\printqueue.inf
+ DriverName : Local Print Queue
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}
+ ClassDesc : Colas de impresión
+ Rollback : False
+
+#13
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0126
+ MatchID : PCI\VEN_8086&DEV_2E14
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) Management Engine Interface
+ Vendor : Intel Corporation
+ Location : Bus PCI 0, dispositivo 3, función 0
+ TypeCode : 0
+ Address : 196608
+ Instance : 13
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_2E14&REV_03,PCI\VEN_8086&DEV_2E14,PCI\VEN_8086&CC_078000,PCI\VEN_8086&CC_0780,PCI\VEN_8086,PCI\CC_078000,PCI\CC_0780
+ HardIDs : PCI\VEN_8086&DEV_2E14&SUBSYS_02761028&REV_03,PCI\VEN_8086&DEV_2E14&SUBSYS_02761028,PCI\VEN_8086&DEV_2E14&CC_078000,PCI\VEN_8086&DEV_2E14&CC_0780
+ InstPath : PCI\VEN_8086&DEV_2E14&SUBSYS_02761028&REV_03\3&172E68DD&0&18
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem33.inf
+ DriverName : Intel(R) Management Engine Interface
+ Provider : Intel Corporation
+ LocalVer : 1.0.0.0
+ LocalDate : 39023
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#14
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0056
+ MatchID : USB\ROOT_HUB
+ CharCode : 0
+ Name : 
+ Desc : Concentrador raíz USB
+ Vendor : (Controladora de host USB estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 14
+ InstState : 0
+ CompIDs : 
+ HardIDs : USB\ROOT_HUB&VID8086&PID3A65&REV0002,USB\ROOT_HUB&VID8086&PID3A65,USB\ROOT_HUB
+ InstPath : USB\ROOT_HUB\4&20852FA0&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\usbport.inf
+ DriverName : USB Root Hub
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : False
+
+#15
+ GUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassName : Net
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0006
+ MatchID : MS_PPPOEMINIPORT
+ CharCode : 0
+ Name : WAN Miniport (PPPOE)
+ Desc : Minipuerto WAN (PPPOE)
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 15
+ InstState : 0
+ CompIDs : SWD\Generic
+ HardIDs : ms_pppoeminiport
+ InstPath : SWD\MSRRAS\MS_PPPOEMINIPORT
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\netrasa.inf
+ DriverName : WAN Miniport (PPPOE)
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Adaptadores de red
+ Rollback : False
+
+#16
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0039
+ MatchID : ROOT\BASICDISPLAY
+ CharCode : 0
+ Name : 
+ Desc : Controlador de pantalla básica de Microsoft
+ Vendor : (Tipos de pantalla estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 16
+ InstState : 0
+ CompIDs : 
+ HardIDs : ROOT\BasicDisplay
+ InstPath : ROOT\BASICDISPLAY\0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\basicdisplay.inf
+ DriverName : Microsoft Basic Display Driver
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1949
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#17
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0045
+ MatchID : PCI\VEN_8086&DEV_3A6C
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) ICH10 Family USB Enhanced Host Controller - 3A6C
+ Vendor : Intel
+ Location : Bus PCI 0, dispositivo 26, función 7
+ TypeCode : 0
+ Address : 1703943
+ Instance : 17
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_3A6C&REV_02,PCI\VEN_8086&DEV_3A6C,PCI\VEN_8086&CC_0C0320,PCI\VEN_8086&CC_0C03,PCI\VEN_8086,PCI\CC_0C0320,PCI\CC_0C03
+ HardIDs : PCI\VEN_8086&DEV_3A6C&SUBSYS_02761028&REV_02,PCI\VEN_8086&DEV_3A6C&SUBSYS_02761028,PCI\VEN_8086&DEV_3A6C&CC_0C0320,PCI\VEN_8086&DEV_3A6C&CC_0C03
+ InstPath : PCI\VEN_8086&DEV_3A6C&SUBSYS_02761028&REV_02\3&172E68DD&0&D7
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem18.inf
+ DriverName : Controladora de host mejorado USB de la familia Intel(R) ICH10 - 3A6C
+ Provider : Intel
+ LocalVer : 9.1.9.1006
+ LocalDate : 41486
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : True
+
+#18
+ GUID : {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+ ClassName : HIDClass
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{745a17a0-74d3-11d0-b6fe-00a0c90f57da}\0029
+ MatchID : HID_DEVICE_UP:0001_U:0080
+ CharCode : 0
+ Name : 
+ Desc : Controlador del sistema compatible con HID
+ Vendor : (Dispositivos de sistema estándar)
+ Location : 
+ TypeCode : 0
+ Address : 2
+ Instance : 18
+ InstState : 0
+ CompIDs : 
+ HardIDs : HID\VID_C0F4&PID_04E0&REV_0110&MI_01&Col02,HID\VID_C0F4&PID_04E0&MI_01&Col02,HID\VID_C0F4&UP:0001_U:0080,HID_DEVICE_SYSTEM_CONTROL,HID_DEVICE_UP:0001_U:0080,HID_DEVICE
+ InstPath : HID\VID_C0F4&PID_04E0&MI_01&COL02\7&14D8FBE8&0&0001
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\input.inf
+ DriverName : HID-compliant system controller
+ Provider : Microsoft
+ LocalVer : 10.0.19041.2486
+ LocalDate : 38889
+ ClassGUID : {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+ ClassDesc : Dispositivos de interfaz humana (HID)
+ Rollback : False
+
+#19
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0117
+ MatchID : PCI\VEN_8086&DEV_3A60
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) ICH10 Family SMBus Controller - 3A60
+ Vendor : Intel
+ Location : Bus PCI 0, dispositivo 31, función 3
+ TypeCode : 0
+ Address : 2031619
+ Instance : 19
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_3A60&REV_02,PCI\VEN_8086&DEV_3A60,PCI\VEN_8086&CC_0C0500,PCI\VEN_8086&CC_0C05,PCI\VEN_8086,PCI\CC_0C0500,PCI\CC_0C05
+ HardIDs : PCI\VEN_8086&DEV_3A60&SUBSYS_02761028&REV_02,PCI\VEN_8086&DEV_3A60&SUBSYS_02761028,PCI\VEN_8086&DEV_3A60&CC_0C0500,PCI\VEN_8086&DEV_3A60&CC_0C05
+ InstPath : PCI\VEN_8086&DEV_3A60&SUBSYS_02761028&REV_02\3&172E68DD&0&FB
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem17.inf
+ DriverName : Intel(R) ICH10 Family SMBus Controller - 3A60
+ Provider : Intel
+ LocalVer : 9.1.9.1005
+ LocalDate : 41480
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : True
+
+#20
+ GUID : {62f9c741-b25a-46ce-b54c-9bccce08b6f2}
+ ClassName : SoftwareDevice
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{62f9c741-b25a-46ce-b54c-9bccce08b6f2}\0002
+ MatchID : SWD\GENERICRAW
+ CharCode : 0
+ Name : Microsoft RRAS Root Enumerator
+ Desc : Dispositivo de software genérico
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 20
+ InstState : 0
+ CompIDs : SWD\GenericRaw,SWD\Generic
+ HardIDs : 
+ InstPath : SWD\MSRRAS\{5E259276-BC7E-40E3-B93B-8F89B5F3ABC0}
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\c_swdevice.inf
+ DriverName : Generic software device
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {62f9c741-b25a-46ce-b54c-9bccce08b6f2}
+ ClassDesc : Dispositivos de software
+ Rollback : False
+
+#21
+ GUID : {4d36e96c-e325-11ce-bfc1-08002be10318}
+ ClassName : MEDIA
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e96c-e325-11ce-bfc1-08002be10318}\0009
+ MatchID : HDAUDIO\FUNC_01
+ CharCode : 0
+ Name : 
+ Desc : Dispositivo de High Definition Audio
+ Vendor : Microsoft
+ Location : Internal High Definition Audio Bus
+ TypeCode : 29
+ Address : 1
+ Instance : 21
+ InstState : 0
+ CompIDs : HDAUDIO\FUNC_01&CTLR_VEN_8086&CTLR_DEV_3A6E&VEN_11D4&DEV_194A&REV_1004,HDAUDIO\FUNC_01&CTLR_VEN_8086&VEN_11D4&DEV_194A&REV_1004,HDAUDIO\FUNC_01&VEN_11D4&DEV_194A&REV_1004,HDAUDIO\FUNC_01&CTLR_VEN_8086&CTLR_DEV_3A6E&VEN_11D4&DEV_194A,HDAUDIO\FUNC_01&CTLR_VEN_8086&VEN_11D4&DEV_194A,HDAUDIO\FUNC_01&VEN_11D4&DEV_194A,HDAUDIO\FUNC_01&CTLR_VEN_8086&CTLR_DEV_3A6E&VEN_11D4,HDAUDIO\FUNC_01&CTLR_VEN_8086&VEN_11D4,HDAUDIO\FUNC_01&VEN_11D4,HDAUDIO\FUNC_01&CTLR_VEN_8086&CTLR_DEV_3A6E,HDAUDIO\FUNC_01&CTLR_VEN_8086,HDAUDIO\FUNC_01&GF&VEN_11D4&DEV_194A&SUBSYS_10280276&REV_1004,HDAUDIO\FUNC_01
+ HardIDs : HDAUDIO\FUNC_01&VEN_11D4&DEV_194A&SUBSYS_10280276&REV_1004,HDAUDIO\FUNC_01&VEN_11D4&DEV_194A&SUBSYS_10280276
+ InstPath : HDAUDIO\FUNC_01&VEN_11D4&DEV_194A&SUBSYS_10280276&REV_1004\4&24519A0E&0&0001
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\hdaudio.inf
+ DriverName : High Definition Audio Device
+ Provider : Microsoft
+ LocalVer : 10.0.19041.264
+ LocalDate : 43960
+ ClassGUID : {4d36e96c-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Controladoras de sonido y vídeo y dispositivos de juego
+ Rollback : False
+
+#22
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0057
+ MatchID : USB\ROOT_HUB
+ CharCode : 0
+ Name : 
+ Desc : Concentrador raíz USB
+ Vendor : (Controladora de host USB estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 22
+ InstState : 0
+ CompIDs : 
+ HardIDs : USB\ROOT_HUB&VID8086&PID3A66&REV0002,USB\ROOT_HUB&VID8086&PID3A66,USB\ROOT_HUB
+ InstPath : USB\ROOT_HUB\4&2A16379E&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\usbport.inf
+ DriverName : USB Root Hub
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : False
+
+#23
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0107
+ MatchID : *PNP0C14
+ CharCode : 0
+ Name : 
+ Desc : Interfaz de administración para ACPI de Microsoft Windows
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 23
+ InstState : 0
+ CompIDs : 
+ HardIDs : ACPI\VEN_pnp&DEV_0c14,ACPI\pnp0c14,*pnp0c14
+ InstPath : ACPI\PNP0C14\0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\wmiacpi.inf
+ DriverName : Microsoft Windows Management Interface for ACPI
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#24
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0111
+ MatchID : PCI\VEN_8086&DEV_2E11
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) 4 Series Chipset PCI Express Root Port - 2E11
+ Vendor : Intel
+ Location : Bus PCI 0, dispositivo 1, función 0
+ TypeCode : 0
+ Address : 65536
+ Instance : 24
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_2E11&REV_03,PCI\VEN_8086&DEV_2E11,PCI\VEN_8086&CC_060400,PCI\VEN_8086&CC_0604,PCI\VEN_8086,PCI\CC_060400,PCI\CC_0604
+ HardIDs : PCI\VEN_8086&DEV_2E11&SUBSYS_02761028&REV_03,PCI\VEN_8086&DEV_2E11&SUBSYS_02761028,PCI\VEN_8086&DEV_2E11&CC_060400,PCI\VEN_8086&DEV_2E11&CC_0604
+ InstPath : PCI\VEN_8086&DEV_2E11&SUBSYS_02761028&REV_03\3&172E68DD&0&08
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem15.inf
+ DriverName : Intel(R) 4 Series Chipset PCI Express Root Port - 2E11
+ Provider : Intel
+ LocalVer : 9.1.9.1005
+ LocalDate : 41480
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : True
+
+#25
+ GUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassName : Net
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0005
+ MatchID : MS_PPTPMINIPORT
+ CharCode : 0
+ Name : WAN Miniport (PPTP)
+ Desc : Minipuerto WAN (PPTP)
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 25
+ InstState : 0
+ CompIDs : SWD\Generic
+ HardIDs : ms_pptpminiport
+ InstPath : SWD\MSRRAS\MS_PPTPMINIPORT
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\netrasa.inf
+ DriverName : WAN Miniport (PPTP)
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Adaptadores de red
+ Rollback : False
+
+#26
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0043
+ MatchID : PCI\VEN_8086&DEV_3A68
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) ICH10 Family USB Universal Host Controller - 3A68
+ Vendor : Intel
+ Location : Bus PCI 0, dispositivo 26, función 1
+ TypeCode : 0
+ Address : 1703937
+ Instance : 26
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_3A68&REV_02,PCI\VEN_8086&DEV_3A68,PCI\VEN_8086&CC_0C0300,PCI\VEN_8086&CC_0C03,PCI\VEN_8086,PCI\CC_0C0300,PCI\CC_0C03
+ HardIDs : PCI\VEN_8086&DEV_3A68&SUBSYS_02761028&REV_02,PCI\VEN_8086&DEV_3A68&SUBSYS_02761028,PCI\VEN_8086&DEV_3A68&CC_0C0300,PCI\VEN_8086&DEV_3A68&CC_0C03
+ InstPath : PCI\VEN_8086&DEV_3A68&SUBSYS_02761028&REV_02\3&172E68DD&0&D1
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem18.inf
+ DriverName : Intel(R) ICH10 Family USB Universal Host Controller - 3A68
+ Provider : Intel
+ LocalVer : 9.1.9.1006
+ LocalDate : 41486
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : True
+
+#27
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0122
+ MatchID : *PNP0800
+ CharCode : 0
+ Name : 
+ Desc : Altavoz del sistema
+ Vendor : (Dispositivos de sistema estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 27
+ InstState : 0
+ CompIDs : 
+ HardIDs : ACPI\VEN_PNP&DEV_0800,ACPI\PNP0800,*PNP0800
+ InstPath : ACPI\PNP0800\4&22C93E6&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\machine.inf
+ DriverName : System speaker
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1202
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#28
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0000
+ MatchID : ROOT\VID
+ CharCode : 256
+ Name : 
+ Desc : Controlador de infraestructura de virtualización de Microsoft Hyper-V
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 28
+ InstState : 0
+ CompIDs : 
+ HardIDs : ROOT\VID
+ InstPath : ROOT\VID\0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\wvid.inf
+ DriverName : Microsoft Hyper-V Virtualization Infrastructure Driver
+ Provider : Microsoft
+ LocalVer : 10.0.19041.2311
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#29
+ GUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassName : Net
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0003
+ MatchID : MS_AGILEVPNMINIPORT
+ CharCode : 0
+ Name : WAN Miniport (IKEv2)
+ Desc : Minipuerto WAN (IKEv2)
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 29
+ InstState : 0
+ CompIDs : SWD\Generic
+ HardIDs : ms_agilevpnminiport
+ InstPath : SWD\MSRRAS\MS_AGILEVPNMINIPORT
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\netavpna.inf
+ DriverName : WAN Miniport (IKEv2)
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Adaptadores de red
+ Rollback : False
+
+#30
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0001
+ MatchID : ROOT\COMPOSITEBUS
+ CharCode : 256
+ Name : 
+ Desc : Enumerador de bus compuesto
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 30
+ InstState : 0
+ CompIDs : 
+ HardIDs : ROOT\CompositeBus
+ InstPath : ROOT\COMPOSITEBUS\0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\compositebus.inf
+ DriverName : Composite Bus Enumerator
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#31
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0037
+ MatchID : ROOT\VDRVROOT
+ CharCode : 0
+ Name : 
+ Desc : Enumerador de unidades virtuales de Microsoft
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 31
+ InstState : 0
+ CompIDs : 
+ HardIDs : ROOT\vdrvroot
+ InstPath : ROOT\VDRVROOT\0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\vdrvroot.inf
+ DriverName : Microsoft Virtual Drive Enumerator
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#32
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0115
+ MatchID : PCI\VEN_8086&DEV_244E
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) 82801 PCI Bridge - 244E
+ Vendor : Intel
+ Location : Bus PCI 0, dispositivo 30, función 0
+ TypeCode : 0
+ Address : 1966080
+ Instance : 32
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_244E&REV_A2,PCI\VEN_8086&DEV_244E,PCI\VEN_8086&CC_060401,PCI\VEN_8086&CC_0604,PCI\VEN_8086,PCI\CC_060401,PCI\CC_0604
+ HardIDs : PCI\VEN_8086&DEV_244E&SUBSYS_02761028&REV_A2,PCI\VEN_8086&DEV_244E&SUBSYS_02761028,PCI\VEN_8086&DEV_244E&CC_060401,PCI\VEN_8086&DEV_244E&CC_0604
+ InstPath : PCI\VEN_8086&DEV_244E&SUBSYS_02761028&REV_A2\3&172E68DD&0&F0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem31.inf
+ DriverName : Intel(R) 82801 PCI Bridge - 244E
+ Provider : Intel
+ LocalVer : 7.0.0.1011
+ LocalDate : 38975
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : True
+
+#33
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0050
+ MatchID : USB\ROOT_HUB20
+ CharCode : 0
+ Name : 
+ Desc : Concentrador raíz USB
+ Vendor : (Controladora de host USB estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 33
+ InstState : 0
+ CompIDs : 
+ HardIDs : USB\ROOT_HUB20&VID8086&PID3A6C&REV0002,USB\ROOT_HUB20&VID8086&PID3A6C,USB\ROOT_HUB20
+ InstPath : USB\ROOT_HUB20\4&1946A77D&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\usbport.inf
+ DriverName : USB Root Hub
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : False
+
+#34
+ GUID : {4d36e97b-e325-11ce-bfc1-08002be10318}
+ ClassName : SCSIAdapter
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97b-e325-11ce-bfc1-08002be10318}\0000
+ MatchID : ROOT\SPACEPORT
+ CharCode : 0
+ Name : 
+ Desc : Controladora de espacios de almacenamiento de Microsoft
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 34
+ InstState : 0
+ CompIDs : DETECTEDInternal\spaceport,DETECTED\spaceport
+ HardIDs : Root\Spaceport
+ InstPath : ROOT\SPACEPORT\0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\spaceport.inf
+ DriverName : Microsoft Storage Spaces Controller
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1949
+ LocalDate : 38889
+ ClassGUID : {4d36e97b-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Controladoras de almacenamiento
+ Rollback : False
+
+#35
+ GUID : {4d36e978-e325-11ce-bfc1-08002be10318}
+ ClassName : Ports
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e978-e325-11ce-bfc1-08002be10318}\0000
+ MatchID : *PNP0501
+ CharCode : 0
+ Name : Puerto de comunicaciones (COM1)
+ Desc : Puerto de comunicaciones
+ Vendor : (Tipos de puerto estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 35
+ InstState : 0
+ CompIDs : 
+ HardIDs : ACPI\VEN_PNP&DEV_0501,ACPI\PNP0501,*PNP0501
+ InstPath : ACPI\PNP0501\1
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\msports.inf
+ DriverName : Puerto de comunicaciones
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e978-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Puertos (COM y LPT)
+ Rollback : True
+
+#36
+ GUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassName : Net
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0000
+ MatchID : ROOT\KDNIC
+ CharCode : 0
+ Name : Microsoft Kernel Debug Network Adapter
+ Desc : Adaptador de red de depuración de kernel de Microsoft
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 36
+ InstState : 0
+ CompIDs : 
+ HardIDs : root\kdnic
+ InstPath : ROOT\KDNIC\0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\kdnic.inf
+ DriverName : Microsoft Kernel Debug Network Adapter
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Adaptadores de red
+ Rollback : False
+
+#37
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0119
+ MatchID : *PNP0200
+ CharCode : 0
+ Name : 
+ Desc : Controladora de acceso directo a memoria
+ Vendor : (Dispositivos de sistema estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 37
+ InstState : 0
+ CompIDs : 
+ HardIDs : ACPI\VEN_PNP&DEV_0200,ACPI\PNP0200,*PNP0200
+ InstPath : ACPI\PNP0200\4&22C93E6&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\machine.inf
+ DriverName : Direct memory access controller
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1202
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#38
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0047
+ MatchID : PCI\VEN_8086&DEV_3A65
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) ICH10 Family USB Universal Host Controller - 3A65
+ Vendor : Intel
+ Location : Bus PCI 0, dispositivo 29, función 1
+ TypeCode : 0
+ Address : 1900545
+ Instance : 38
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_3A65&REV_02,PCI\VEN_8086&DEV_3A65,PCI\VEN_8086&CC_0C0300,PCI\VEN_8086&CC_0C03,PCI\VEN_8086,PCI\CC_0C0300,PCI\CC_0C03
+ HardIDs : PCI\VEN_8086&DEV_3A65&SUBSYS_02761028&REV_02,PCI\VEN_8086&DEV_3A65&SUBSYS_02761028,PCI\VEN_8086&DEV_3A65&CC_0C0300,PCI\VEN_8086&DEV_3A65&CC_0C03
+ InstPath : PCI\VEN_8086&DEV_3A65&SUBSYS_02761028&REV_02\3&172E68DD&0&E9
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem18.inf
+ DriverName : Intel(R) ICH10 Family USB Universal Host Controller - 3A65
+ Provider : Intel
+ LocalVer : 9.1.9.1006
+ LocalDate : 41486
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : True
+
+#39
+ GUID : {4d36e96f-e325-11ce-bfc1-08002be10318}
+ ClassName : Mouse
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e96f-e325-11ce-bfc1-08002be10318}\0006
+ MatchID : HID_DEVICE_SYSTEM_MOUSE
+ CharCode : 0
+ Name : 
+ Desc : Mouse compatible con HID
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 1
+ Instance : 39
+ InstState : 0
+ CompIDs : 
+ HardIDs : HID\VID_0458&PID_003A&REV_0100,HID\VID_0458&PID_003A,HID\VID_0458&UP:0001_U:0002,HID_DEVICE_SYSTEM_MOUSE,HID_DEVICE_UP:0001_U:0002,HID_DEVICE
+ InstPath : HID\VID_0458&PID_003A\6&21BBC2E4&0&0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\msmouse.inf
+ DriverName : HID-compliant mouse
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e96f-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Mouse y otros dispositivos señaladores
+ Rollback : False
+
+#40
+ GUID : {4d36e96a-e325-11ce-bfc1-08002be10318}
+ ClassName : HDC
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e96a-e325-11ce-bfc1-08002be10318}\0021
+ MatchID : PCI\CC_0101
+ CharCode : 0
+ Name : 
+ Desc : Controladora estándar PCI IDE de doble canal
+ Vendor : (Tarjetas controladoras estándar IDE ATA/ATAPI)
+ Location : Bus PCI 0, dispositivo 3, función 2
+ TypeCode : 0
+ Address : 196610
+ Instance : 40
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_2E16&REV_03,PCI\VEN_8086&DEV_2E16,PCI\VEN_8086&CC_010185,PCI\VEN_8086&CC_0101,PCI\VEN_8086,PCI\CC_010185,PCI\CC_0101
+ HardIDs : PCI\VEN_8086&DEV_2E16&SUBSYS_02761028&REV_03,PCI\VEN_8086&DEV_2E16&SUBSYS_02761028,PCI\VEN_8086&DEV_2E16&CC_010185,PCI\VEN_8086&DEV_2E16&CC_0101
+ InstPath : PCI\VEN_8086&DEV_2E16&SUBSYS_02761028&REV_03\3&172E68DD&0&1A
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\mshdc.inf
+ DriverName : Standard Dual Channel PCI IDE Controller
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1889
+ LocalDate : 38889
+ ClassGUID : {4d36e96a-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Controladoras ATA/ATAPI IDE
+ Rollback : False
+
+#41
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0123
+ MatchID : *PNP0B00
+ CharCode : 0
+ Name : 
+ Desc : Sistema CMOS/reloj en tiempo real
+ Vendor : (Dispositivos de sistema estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 41
+ InstState : 0
+ CompIDs : 
+ HardIDs : ACPI\VEN_PNP&DEV_0B00,ACPI\PNP0B00,*PNP0B00
+ InstPath : ACPI\PNP0B00\4&22C93E6&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\machine.inf
+ DriverName : System CMOS/real time clock
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1202
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#42
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0112
+ MatchID : PCI\CC_0403
+ CharCode : 0
+ Name : 
+ Desc : Controladora de High Definition Audio
+ Vendor : Microsoft
+ Location : Bus PCI 0, dispositivo 27, función 0
+ TypeCode : 0
+ Address : 1769472
+ Instance : 42
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_3A6E&REV_02,PCI\VEN_8086&DEV_3A6E,PCI\VEN_8086&CC_040300,PCI\VEN_8086&CC_0403,PCI\VEN_8086,PCI\CC_040300,PCI\CC_0403
+ HardIDs : PCI\VEN_8086&DEV_3A6E&SUBSYS_02761028&REV_02,PCI\VEN_8086&DEV_3A6E&SUBSYS_02761028,PCI\VEN_8086&DEV_3A6E&CC_040300,PCI\VEN_8086&DEV_3A6E&CC_0403
+ InstPath : PCI\VEN_8086&DEV_3A6E&SUBSYS_02761028&REV_02\3&172E68DD&0&D8
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\hdaudbus.inf
+ DriverName : High Definition Audio Controller
+ Provider : Microsoft
+ LocalVer : 10.0.19041.2546
+ LocalDate : 44939
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#43
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0002
+ MatchID : ROOT\UMBUS
+ CharCode : 256
+ Name : 
+ Desc : Enumerador de bus raíz de UMBus
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 43
+ InstState : 0
+ CompIDs : 
+ HardIDs : root\umbus
+ InstPath : ROOT\UMBUS\0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\umbus.inf
+ DriverName : UMBus Root Bus Enumerator
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#44
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0059
+ MatchID : USB\COMPOSITE
+ CharCode : 0
+ Name : 
+ Desc : Dispositivo compuesto USB
+ Vendor : (Controladora de host USB estándar)
+ Location : Port_#0001.Hub_#0004
+ TypeCode : 0
+ Address : 1
+ Instance : 44
+ InstState : 0
+ CompIDs : USB\DevClass_00&SubClass_00&Prot_00,USB\DevClass_00&SubClass_00,USB\DevClass_00,USB\COMPOSITE
+ HardIDs : USB\VID_C0F4&PID_04E0&REV_0110,USB\VID_C0F4&PID_04E0
+ InstPath : USB\VID_C0F4&PID_04E0\5&942E701&0&1
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\usb.inf
+ DriverName : USB Composite Device
+ Provider : Microsoft
+ LocalVer : 10.0.19041.2546
+ LocalDate : 38889
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : False
+
+#45
+ GUID : {62f9c741-b25a-46ce-b54c-9bccce08b6f2}
+ ClassName : SoftwareDevice
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{62f9c741-b25a-46ce-b54c-9bccce08b6f2}\0001
+ MatchID : SWD\GENERICRAW
+ CharCode : 0
+ Name : Microsoft Radio Device Enumeration Bus
+ Desc : Dispositivo de software genérico
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 45
+ InstState : 0
+ CompIDs : SWD\GenericRaw,SWD\Generic
+ HardIDs : 
+ InstPath : SWD\RADIO\{3DB5895D-CC28-44B3-AD3D-6F01A782B8D2}
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\c_swdevice.inf
+ DriverName : Generic software device
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {62f9c741-b25a-46ce-b54c-9bccce08b6f2}
+ ClassDesc : Dispositivos de software
+ Rollback : False
+
+#46
+ GUID : {4d36e968-e325-11ce-bfc1-08002be10318}
+ ClassName : Display
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0006
+ MatchID : PCI\VEN_8086&DEV_2E13
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) Q45/Q43 Express Chipset (Microsoft Corporation - WDDM 1.1)
+ Vendor : Intel Corporation
+ Location : Bus PCI 0, dispositivo 2, función 1
+ TypeCode : 0
+ Address : 131073
+ Instance : 46
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_2E13&REV_03,PCI\VEN_8086&DEV_2E13,PCI\VEN_8086&CC_038000,PCI\VEN_8086&CC_0380,PCI\VEN_8086,PCI\CC_038000,PCI\CC_0380
+ HardIDs : PCI\VEN_8086&DEV_2E13&SUBSYS_02761028&REV_03,PCI\VEN_8086&DEV_2E13&SUBSYS_02761028,PCI\VEN_8086&DEV_2E13&CC_038000,PCI\VEN_8086&DEV_2E13&CC_0380
+ InstPath : PCI\VEN_8086&DEV_2E13&SUBSYS_02761028&REV_03\3&172E68DD&0&11
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem4.inf
+ DriverName : Intel(R) Q45/Q43 Express Chipset (Microsoft Corporation - WDDM 1.1)
+ Provider : Intel Corporation
+ LocalVer : 8.15.10.2702
+ LocalDate : 41344
+ ClassGUID : {4d36e968-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Adaptadores de pantalla
+ Rollback : False
+
+#47
+ GUID : {62f9c741-b25a-46ce-b54c-9bccce08b6f2}
+ ClassName : SoftwareDevice
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{62f9c741-b25a-46ce-b54c-9bccce08b6f2}\0003
+ MatchID : SWD\GENERICRAW
+ CharCode : 0
+ Name : Microsoft Device Association Root Enumerator
+ Desc : Dispositivo de software genérico
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 47
+ InstState : 0
+ CompIDs : SWD\GenericRaw,SWD\Generic
+ HardIDs : 
+ InstPath : SWD\MSDAS\{CE958E9A-424F-4C88-86F4-11314821E75A}
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\c_swdevice.inf
+ DriverName : Generic software device
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {62f9c741-b25a-46ce-b54c-9bccce08b6f2}
+ ClassDesc : Dispositivos de software
+ Rollback : False
+
+#48
+ GUID : {4d36e966-e325-11ce-bfc1-08002be10318}
+ ClassName : Computer
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e966-e325-11ce-bfc1-08002be10318}\0000
+ MatchID : ACPIAPIC
+ CharCode : 0
+ Name : 
+ Desc : Equipo basado en x64 ACPI
+ Vendor : (Equipos estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 48
+ InstState : 0
+ CompIDs : DETECTEDInternal\ACPI_HAL,DETECTED\ACPI_HAL
+ HardIDs : acpiapic
+ InstPath : ROOT\ACPI_HAL\0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\hal.inf
+ DriverName : ACPI x64-based PC
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e966-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Equipo
+ Rollback : False
+
+#49
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0108
+ MatchID : *PNP0A03
+ CharCode : 0
+ Name : 
+ Desc : Bus PCI
+ Vendor : (Dispositivos de sistema estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 49
+ InstState : 0
+ CompIDs : 
+ HardIDs : ACPI\VEN_PNP&DEV_0A03,ACPI\PNP0A03,*PNP0A03
+ InstPath : ACPI\PNP0A03\4
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\pci.inf
+ DriverName : PCI Bus
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1949
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#50
+ GUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassName : Net
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0009
+ MatchID : MS_NDISWANBH
+ CharCode : 0
+ Name : WAN Miniport (Network Monitor)
+ Desc : Minipuerto WAN (Monitor de red)
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 50
+ InstState : 0
+ CompIDs : SWD\Generic
+ HardIDs : ms_ndiswanbh
+ InstPath : SWD\MSRRAS\MS_NDISWANBH
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\netrasa.inf
+ DriverName : WAN Miniport (Network Monitor)
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Adaptadores de red
+ Rollback : False
+
+#51
+ GUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassName : Net
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0007
+ MatchID : MS_NDISWANIP
+ CharCode : 0
+ Name : WAN Miniport (IP)
+ Desc : Minipuerto WAN (IP)
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 51
+ InstState : 0
+ CompIDs : SWD\Generic
+ HardIDs : ms_ndiswanip
+ InstPath : SWD\MSRRAS\MS_NDISWANIP
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\netrasa.inf
+ DriverName : WAN Miniport (IP)
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Adaptadores de red
+ Rollback : False
+
+#52
+ GUID : {4d36e965-e325-11ce-bfc1-08002be10318}
+ ClassName : CDROM
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e965-e325-11ce-bfc1-08002be10318}\0004
+ MatchID : GENCDROM
+ CharCode : 0
+ Name : TSSTcorp DVD+-RW TS-H653G
+ Desc : Unidad de CD-ROM
+ Vendor : (Unidades de CD-ROM estándar)
+ Location : Bus Number 0, Target Id 1, LUN 0
+ TypeCode : 0
+ Address : 131071
+ Instance : 52
+ InstState : 0
+ CompIDs : SCSI\CdRom,SCSI\RAW
+ HardIDs : SCSI\CdRomTSSTcorpDVD+-RW_TS-H653GDW10,SCSI\CdRomTSSTcorpDVD+-RW_TS-H653G,SCSI\CdRomTSSTcorp,SCSI\TSSTcorpDVD+-RW_TS-H653GD,TSSTcorpDVD+-RW_TS-H653GD,GenCdRom
+ InstPath : SCSI\CDROM&VEN_TSSTCORP&PROD_DVD+-RW_TS-H653G\4&1CF46E65&0&000100
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\cdrom.inf
+ DriverName : CD-ROM Drive
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1266
+ LocalDate : 38889
+ ClassGUID : {4d36e965-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Unidades de DVD o CD-ROM
+ Rollback : False
+
+#53
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0106
+ MatchID : *PNP0C0C
+ CharCode : 0
+ Name : 
+ Desc : Botón de inicio/apagado ACPI
+ Vendor : (Dispositivos de sistema estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 53
+ InstState : 0
+ CompIDs : 
+ HardIDs : ACPI\VEN_PNP&DEV_0C0C,ACPI\PNP0C0C,*PNP0C0C
+ InstPath : ACPI\PNP0C0C\2&DABA3FF&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\machine.inf
+ DriverName : ACPI Power Button
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1202
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#54
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0006
+ MatchID : *PNP0C08
+ CharCode : 0
+ Name : 
+ Desc : Sistema Microsoft compatible con ACPI
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 54
+ InstState : 0
+ CompIDs : 
+ HardIDs : ACPI_HAL\PNP0C08,*PNP0C08
+ InstPath : ACPI_HAL\PNP0C08\0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\acpi.inf
+ DriverName : Microsoft ACPI-Compliant System
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1741
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#55
+ GUID : 
+ ClassName : UNKNOWN
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\
+ MatchID : 
+ CharCode : 0
+ Name : 
+ Desc : 
+ Vendor : 
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 55
+ InstState : 0
+ CompIDs : 
+ HardIDs : 
+ InstPath : HTREE\ROOT\0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\
+ DriverName : 
+ Provider : 
+ LocalVer : 
+ LocalDate : 0
+ ClassGUID : {4D36E97D-E325-11CE-BFC1-08002BE10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#56
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0040
+ MatchID : ROOT\BASICRENDER
+ CharCode : 0
+ Name : 
+ Desc : Controlador de representación básica de Microsoft
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 56
+ InstState : 0
+ CompIDs : 
+ HardIDs : ROOT\BasicRender
+ InstPath : ROOT\BASICRENDER\0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\basicrender.inf
+ DriverName : Microsoft Basic Render Driver
+ Provider : Microsoft
+ LocalVer : 10.0.19041.2006
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#57
+ GUID : {71a27cdd-812a-11d0-bec7-08002be2092f}
+ ClassName : Volume
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{71a27cdd-812a-11d0-bec7-08002be2092f}\0029
+ MatchID : STORAGE\VOLUME
+ CharCode : 0
+ Name : 
+ Desc : Volumen
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 3
+ Instance : 57
+ InstState : 0
+ CompIDs : 
+ HardIDs : STORAGE\Volume
+ InstPath : STORAGE\VOLUME\{7EE7AD0B-7C60-11ED-9079-806E6F6E6963}#0000003A18200000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\volume.inf
+ DriverName : Volume
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {71a27cdd-812a-11d0-bec7-08002be2092f}
+ ClassDesc : Volúmenes de almacenamiento
+ Rollback : False
+
+#58
+ GUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassName : Net
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0002
+ MatchID : MS_SSTPMINIPORT
+ CharCode : 0
+ Name : WAN Miniport (SSTP)
+ Desc : Minipuerto WAN (SSTP)
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 58
+ InstState : 0
+ CompIDs : SWD\Generic
+ HardIDs : ms_sstpminiport
+ InstPath : SWD\MSRRAS\MS_SSTPMINIPORT
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\netsstpa.inf
+ DriverName : WAN Miniport (SSTP)
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Adaptadores de red
+ Rollback : False
+
+#59
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0053
+ MatchID : USB\ROOT_HUB
+ CharCode : 0
+ Name : 
+ Desc : Concentrador raíz USB
+ Vendor : (Controladora de host USB estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 59
+ InstState : 0
+ CompIDs : 
+ HardIDs : USB\ROOT_HUB&VID8086&PID3A68&REV0002,USB\ROOT_HUB&VID8086&PID3A68,USB\ROOT_HUB
+ InstPath : USB\ROOT_HUB\4&2DF0AFFB&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\usbport.inf
+ DriverName : USB Root Hub
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : False
+
+#60
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0110
+ MatchID : PCI\VEN_8086&DEV_2E10
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) 4 Series Chipset Processor to I/O Controller - 2E10
+ Vendor : Intel
+ Location : Bus PCI 0, dispositivo 0, función 0
+ TypeCode : 0
+ Address : 0
+ Instance : 60
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_2E10&REV_03,PCI\VEN_8086&DEV_2E10,PCI\VEN_8086&CC_060000,PCI\VEN_8086&CC_0600,PCI\VEN_8086,PCI\CC_060000,PCI\CC_0600
+ HardIDs : PCI\VEN_8086&DEV_2E10&SUBSYS_02761028&REV_03,PCI\VEN_8086&DEV_2E10&SUBSYS_02761028,PCI\VEN_8086&DEV_2E10&CC_060000,PCI\VEN_8086&DEV_2E10&CC_0600
+ InstPath : PCI\VEN_8086&DEV_2E10&SUBSYS_02761028&REV_03\3&172E68DD&0&00
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem15.inf
+ DriverName : Intel(R) 4 Series Chipset Processor to I/O Controller - 2E10
+ Provider : Intel
+ LocalVer : 9.1.9.1005
+ LocalDate : 41480
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : True
+
+#61
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0125
+ MatchID : LPTENUM\MICROSOFTRAWPORT958A
+ CharCode : 0
+ Name : 
+ Desc : Interfaz lógica de puerto de impresora
+ Vendor : (Dispositivos de sistema estándar)
+ Location : LPT1
+ TypeCode : 0
+ Address : 0
+ Instance : 61
+ InstState : 0
+ CompIDs : 
+ HardIDs : LPTENUM\MicrosoftRawPort958A,MicrosoftRawPort958A
+ InstPath : LPTENUM\MICROSOFTRAWPORT\5&9139303&0&LPT1
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\machine.inf
+ DriverName : Printer Port Logical Interface
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1202
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#62
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0042
+ MatchID : PCI\VEN_8086&DEV_3A67
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) ICH10 Family USB Universal Host Controller - 3A67
+ Vendor : Intel
+ Location : Bus PCI 0, dispositivo 26, función 0
+ TypeCode : 0
+ Address : 1703936
+ Instance : 62
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_3A67&REV_02,PCI\VEN_8086&DEV_3A67,PCI\VEN_8086&CC_0C0300,PCI\VEN_8086&CC_0C03,PCI\VEN_8086,PCI\CC_0C0300,PCI\CC_0C03
+ HardIDs : PCI\VEN_8086&DEV_3A67&SUBSYS_02761028&REV_02,PCI\VEN_8086&DEV_3A67&SUBSYS_02761028,PCI\VEN_8086&DEV_3A67&CC_0C0300,PCI\VEN_8086&DEV_3A67&CC_0C03
+ InstPath : PCI\VEN_8086&DEV_3A67&SUBSYS_02761028&REV_02\3&172E68DD&0&D0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem18.inf
+ DriverName : Intel(R) ICH10 Family USB Universal Host Controller - 3A67
+ Provider : Intel
+ LocalVer : 9.1.9.1006
+ LocalDate : 41486
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : True
+
+#63
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0113
+ MatchID : PCI\VEN_8086&DEV_3A70
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) ICH10 Family PCI Express Root Port 1 - 3A70
+ Vendor : Intel
+ Location : Bus PCI 0, dispositivo 28, función 0
+ TypeCode : 0
+ Address : 1835008
+ Instance : 63
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_3A70&REV_02,PCI\VEN_8086&DEV_3A70,PCI\VEN_8086&CC_060400,PCI\VEN_8086&CC_0604,PCI\VEN_8086,PCI\CC_060400,PCI\CC_0604
+ HardIDs : PCI\VEN_8086&DEV_3A70&SUBSYS_02761028&REV_02,PCI\VEN_8086&DEV_3A70&SUBSYS_02761028,PCI\VEN_8086&DEV_3A70&CC_060400,PCI\VEN_8086&DEV_3A70&CC_0604
+ InstPath : PCI\VEN_8086&DEV_3A70&SUBSYS_02761028&REV_02\3&172E68DD&0&E0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem16.inf
+ DriverName : Intel(R) ICH10 Family PCI Express Root Port 1 - 3A70
+ Provider : Intel
+ LocalVer : 9.1.9.1005
+ LocalDate : 41480
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : True
+
+#64
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0062
+ MatchID : USB\CLASS_07
+ CharCode : 0
+ Name : 
+ Desc : Compatibilidad con impresoras USB
+ Vendor : Microsoft
+ Location : Port_#0002.Hub_#0004
+ TypeCode : 0
+ Address : 2
+ Instance : 64
+ InstState : 0
+ CompIDs : USB\Class_07&SubClass_01&Prot_02,USB\Class_07&SubClass_01,USB\Class_07
+ HardIDs : USB\VID_0483&PID_070B&REV_0254,USB\VID_0483&PID_070B
+ InstPath : USB\VID_0483&PID_070B\5&942E701&0&2
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\usbprint.inf
+ DriverName : USB Printing Support
+ Provider : Microsoft
+ LocalVer : 10.0.19041.2193
+ LocalDate : 38889
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : False
+
+#65
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0017
+ MatchID : ACPI\FIXEDBUTTON
+ CharCode : 0
+ Name : 
+ Desc : Botón de característica fija ACPI
+ Vendor : (Dispositivos de sistema estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 65
+ InstState : 0
+ CompIDs : 
+ HardIDs : ACPI\FixedButton,*FixedButton
+ InstPath : ACPI\FIXEDBUTTON\2&DABA3FF&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\machine.inf
+ DriverName : ACPI Fixed Feature Button
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1202
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#66
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0116
+ MatchID : PCI\VEN_8086&DEV_3A14
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) ICH10DO LPC Interface Controller - 3A14
+ Vendor : Intel
+ Location : Bus PCI 0, dispositivo 31, función 0
+ TypeCode : 0
+ Address : 2031616
+ Instance : 66
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_3A14&REV_02,PCI\VEN_8086&DEV_3A14,PCI\VEN_8086&CC_060100,PCI\VEN_8086&CC_0601,PCI\VEN_8086,PCI\CC_060100,PCI\CC_0601
+ HardIDs : PCI\VEN_8086&DEV_3A14&SUBSYS_02761028&REV_02,PCI\VEN_8086&DEV_3A14&SUBSYS_02761028,PCI\VEN_8086&DEV_3A14&CC_060100,PCI\VEN_8086&DEV_3A14&CC_0601
+ InstPath : PCI\VEN_8086&DEV_3A14&SUBSYS_02761028&REV_02\3&172E68DD&0&F8
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem16.inf
+ DriverName : Intel(R) ICH10DO LPC Interface Controller - 3A14
+ Provider : Intel
+ LocalVer : 9.1.9.1005
+ LocalDate : 41480
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : True
+
+#67
+ GUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassName : Net
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0015
+ MatchID : PCI\VEN_8086&DEV_10DE&SUBSYS_02761028
+ CharCode : 0
+ Name : Intel(R) 82567LM-3 Gigabit Network Connection
+ Desc : Intel(R) 82567LM-3 Gigabit Network Connection
+ Vendor : Intel
+ Location : Bus PCI 0, dispositivo 25, función 0
+ TypeCode : 0
+ Address : 1638400
+ Instance : 67
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_10DE&REV_02,PCI\VEN_8086&DEV_10DE,PCI\VEN_8086&CC_020000,PCI\VEN_8086&CC_0200,PCI\VEN_8086,PCI\CC_020000,PCI\CC_0200
+ HardIDs : PCI\VEN_8086&DEV_10DE&SUBSYS_02761028&REV_02,PCI\VEN_8086&DEV_10DE&SUBSYS_02761028,PCI\VEN_8086&DEV_10DE&CC_020000,PCI\VEN_8086&DEV_10DE&CC_0200
+ InstPath : PCI\VEN_8086&DEV_10DE&SUBSYS_02761028&REV_02\3&172E68DD&0&C8
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem41.inf
+ DriverName : Intel(R) 82567LM-3 Gigabit Network Connection
+ Provider : Intel
+ LocalVer : 12.1.77.0
+ LocalDate : 41102
+ ClassGUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Adaptadores de red
+ Rollback : True
+
+#68
+ GUID : {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+ ClassName : HIDClass
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{745a17a0-74d3-11d0-b6fe-00a0c90f57da}\0030
+ MatchID : USB\CLASS_03&SUBCLASS_01
+ CharCode : 0
+ Name : 
+ Desc : Dispositivo de entrada USB
+ Vendor : (Dispositivos de sistema estándar)
+ Location : Port_#0002.Hub_#0003
+ TypeCode : 0
+ Address : 2
+ Instance : 68
+ InstState : 0
+ CompIDs : USB\Class_03&SubClass_01&Prot_02,USB\Class_03&SubClass_01,USB\Class_03
+ HardIDs : USB\VID_0458&PID_003A&REV_0100,USB\VID_0458&PID_003A
+ InstPath : USB\VID_0458&PID_003A\5&8034769&0&2
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\input.inf
+ DriverName : USB Input Device
+ Provider : Microsoft
+ LocalVer : 10.0.19041.2486
+ LocalDate : 38889
+ ClassGUID : {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+ ClassDesc : Dispositivos de interfaz humana (HID)
+ Rollback : False
+
+#69
+ GUID : {1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}
+ ClassName : PrintQueue
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}\0004
+ MatchID : PRINTENUM\LOCALPRINTQUEUE
+ CharCode : 0
+ Name : OneNote for Windows 10
+ Desc : Cola de impresión local
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 69
+ InstState : 0
+ CompIDs : GenPrintQueue,SWD\GenericRaw,SWD\Generic
+ HardIDs : PRINTENUM\{133619e4-143b-463a-b809-b1f51d05f973},PRINTENUM\LocalPrintQueue,{133619e4-143b-463a-b809-b1f51d05f973}
+ InstPath : SWD\PRINTENUM\{0356F02F-595F-44ED-A975-4D945966447F}
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\printqueue.inf
+ DriverName : Local Print Queue
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}
+ ClassDesc : Colas de impresión
+ Rollback : False
+
+#70
+ GUID : {4d36e97b-e325-11ce-bfc1-08002be10318}
+ ClassName : SCSIAdapter
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97b-e325-11ce-bfc1-08002be10318}\0003
+ MatchID : PCI\VEN_8086&DEV_2822&CC_0104
+ CharCode : 0
+ Name : 
+ Desc : Controlador Intel Chipset SATA RAID
+ Vendor : Intel Corporation
+ Location : Bus PCI 0, dispositivo 31, función 2
+ TypeCode : 0
+ Address : 2031618
+ Instance : 70
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_2822&REV_02,PCI\VEN_8086&DEV_2822,PCI\VEN_8086&CC_010400,PCI\VEN_8086&CC_0104,PCI\VEN_8086,PCI\CC_010400,PCI\CC_0104
+ HardIDs : PCI\VEN_8086&DEV_2822&SUBSYS_02761028&REV_02,PCI\VEN_8086&DEV_2822&SUBSYS_02761028,PCI\VEN_8086&DEV_2822&CC_010400,PCI\VEN_8086&DEV_2822&CC_0104
+ InstPath : PCI\VEN_8086&DEV_2822&SUBSYS_02761028&REV_02\3&172E68DD&0&FA
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\iastorav.inf
+ DriverName : Intel Chipset SATA RAID Controller
+ Provider : Intel Corporation
+ LocalVer : 15.44.0.1015
+ LocalDate : 43139
+ ClassGUID : {4d36e97b-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Controladoras de almacenamiento
+ Rollback : False
+
+#71
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0121
+ MatchID : *PNP0000
+ CharCode : 0
+ Name : 
+ Desc : Controladora programable de interrupciones
+ Vendor : (Dispositivos de sistema estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 71
+ InstState : 0
+ CompIDs : 
+ HardIDs : ACPI\VEN_PNP&DEV_0000,ACPI\PNP0000,*PNP0000
+ InstPath : ACPI\PNP0000\4&22C93E6&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\machine.inf
+ DriverName : Programmable interrupt controller
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1202
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#72
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0046
+ MatchID : PCI\VEN_8086&DEV_3A64
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) ICH10 Family USB Universal Host Controller - 3A64
+ Vendor : Intel
+ Location : Bus PCI 0, dispositivo 29, función 0
+ TypeCode : 0
+ Address : 1900544
+ Instance : 72
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_3A64&REV_02,PCI\VEN_8086&DEV_3A64,PCI\VEN_8086&CC_0C0300,PCI\VEN_8086&CC_0C03,PCI\VEN_8086,PCI\CC_0C0300,PCI\CC_0C03
+ HardIDs : PCI\VEN_8086&DEV_3A64&SUBSYS_02761028&REV_02,PCI\VEN_8086&DEV_3A64&SUBSYS_02761028,PCI\VEN_8086&DEV_3A64&CC_0C0300,PCI\VEN_8086&DEV_3A64&CC_0C03
+ InstPath : PCI\VEN_8086&DEV_3A64&SUBSYS_02761028&REV_02\3&172E68DD&0&E8
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem18.inf
+ DriverName : Intel(R) ICH10 Family USB Universal Host Controller - 3A64
+ Provider : Intel
+ LocalVer : 9.1.9.1006
+ LocalDate : 41486
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : True
+
+#73
+ GUID : {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+ ClassName : HIDClass
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{745a17a0-74d3-11d0-b6fe-00a0c90f57da}\0027
+ MatchID : USB\CLASS_03
+ CharCode : 0
+ Name : 
+ Desc : Dispositivo de entrada USB
+ Vendor : (Dispositivos de sistema estándar)
+ Location : 0000.001a.0001.001.000.000.000.000.000
+ TypeCode : 0
+ Address : 2
+ Instance : 73
+ InstState : 0
+ CompIDs : USB\Class_03&SubClass_00&Prot_00,USB\Class_03&SubClass_00,USB\Class_03
+ HardIDs : USB\VID_C0F4&PID_04E0&REV_0110&MI_01,USB\VID_C0F4&PID_04E0&MI_01
+ InstPath : USB\VID_C0F4&PID_04E0&MI_01\6&DD4907C&0&0001
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\input.inf
+ DriverName : USB Input Device
+ Provider : Microsoft
+ LocalVer : 10.0.19041.2486
+ LocalDate : 38889
+ ClassGUID : {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+ ClassDesc : Dispositivos de interfaz humana (HID)
+ Rollback : False
+
+#74
+ GUID : {71a27cdd-812a-11d0-bec7-08002be2092f}
+ ClassName : Volume
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{71a27cdd-812a-11d0-bec7-08002be2092f}\0028
+ MatchID : STORAGE\VOLUME
+ CharCode : 0
+ Name : 
+ Desc : Volumen
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 2
+ Instance : 74
+ InstState : 0
+ CompIDs : 
+ HardIDs : STORAGE\Volume
+ InstPath : STORAGE\VOLUME\{7EE7AD0B-7C60-11ED-9079-806E6F6E6963}#0000000003300000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\volume.inf
+ DriverName : Volume
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {71a27cdd-812a-11d0-bec7-08002be2092f}
+ ClassDesc : Volúmenes de almacenamiento
+ Rollback : False
+
+#75
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0054
+ MatchID : USB\ROOT_HUB
+ CharCode : 0
+ Name : 
+ Desc : Concentrador raíz USB
+ Vendor : (Controladora de host USB estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 75
+ InstState : 0
+ CompIDs : 
+ HardIDs : USB\ROOT_HUB&VID8086&PID3A69&REV0002,USB\ROOT_HUB&VID8086&PID3A69,USB\ROOT_HUB
+ InstPath : USB\ROOT_HUB\4&2319627F&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\usbport.inf
+ DriverName : USB Root Hub
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : False
+
+#76
+ GUID : {62f9c741-b25a-46ce-b54c-9bccce08b6f2}
+ ClassName : SoftwareDevice
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{62f9c741-b25a-46ce-b54c-9bccce08b6f2}\0000
+ MatchID : SWD\GENERICRAW
+ CharCode : 0
+ Name : Sintetizador por software GS de tabla de onda de
+ Desc : Dispositivo de software genérico
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 76
+ InstState : 0
+ CompIDs : SWD\GenericRaw,SWD\Generic
+ HardIDs : 
+ InstPath : SWD\MMDEVAPI\MICROSOFTGSWAVETABLESYNTH
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\c_swdevice.inf
+ DriverName : Generic software device
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {62f9c741-b25a-46ce-b54c-9bccce08b6f2}
+ ClassDesc : Dispositivos de software
+ Rollback : False
+
+#77
+ GUID : {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+ ClassName : HIDClass
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{745a17a0-74d3-11d0-b6fe-00a0c90f57da}\0026
+ MatchID : USB\CLASS_03&SUBCLASS_01
+ CharCode : 0
+ Name : 
+ Desc : Dispositivo de entrada USB
+ Vendor : (Dispositivos de sistema estándar)
+ Location : 0000.001a.0001.001.000.000.000.000.000
+ TypeCode : 0
+ Address : 1
+ Instance : 77
+ InstState : 0
+ CompIDs : USB\Class_03&SubClass_01&Prot_01,USB\Class_03&SubClass_01,USB\Class_03
+ HardIDs : USB\VID_C0F4&PID_04E0&REV_0110&MI_00,USB\VID_C0F4&PID_04E0&MI_00
+ InstPath : USB\VID_C0F4&PID_04E0&MI_00\6&DD4907C&0&0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\input.inf
+ DriverName : USB Input Device
+ Provider : Microsoft
+ LocalVer : 10.0.19041.2486
+ LocalDate : 38889
+ ClassGUID : {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+ ClassDesc : Dispositivos de interfaz humana (HID)
+ Rollback : False
+
+#78
+ GUID : {4d36e978-e325-11ce-bfc1-08002be10318}
+ ClassName : Ports
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e978-e325-11ce-bfc1-08002be10318}\0003
+ MatchID : *PNP0401
+ CharCode : 0
+ Name : Puerto de impresora ECP (LPT1)
+ Desc : Puerto de impresora ECP
+ Vendor : (Tipos de puerto estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 78
+ InstState : 0
+ CompIDs : 
+ HardIDs : ACPI\VEN_PNP&DEV_0401,ACPI\PNP0401,*PNP0401
+ InstPath : ACPI\PNP0401\4&22C93E6&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\msports.inf
+ DriverName : Puerto de impresora ECP
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e978-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Puertos (COM y LPT)
+ Rollback : False
+
+#79
+ GUID : {1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}
+ ClassName : PrintQueue
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}\0002
+ MatchID : PRINTENUM\LOCALPRINTQUEUE
+ CharCode : 0
+ Name : Microsoft Print to PDF
+ Desc : Cola de impresión local
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 79
+ InstState : 0
+ CompIDs : GenPrintQueue,SWD\GenericRaw,SWD\Generic
+ HardIDs : PRINTENUM\{084f01fa-e634-4d77-83ee-074817c03581},PRINTENUM\LocalPrintQueue,{084f01fa-e634-4d77-83ee-074817c03581}
+ InstPath : SWD\PRINTENUM\{54CEADC8-BDBD-4FD2-97DD-CE3E12B7047F}
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\printqueue.inf
+ DriverName : Local Print Queue
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}
+ ClassDesc : Colas de impresión
+ Rollback : False
+
+#80
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0003
+ MatchID : ROOT\NDISVIRTUALBUS
+ CharCode : 0
+ Name : 
+ Desc : Enumerador de adaptador de red virtual NDIS
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 80
+ InstState : 0
+ CompIDs : 
+ HardIDs : ROOT\NdisVirtualBus
+ InstPath : ROOT\NDISVIRTUALBUS\0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\ndisvirtualbus.inf
+ DriverName : NDIS Virtual Network Adapter Enumerator
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#81
+ GUID : {62f9c741-b25a-46ce-b54c-9bccce08b6f2}
+ ClassName : SoftwareDevice
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{62f9c741-b25a-46ce-b54c-9bccce08b6f2}\0007
+ MatchID : SWD\GENERICRAW
+ CharCode : 0
+ Name : TP-LINK_13 919:1
+ Desc : Dispositivo de software genérico
+ Vendor : TP-LINK
+ Location : http://192.168.1.1:49152/description.xml
+ TypeCode : 0
+ Address : 0
+ Instance : 81
+ InstState : 0
+ CompIDs : UMB\urn:schemas-upnp-org:device:MediaServer:1,SWD\GenericRaw,SWD\Generic
+ HardIDs : UMB\TP-LINK/Windows_Media_Connect_Compatible_(TL-WR1043ND)/001/urn:schemas-upnp-org:device:MediaServer:1,UMB\TP-LINK/Windows_Media_Connect_Compatible_(TL-WR1043ND)/urn:schemas-upnp-org:device:MediaServer:1
+ InstPath : SWD\DAFUPNPPROVIDER\UUID:898F9738-D930-4DB4-A3CF-90F652F59836
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\c_swdevice.inf
+ DriverName : Generic software device
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {62f9c741-b25a-46ce-b54c-9bccce08b6f2}
+ ClassDesc : Dispositivos de software
+ Rollback : False
+
+#82
+ GUID : {4d36e968-e325-11ce-bfc1-08002be10318}
+ ClassName : Display
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0005
+ MatchID : PCI\VEN_8086&DEV_2E12
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) Q45/Q43 Express Chipset (Microsoft Corporation - WDDM 1.1)
+ Vendor : Intel Corporation
+ Location : Bus PCI 0, dispositivo 2, función 0
+ TypeCode : 0
+ Address : 131072
+ Instance : 82
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_2E12&REV_03,PCI\VEN_8086&DEV_2E12,PCI\VEN_8086&CC_030000,PCI\VEN_8086&CC_0300,PCI\VEN_8086,PCI\CC_030000,PCI\CC_0300
+ HardIDs : PCI\VEN_8086&DEV_2E12&SUBSYS_02761028&REV_03,PCI\VEN_8086&DEV_2E12&SUBSYS_02761028,PCI\VEN_8086&DEV_2E12&CC_030000,PCI\VEN_8086&DEV_2E12&CC_0300
+ InstPath : PCI\VEN_8086&DEV_2E12&SUBSYS_02761028&REV_03\3&172E68DD&0&10
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem4.inf
+ DriverName : Intel(R) Q45/Q43 Express Chipset (Microsoft Corporation - WDDM 1.1)
+ Provider : Intel Corporation
+ LocalVer : 8.15.10.2702
+ LocalDate : 41344
+ ClassGUID : {4d36e968-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Adaptadores de pantalla
+ Rollback : True
+
+#83
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0044
+ MatchID : PCI\VEN_8086&DEV_3A69
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) ICH10 Family USB Universal Host Controller - 3A69
+ Vendor : Intel
+ Location : Bus PCI 0, dispositivo 26, función 2
+ TypeCode : 0
+ Address : 1703938
+ Instance : 83
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_3A69&REV_02,PCI\VEN_8086&DEV_3A69,PCI\VEN_8086&CC_0C0300,PCI\VEN_8086&CC_0C03,PCI\VEN_8086,PCI\CC_0C0300,PCI\CC_0C03
+ HardIDs : PCI\VEN_8086&DEV_3A69&SUBSYS_02761028&REV_02,PCI\VEN_8086&DEV_3A69&SUBSYS_02761028,PCI\VEN_8086&DEV_3A69&CC_0C0300,PCI\VEN_8086&DEV_3A69&CC_0C03
+ InstPath : PCI\VEN_8086&DEV_3A69&SUBSYS_02761028&REV_02\3&172E68DD&0&D2
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem18.inf
+ DriverName : Intel(R) ICH10 Family USB Universal Host Controller - 3A69
+ Provider : Intel
+ LocalVer : 9.1.9.1006
+ LocalDate : 41486
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : True
+
+#84
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0114
+ MatchID : PCI\VEN_8086&DEV_3A72
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) ICH10 Family PCI Express Root Port 2 - 3A72
+ Vendor : Intel
+ Location : Bus PCI 0, dispositivo 28, función 1
+ TypeCode : 0
+ Address : 1835009
+ Instance : 84
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_3A72&REV_02,PCI\VEN_8086&DEV_3A72,PCI\VEN_8086&CC_060400,PCI\VEN_8086&CC_0604,PCI\VEN_8086,PCI\CC_060400,PCI\CC_0604
+ HardIDs : PCI\VEN_8086&DEV_3A72&SUBSYS_02761028&REV_02,PCI\VEN_8086&DEV_3A72&SUBSYS_02761028,PCI\VEN_8086&DEV_3A72&CC_060400,PCI\VEN_8086&DEV_3A72&CC_0604
+ InstPath : PCI\VEN_8086&DEV_3A72&SUBSYS_02761028&REV_02\3&172E68DD&0&E1
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem16.inf
+ DriverName : Intel(R) ICH10 Family PCI Express Root Port 2 - 3A72
+ Provider : Intel
+ LocalVer : 9.1.9.1005
+ LocalDate : 41480
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : True
+
+#85
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0055
+ MatchID : USB\ROOT_HUB
+ CharCode : 0
+ Name : 
+ Desc : Concentrador raíz USB
+ Vendor : (Controladora de host USB estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 85
+ InstState : 0
+ CompIDs : 
+ HardIDs : USB\ROOT_HUB&VID8086&PID3A64&REV0002,USB\ROOT_HUB&VID8086&PID3A64,USB\ROOT_HUB
+ InstPath : USB\ROOT_HUB\4&B15E72D&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\usbport.inf
+ DriverName : USB Root Hub
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : False
+
+#86
+ GUID : {4d36e96b-e325-11ce-bfc1-08002be10318}
+ ClassName : Keyboard
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e96b-e325-11ce-bfc1-08002be10318}\0007
+ MatchID : HID_DEVICE_SYSTEM_KEYBOARD
+ CharCode : 0
+ Name : 
+ Desc : Dispositivo de teclado HID
+ Vendor : (Teclados estándar)
+ Location : 
+ TypeCode : 0
+ Address : 1
+ Instance : 86
+ InstState : 0
+ CompIDs : 
+ HardIDs : HID\VID_C0F4&PID_04E0&REV_0110&MI_00,HID\VID_C0F4&PID_04E0&MI_00,HID\VID_C0F4&UP:0001_U:0006,HID_DEVICE_SYSTEM_KEYBOARD,HID_DEVICE_UP:0001_U:0006,HID_DEVICE
+ InstPath : HID\VID_C0F4&PID_04E0&MI_00\7&28091826&0&0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\keyboard.inf
+ DriverName : HID Keyboard Device
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e96b-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Teclados
+ Rollback : False
+
+#87
+ GUID : {1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}
+ ClassName : PrintQueue
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}\0005
+ MatchID : PRINTENUM\LOCALPRINTQUEUE
+ CharCode : 0
+ Name : POS-58
+ Desc : Cola de impresión local
+ Vendor : 
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 87
+ InstState : 0
+ CompIDs : GenPrintQueue,SWD\GenericRaw,SWD\Generic
+ HardIDs : PRINTENUM\LocalPrintQueue
+ InstPath : SWD\PRINTENUM\{528E2302-15DA-47DB-A032-F617994426C2}
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\printqueue.inf
+ DriverName : Local Print Queue
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}
+ ClassDesc : Colas de impresión
+ Rollback : False
+
+#88
+ GUID : {1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}
+ ClassName : PrintQueue
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}\0001
+ MatchID : PRINTENUM\LOCALPRINTQUEUE
+ CharCode : 0
+ Name : Fax
+ Desc : Cola de impresión local
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 88
+ InstState : 0
+ CompIDs : GenPrintQueue,SWD\GenericRaw,SWD\Generic
+ HardIDs : PRINTENUM\microsoftmicrosoft_s7d14,PRINTENUM\LocalPrintQueue,microsoftmicrosoft_s7d14
+ InstPath : SWD\PRINTENUM\{A7F062DC-25D1-48DB-8C66-64907B2F665C}
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\printqueue.inf
+ DriverName : Local Print Queue
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {1ed2bbf9-11f0-4084-b21f-ad83a8e6dcdc}
+ ClassDesc : Colas de impresión
+ Rollback : False
+
+#89
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0041
+ MatchID : ROOT\MSSMBIOS
+ CharCode : 0
+ Name : 
+ Desc : Controlador BIOS de Microsoft System Management
+ Vendor : (Dispositivos de sistema estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 89
+ InstState : 0
+ CompIDs : 
+ HardIDs : ROOT\mssmbios
+ InstPath : ROOT\MSSMBIOS\0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\mssmbios.inf
+ DriverName : Microsoft System Management BIOS Driver
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#90
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0120
+ MatchID : *PNP0C04
+ CharCode : 0
+ Name : 
+ Desc : Procesador de datos numéricos
+ Vendor : (Dispositivos de sistema estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 90
+ InstState : 0
+ CompIDs : 
+ HardIDs : ACPI\VEN_PNP&DEV_0C04,ACPI\PNP0C04,*PNP0C04
+ InstPath : ACPI\PNP0C04\4&22C93E6&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\machine.inf
+ DriverName : Numeric data processor
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1202
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#91
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0049
+ MatchID : PCI\VEN_8086&DEV_3A6A
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) ICH10 Family USB Enhanced Host Controller - 3A6A
+ Vendor : Intel
+ Location : Bus PCI 0, dispositivo 29, función 7
+ TypeCode : 0
+ Address : 1900551
+ Instance : 91
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_3A6A&REV_02,PCI\VEN_8086&DEV_3A6A,PCI\VEN_8086&CC_0C0320,PCI\VEN_8086&CC_0C03,PCI\VEN_8086,PCI\CC_0C0320,PCI\CC_0C03
+ HardIDs : PCI\VEN_8086&DEV_3A6A&SUBSYS_02761028&REV_02,PCI\VEN_8086&DEV_3A6A&SUBSYS_02761028,PCI\VEN_8086&DEV_3A6A&CC_0C0320,PCI\VEN_8086&DEV_3A6A&CC_0C03
+ InstPath : PCI\VEN_8086&DEV_3A6A&SUBSYS_02761028&REV_02\3&172E68DD&0&EF
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem18.inf
+ DriverName : Controladora de host mejorado USB de la familia Intel(R) ICH10 - 3A6A
+ Provider : Intel
+ LocalVer : 9.1.9.1006
+ LocalDate : 41486
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : True
+
+#92
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0063
+ MatchID : USBPRINT\UNKNOWNPRINTER
+ CharCode : 0
+ Name : 
+ Desc : No hay una impresora conectada
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 92
+ InstState : 0
+ CompIDs : 
+ HardIDs : USBPRINT\UnknownPrinter,UnknownPrinter
+ InstPath : USBPRINT\UNKNOWNPRINTER\6&33EF695B&0&USB001
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\usbprint.inf
+ DriverName : No Printer Attached
+ Provider : Microsoft
+ LocalVer : 10.0.19041.2193
+ LocalDate : 38889
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : False
+
+#93
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0004
+ MatchID : ROOT\SWENUM
+ CharCode : 0
+ Name : 
+ Desc : Enumerador de dispositivos de software Plug and Play
+ Vendor : (Dispositivos de sistema estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 93
+ InstState : 0
+ CompIDs : 
+ HardIDs : ROOT\SWENUM
+ InstPath : ROOT\SYSTEM\0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\swenum.inf
+ DriverName : Plug and Play Software Device Enumerator
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 43805
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#94
+ GUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassName : System
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e97d-e325-11ce-bfc1-08002be10318}\0005
+ MatchID : ROOT\RDPBUS
+ CharCode : 0
+ Name : 
+ Desc : Bus del Redirector de dispositivos de Escritorio remoto
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 94
+ InstState : 0
+ CompIDs : 
+ HardIDs : ROOT\RDPBUS
+ InstPath : ROOT\RDPBUS\0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\rdpbus.inf
+ DriverName : Remote Desktop Device Redirector Bus
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e97d-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Dispositivos del sistema
+ Rollback : False
+
+#95
+ GUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassName : Net
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0008
+ MatchID : MS_NDISWANIPV6
+ CharCode : 0
+ Name : WAN Miniport (IPv6)
+ Desc : Minipuerto WAN (IPv6)
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 95
+ InstState : 0
+ CompIDs : SWD\Generic
+ HardIDs : ms_ndiswanipv6
+ InstPath : SWD\MSRRAS\MS_NDISWANIPV6
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\netrasa.inf
+ DriverName : WAN Miniport (IPv6)
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Adaptadores de red
+ Rollback : False
+
+#96
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0048
+ MatchID : PCI\VEN_8086&DEV_3A66
+ CharCode : 0
+ Name : 
+ Desc : Intel(R) ICH10 Family USB Universal Host Controller - 3A66
+ Vendor : Intel
+ Location : Bus PCI 0, dispositivo 29, función 2
+ TypeCode : 0
+ Address : 1900546
+ Instance : 96
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_3A66&REV_02,PCI\VEN_8086&DEV_3A66,PCI\VEN_8086&CC_0C0300,PCI\VEN_8086&CC_0C03,PCI\VEN_8086,PCI\CC_0C0300,PCI\CC_0C03
+ HardIDs : PCI\VEN_8086&DEV_3A66&SUBSYS_02761028&REV_02,PCI\VEN_8086&DEV_3A66&SUBSYS_02761028,PCI\VEN_8086&DEV_3A66&CC_0C0300,PCI\VEN_8086&DEV_3A66&CC_0C03
+ InstPath : PCI\VEN_8086&DEV_3A66&SUBSYS_02761028&REV_02\3&172E68DD&0&EA
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem18.inf
+ DriverName : Intel(R) ICH10 Family USB Universal Host Controller - 3A66
+ Provider : Intel
+ LocalVer : 9.1.9.1006
+ LocalDate : 41486
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : True
+
+#97
+ GUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassName : USB
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000}\0051
+ MatchID : USB\ROOT_HUB20
+ CharCode : 0
+ Name : 
+ Desc : Concentrador raíz USB
+ Vendor : (Controladora de host USB estándar)
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 97
+ InstState : 0
+ CompIDs : 
+ HardIDs : USB\ROOT_HUB20&VID8086&PID3A6A&REV0002,USB\ROOT_HUB20&VID8086&PID3A6A,USB\ROOT_HUB20
+ InstPath : USB\ROOT_HUB20\4&15DF26BA&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\usbport.inf
+ DriverName : USB Root Hub
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {36fc9e60-c465-11cf-8056-444553540000}
+ ClassDesc : Controladoras de bus serie universal
+ Rollback : False
+
+#98
+ GUID : {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+ ClassName : HIDClass
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{745a17a0-74d3-11d0-b6fe-00a0c90f57da}\0028
+ MatchID : HID_DEVICE_UP:000C_U:0001
+ CharCode : 0
+ Name : 
+ Desc : Dispositivo de control del consumidor compatible con HID
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 1
+ Instance : 98
+ InstState : 0
+ CompIDs : 
+ HardIDs : HID\VID_C0F4&PID_04E0&REV_0110&MI_01&Col01,HID\VID_C0F4&PID_04E0&MI_01&Col01,HID\VID_C0F4&UP:000C_U:0001,HID_DEVICE_SYSTEM_CONSUMER,HID_DEVICE_UP:000C_U:0001,HID_DEVICE
+ InstPath : HID\VID_C0F4&PID_04E0&MI_01&COL01\7&14D8FBE8&0&0000
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\hidserv.inf
+ DriverName : HID-compliant consumer control device
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+ ClassDesc : Dispositivos de interfaz humana (HID)
+ Rollback : False
+
+#99
+ GUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassName : Net
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0004
+ MatchID : MS_L2TPMINIPORT
+ CharCode : 0
+ Name : WAN Miniport (L2TP)
+ Desc : Minipuerto WAN (L2TP)
+ Vendor : Microsoft
+ Location : 
+ TypeCode : 0
+ Address : 0
+ Instance : 99
+ InstState : 0
+ CompIDs : SWD\Generic
+ HardIDs : ms_l2tpminiport
+ InstPath : SWD\MSRRAS\MS_L2TPMINIPORT
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\netrasa.inf
+ DriverName : WAN Miniport (L2TP)
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1
+ LocalDate : 38889
+ ClassGUID : {4d36e972-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Adaptadores de red
+ Rollback : False
+
+#100
+ GUID : {4d36e96a-e325-11ce-bfc1-08002be10318}
+ ClassName : HDC
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e96a-e325-11ce-bfc1-08002be10318}\0022
+ MatchID : INTERNAL_IDE_CHANNEL
+ CharCode : 0
+ Name : ATA Channel 0
+ Desc : Canal IDE
+ Vendor : (Tarjetas controladoras estándar IDE ATA/ATAPI)
+ Location : Channel 0
+ TypeCode : 0
+ Address : 0
+ Instance : 100
+ InstState : 0
+ CompIDs : *PNP0600
+ HardIDs : Intel-2e16,Internal_IDE_Channel
+ InstPath : PCIIDE\IDECHANNEL\4&CE8701F&0&0
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\mshdc.inf
+ DriverName : IDE Channel
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1889
+ LocalDate : 38889
+ ClassGUID : {4d36e96a-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Controladoras ATA/ATAPI IDE
+ Rollback : False
+
+#101
+ GUID : {4d36e96a-e325-11ce-bfc1-08002be10318}
+ ClassName : HDC
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e96a-e325-11ce-bfc1-08002be10318}\0023
+ MatchID : INTERNAL_IDE_CHANNEL
+ CharCode : 0
+ Name : ATA Channel 1
+ Desc : Canal IDE
+ Vendor : (Tarjetas controladoras estándar IDE ATA/ATAPI)
+ Location : Channel 1
+ TypeCode : 0
+ Address : 1
+ Instance : 101
+ InstState : 0
+ CompIDs : *PNP0600
+ HardIDs : Intel-2e16,Internal_IDE_Channel
+ InstPath : PCIIDE\IDECHANNEL\4&CE8701F&0&1
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\mshdc.inf
+ DriverName : IDE Channel
+ Provider : Microsoft
+ LocalVer : 10.0.19041.1889
+ LocalDate : 38889
+ ClassGUID : {4d36e96a-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Controladoras ATA/ATAPI IDE
+ Rollback : False
+
+#102
+ GUID : {4d36e978-e325-11ce-bfc1-08002be10318}
+ ClassName : Ports
+ DriverPath : SYSTEM\CurrentControlSet\Control\Class\{4d36e978-e325-11ce-bfc1-08002be10318}\0004
+ MatchID : PCI\VEN_8086&DEV_2E17&CC_0700
+ CharCode : 0
+ Name : Intel(R) Active Management Technology - SOL (COM3)
+ Desc : Intel(R) Active Management Technology - SOL
+ Vendor : Intel
+ Location : Bus PCI 0, dispositivo 3, función 3
+ TypeCode : 0
+ Address : 196611
+ Instance : 102
+ InstState : 0
+ CompIDs : PCI\VEN_8086&DEV_2E17&REV_03,PCI\VEN_8086&DEV_2E17,PCI\VEN_8086&CC_070002,PCI\VEN_8086&CC_0700,PCI\VEN_8086,PCI\CC_070002,PCI\CC_0700
+ HardIDs : PCI\VEN_8086&DEV_2E17&SUBSYS_02761028&REV_03,PCI\VEN_8086&DEV_2E17&SUBSYS_02761028,PCI\VEN_8086&DEV_2E17&CC_070002,PCI\VEN_8086&DEV_2E17&CC_0700
+ InstPath : PCI\VEN_8086&DEV_2E17&SUBSYS_02761028&REV_03\3&172E68DD&0&1B
+ PlugState : True
+ Reinstall : False
+ ProbState : 0
+ InfPath : C:\Windows\inf\oem32.inf
+ DriverName : Intel(R) Active Management Technology - SOL
+ Provider : Intel
+ LocalVer : 5.5.1.1012
+ LocalDate : 40000
+ ClassGUID : {4d36e978-e325-11ce-bfc1-08002be10318}
+ ClassDesc : Puertos (COM y LPT)
+ Rollback : False
+END LASTERROR : 259 | No se dispone de más datos
+- GetDeviceList

@@ -1,0 +1,46 @@
+;Null Driver for Intel(R) Management Engine Interface
+;updated inf decorations.(by thvarg)
+
+[Version]
+Signature="$Windows NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%ProviderName%
+CatalogFile=MGMT.cat
+DriverVer=11/02/2006,1.0.0.0
+
+[Manufacturer]
+%ProviderName%=ManagementDriver,NTamd64.6.1,NTx86.6.1
+
+[ManagementDriver.NTamd64.6.1]
+%DeviceName%=ManagementDriver64_61_Install,PCI\VEN_8086&DEV_3B64
+%DeviceName%=ManagementDriver64_61_Install,PCI\VEN_8086&DEV_3B67
+%DeviceName%=ManagementDriver64_61_Install,PCI\VEN_8086&DEV_2E14
+
+[ManagementDriver.NTx86.6.1]
+%DeviceName%=ManagementDriver32_61_Install,PCI\VEN_8086&DEV_3B64
+%DeviceName%=ManagementDriver32_61_Install,PCI\VEN_8086&DEV_3B67
+%DeviceName%=ManagementDriver32_61_Install,PCI\VEN_8086&DEV_2E14
+
+[DefaultInstall]
+
+[DefaultInstall.ntamd64.6.1]
+
+[DefaultInstall.NTx86.6.1]
+
+[ManagementDriver64_61_Install.NT]
+
+[ManagementDriver32_61_Install.NT]
+
+[ManagementDriver64_61_Install.NT.Services]
+AddService = ,2
+
+[ManagementDriver32_61_Install.NT.Services]
+AddService = ,2
+
+
+; =================== Generic ==================================
+
+[Strings]
+ProviderName ="Intel Corporation"
+DeviceName="Intel(R) Management Engine Interface"

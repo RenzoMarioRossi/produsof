@@ -1,0 +1,19 @@
+ORI: STO1.TXT
+DE1: STOCK.DBF
+DE2: LISTAS.DBF
+SEP: ";"
+DEL: """
+CLA:    1  1  D  6
+CO1:    4  6  1
+CO2:    1  8  1
+CA1:    1  3  2
+CA1:    4  6  1
+CA1:   10 38  3
+CA1:   48 15  4
+CA1:   63  1  5
+CA1:   64  4  6
+CA1:   83 14  7
+CA1:  110  7  "   1.00"
+CA2:    1  6  1
+CA2:    9 16  8
+CA2:   25  2  "M "

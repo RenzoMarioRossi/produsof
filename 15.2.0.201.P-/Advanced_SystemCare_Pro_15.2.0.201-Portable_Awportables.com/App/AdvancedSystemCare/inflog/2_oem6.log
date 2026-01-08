@@ -1,0 +1,3749 @@
+
+;=============================================================================
+;
+; Copyright (c) Intel Corporation (2013).
+;
+; INTEL MAKES NO WARRANTY OF ANY KIND REGARDING THE CODE.  THIS CODE IS
+; LICENSED ON AN "AS IS" BASIS AND INTEL WILL NOT PROVIDE ANY SUPPORT,
+; ASSISTANCE, INSTALLATION, TRAINING OR OTHER SERVICES.  INTEL DOES NOT
+; PROVIDE ANY UPDATES, ENHANCEMENTS OR EXTENSIONS.  INTEL SPECIFICALLY
+; DISCLAIMS ANY WARRANTY OF MERCHANTABILITY, NONINFRINGEMENT, FITNESS FOR ANY
+; PARTICULAR PURPOSE, OR ANY OTHER WARRANTY.  Intel disclaims all liability,
+; including liability for infringement of any proprietary rights, relating to
+; use of the code. No license, express or implied, by estoppel or otherwise,
+; to any intellectual property rights is granted herein.
+;
+;=============================================================================
+
+;
+; Installation inf for the Intel Corporation graphics adapter.
+;
+[Version]
+Signature="$WINDOWS NT$"
+Provider=%Intel%
+ClassGUID={4D36E968-E325-11CE-BFC1-08002BE10318}
+Class=Display
+CatalogFile=igdlh.cat
+DriverVer=07/10/2015,10.18.10.4252
+;
+; Package Info for Co-Installer
+;
+[PackageInfo]
+Name=Graphics
+INFSource=%1%
+
+[SignatureAttributes]
+igdumdim32.dll=SignatureAttributes.PETrust
+igd10iumd32.dll=SignatureAttributes.PETrust
+igdusc32.dll=SignatureAttributes.PETrust
+igdmd32.dll=SignatureAttributes.PETrust
+igdumdim64.dll=SignatureAttributes.PETrust
+igd10iumd64.dll=SignatureAttributes.PETrust
+igdusc64.dll=SignatureAttributes.PETrust
+igdmd64.dll=SignatureAttributes.PETrust
+
+igfxexps.dll=SignatureAttributes.PETrust
+
+iglhcp32.dll=SignatureAttributes.PETrust
+iglhcp64.dll=SignatureAttributes.PETrust
+iglhsip32.dll=SignatureAttributes.PETrust
+iglhsip64.dll=SignatureAttributes.PETrust
+igfxcmrt32.dll=SignatureAttributes.PETrust
+igfxcmrt64.dll=SignatureAttributes.PETrust
+
+[SignatureAttributes.PETrust]
+PETrust=true
+
+[DestinationDirs]
+DefaultDestDir      = 11  ; system32
+igfx.Miniport       = 12  ; drivers
+igfx.UserMode       = 11  ; system32
+igfx.UMWow          = 10, SysWow64
+Installer.Copy      = 11  ; system32
+
+CUI.Copy            = 11  ; system32
+Resource.Copy       = 11  ; copy the resource files
+CUISDK.Copy         = 11  ; system32
+CUISDK.Copy32       = 10, SysWow64
+
+
+OpenGL_Gen7.Copy     = 11  ; OpenGL Drivers in System32
+OpenGL_Gen7.Copy32   = 10, SysWow64
+
+
+OpenGL_Gen75.Copy    = 11  ; OpenGL Drivers in System32
+OpenGL_Gen75.Copy32  = 10, SysWow64
+
+
+OpenCL_Gpu.Copy64   = 11  ; OpenCL Drivers in System32
+OpenCL_Gpu.Copy32   = 10, SysWow64
+
+OpenCL_Cpu_System.Copy64    = 11                               ; system32
+OpenCL_Cpu_Root.Copy        = 16426, Common Files\Intel\OpenCL              ; program files\Intel\OpenCL
+OpenCL_Cpu_Bin_x64.Copy64   = 16426, Common Files\Intel\OpenCL\bin\x64      ; program files\Common Files\Intel\OpenCL\bin\x64
+OpenCL_Cpu_Bin_Tbb.Copy64   = 16426, Common Files\Intel\OpenCL\bin\x64\tbb  ; program files\Common Files\Intel\OpenCL\bin\x64\tbb
+OpenCL_Cpu_System.Copy32    = 10, SysWow64                     ; syswow64
+OpenCL_Cpu_Bin_x86.Copy32   = 16426, Common Files\Intel\OpenCL\bin\x86      ; program files\Common Files\Intel\OpenCL\bin\x86
+OpenCL_Cpu_Bin_Tbb.Copy32   = 16426, Common Files\Intel\OpenCL\bin\x86\tbb  ; program files\Common Files\Intel\OpenCL\bin\x86\tbb
+
+DDE.Copy     = 11  ; system32
+DDE.Copy32   = 10, SysWow64
+Miracast.Copy        = 11  ; system32
+
+MSDK_w7.copy 	= 16422, Intel\Media SDK   ; Program Files
+MSDK_w8.copy 	= 16422, Intel\Media SDK   ; Program Files
+
+;
+;
+; Driver information
+;
+[Manufacturer]
+%Intel%   = IntelGfx, NTamd64.5.1, NTamd64.6.0, NTamd64.6.1, NTamd64.6.2, NTamd64.6.3
+[IntelGfx.NTamd64.5.1]
+; no install on XP
+[IntelGfx.NTamd64.6.0]
+; no install on Vista
+;=====================================================================
+;    Windows 7 Install
+;=====================================================================
+[IntelGfx.NTamd64.6.1]
+%iIVBGD0%     	 = iIVBD_w7, PCI\VEN_8086&DEV_0162
+%iIVBGM0%      	 = iIVBM_w7, PCI\VEN_8086&DEV_0166
+%iIVBGD0GT1%   	 = iIVBD_w7, PCI\VEN_8086&DEV_0152
+%iIVBGM0GT1%   	 = iIVBM_w7, PCI\VEN_8086&DEV_0156
+; IVB Server
+%iIVBGD0SRV%    	 = iIVBD_w7, PCI\VEN_8086&DEV_016A
+%iIVBGD0SRVGT1%  = iIVBD_w7, PCI\VEN_8086&DEV_015A
+%iVLVGMT0%     	= iVLV2M_w7, PCI\VEN_8086&DEV_0F31
+; HSW Classic
+%iHSWGT1D%   	= iHSWD_w7, PCI\VEN_8086&DEV_0402
+%iHSWGT1M%    	= iHSWM_w7, PCI\VEN_8086&DEV_0406
+%iHSWGT2D%   	= iHSWD_w7, PCI\VEN_8086&DEV_0412
+%iHSWGT2M%    	= iHSWM_w7, PCI\VEN_8086&DEV_0416
+%iHSWGT15D%    	= iHSWD_w7, PCI\VEN_8086&DEV_041E
+; HSW ULT
+%iHSWGT1UT%    	= iHSWM_w7, PCI\VEN_8086&DEV_0A06
+%iHSWGT2UT%    	= iHSWM_w7, PCI\VEN_8086&DEV_0A16
+%iHSWGT3UT%    	= iHSWM_w7, PCI\VEN_8086&DEV_0A26
+%iHSWGT3UT28W%  = iHSWM_w7, PCI\VEN_8086&DEV_0A2E
+%iHSWGT2UX%  	= iHSWM_w7, PCI\VEN_8086&DEV_0A1E
+%iHSWGT1ULX%  	= iHSWM_w7, PCI\VEN_8086&DEV_0A0E
+; HSW CRW
+%iHSWGT3CW%    	 = iHSWM_w7, PCI\VEN_8086&DEV_0D26
+%iHSWGT3CWDT%   = iHSWD_w7, PCI\VEN_8086&DEV_0D22
+; HSW Server
+%iHSWSVGT2%    	= iHSWD_w7, PCI\VEN_8086&DEV_041A
+%iHSWSVGT1%   	= iHSWD_w7, PCI\VEN_8086&DEV_040A
+
+
+;=====================================================================
+;    Windows 8 Install
+;=====================================================================
+[IntelGfx.NTamd64.6.2]
+%iIVBGD0%       	 = iIVBD_w8, PCI\VEN_8086&DEV_0162
+%iIVBGM0%      	 = iIVBM_w8, PCI\VEN_8086&DEV_0166
+%iIVBGD0GT1%   	 = iIVBD_w8, PCI\VEN_8086&DEV_0152
+%iIVBGM0GT1%   	 = iIVBM_w8, PCI\VEN_8086&DEV_0156
+; IVB Server
+%iIVBGD0SRV%    	 = iIVBD_w8, PCI\VEN_8086&DEV_016A
+%iIVBGD0SRVGT1%  = iIVBD_w8, PCI\VEN_8086&DEV_015A
+%iVLVGMT0%     	= iVLV2M_w8, PCI\VEN_8086&DEV_0F31
+; HSW Classic
+%iHSWGT1D%   	= iHSWD_w8, PCI\VEN_8086&DEV_0402
+%iHSWGT1M%    	= iHSWM_w8, PCI\VEN_8086&DEV_0406
+%iHSWGT2D%   	= iHSWD_w8, PCI\VEN_8086&DEV_0412
+%iHSWGT2M%    	= iHSWM_w8, PCI\VEN_8086&DEV_0416
+%iHSWGT15D%    	= iHSWD_w8, PCI\VEN_8086&DEV_041E
+; HSW ULT
+%iHSWGT1UT%    	= iHSWM_w8, PCI\VEN_8086&DEV_0A06
+%iHSWGT2UT%    	= iHSWM_w8, PCI\VEN_8086&DEV_0A16
+%iHSWGT3UT%    	= iHSWM_w8, PCI\VEN_8086&DEV_0A26
+%iHSWGT3UT28W%  = iHSWM_w8, PCI\VEN_8086&DEV_0A2E
+%iHSWGT2UX%  	= iHSWM_w8, PCI\VEN_8086&DEV_0A1E
+%iHSWGT1ULX%  	= iHSWM_w8, PCI\VEN_8086&DEV_0A0E
+; HSW CRW
+%iHSWGT3CW%    	 = iHSWM_w8, PCI\VEN_8086&DEV_0D26
+%iHSWGT3CWDT%   = iHSWD_w8, PCI\VEN_8086&DEV_0D22
+; HSW Server
+%iHSWSVGT2%    	= iHSWD_w8, PCI\VEN_8086&DEV_041A
+%iHSWSVGT1%   	= iHSWD_w8, PCI\VEN_8086&DEV_040A
+
+;=====================================================================
+;    Windows 8.1 Install
+;=====================================================================
+[IntelGfx.NTamd64.6.3]
+%iIVBGD0%       	 = iIVBD_w81, PCI\VEN_8086&DEV_0162
+%iIVBGM0%      	 = iIVBM_w81, PCI\VEN_8086&DEV_0166
+%iIVBGD0GT1%   	 = iIVBD_w81, PCI\VEN_8086&DEV_0152
+%iIVBGM0GT1%   	 = iIVBM_w81, PCI\VEN_8086&DEV_0156
+; IVB Server
+%iIVBGD0SRV%    	 = iIVBD_w81, PCI\VEN_8086&DEV_016A
+%iIVBGD0SRVGT1%  = iIVBD_w81, PCI\VEN_8086&DEV_015A
+%iVLVGMT0%     	= iVLV2M_w81, PCI\VEN_8086&DEV_0F31
+; HSW Classic
+%iHSWGT1D%   	= iHSWD_w81, PCI\VEN_8086&DEV_0402
+%iHSWGT1M%    	= iHSWM_w81, PCI\VEN_8086&DEV_0406
+%iHSWGT2D%   	= iHSWD_w81, PCI\VEN_8086&DEV_0412
+%iHSWGT2M%    	= iHSWM_w81, PCI\VEN_8086&DEV_0416
+%iHSWGT15D%    	= iHSWD_w81, PCI\VEN_8086&DEV_041E
+; HSW ULT
+%iHSWGT1UT%    	= iHSWM_w81, PCI\VEN_8086&DEV_0A06
+%iHSWGT2UT%    	= iHSWM_w81, PCI\VEN_8086&DEV_0A16
+%iHSWGT3UT%    	= iHSWM_w81, PCI\VEN_8086&DEV_0A26
+%iHSWGT3UT28W%  = iHSWM_w81, PCI\VEN_8086&DEV_0A2E
+%iHSWGT2UX%  	= iHSWM_w81, PCI\VEN_8086&DEV_0A1E
+%iHSWGT1ULX%  	= iHSWM_w81, PCI\VEN_8086&DEV_0A0E
+; HSW CRW
+%iHSWGT3CW%    	 = iHSWM_w81, PCI\VEN_8086&DEV_0D26
+%iHSWGT3CWDT%   = iHSWD_w81, PCI\VEN_8086&DEV_0D22
+; HSW Server
+%iHSWSVGT2%    	= iHSWD_w81, PCI\VEN_8086&DEV_041A
+%iHSWSVGT1%   	= iHSWD_w81, PCI\VEN_8086&DEV_040A
+
+
+;=====================================================================
+;    Windows 10.0 Install
+;=====================================================================
+[IntelGfx.NTamd64.10.0]
+%iIVBGD0%      	 = iIVBD_w10, PCI\VEN_8086&DEV_0162
+%iIVBGM0%      	 = iIVBM_w10, PCI\VEN_8086&DEV_0166
+%iIVBGD0GT1%   	 = iIVBD_w10, PCI\VEN_8086&DEV_0152
+%iIVBGM0GT1%   	 = iIVBM_w10, PCI\VEN_8086&DEV_0156
+; IVB Server
+%iIVBGD0SRV%    	 = iIVBD_w10, PCI\VEN_8086&DEV_016A
+%iIVBGD0SRVGT1%  = iIVBD_w10, PCI\VEN_8086&DEV_015A
+%iVLVGMT0%     	= iVLV2M_w10, PCI\VEN_8086&DEV_0F31
+
+;=====================================================================
+;  Windows 7 Device Sections
+;=====================================================================
+[iIVBM_w7]
+FeatureScore=E6
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32, Opm.Copy, igfx.UMWow, Installer.Copy , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen7.Copy , OpenGL_Gen7.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64  , MSDK_w7.copy
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =  igfx_RemoveDeviceSettings
+
+AddReg  = CUI.AddReg
+AddReg  = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg = OpenGL_Gen7.AddReg , OpenGL.AddRegSmch.IVB
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg = Common_AddSwSettings
+DelReg = Common_DelSwSettings
+AddReg = Common_Mobile_AddSwSettings
+DelReg = Common_Mobile_DelSwSettings
+
+AddReg  = PwrCons_IVB_AddSwSettings
+DelReg   = PwrCons_Generic_DelSwSettings
+DelReg =   PwrCons_UserPolicy_DelSwSettings
+AddReg  = igfx_SLT_NB_AddSwSettings
+DelReg   = igfx_SLT_NB_DelSwSettings
+AddReg  = Enable3DContexts_IVBM0_AddSwSettings
+DelReg   = Enable3DContexts_IVBM0_DelSwSettings
+AddReg   = XVYCCFeature_AddSwSettings
+DelReg    = XVYCCFeature_DelSwSettings
+AddReg  =  DisplayOptimization_IVB_AddSwSettings
+DelReg   =  DisplayOptimization_Generic_DelSwSettings
+AddReg   = DisplayDPP_IVB_AddSwSettings
+DelReg   = DisplayDPP_IVB_DelSwSettings
+AddReg = DualLFPRCR_AddSwSettings
+DelReg = DualLFPRCR_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win7_MFT_Enable
+DelReg = MSDK_Win7_MFT_Disable
+RegisterDLLs = MSDK_w7_RegisterDLLs, CUI_Register_DLLs
+
+AddPowerSetting = PowerPlanSettings
+
+[iIVBM_w7.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iIVBM_w7.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iIVBM_w7.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iIVBM_w7.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+;=====================================================================
+[iIVBD_w7]
+FeatureScore=E6
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32, Opm.Copy, igfx.UMWow, Installer.Copy , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen7.Copy , OpenGL_Gen7.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64  , MSDK_w7.copy
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =  igfx_RemoveDeviceSettings
+
+AddReg  = CUI.AddReg
+AddReg  = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg = OpenGL_Gen7.AddReg , OpenGL.AddRegSmch.IVB
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg 	= Common_AddSwSettings
+DelReg 	= Common_DelSwSettings
+AddReg	= PwrCons_IVB_AddSwSettings
+DelReg 	= PwrCons_Generic_DelSwSettings
+AddReg   = Enable3DContexts_IVBD0_AddSwSettings
+DelReg    = Enable3DContexts_IVBD0_DelSwSettings
+AddReg   = XVYCCFeature_AddSwSettings
+DelReg    = XVYCCFeature_DelSwSettings
+AddReg   = DisplayOptimization_IVB_AddSwSettings
+DelReg    = DisplayOptimization_Generic_DelSwSettings
+AddReg   = DisplayDPP_IVB_AddSwSettings
+DelReg   = DisplayDPP_IVB_DelSwSettings
+AddReg = DualLFPRCR_AddSwSettings
+DelReg = DualLFPRCR_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win7_MFT_Enable
+DelReg = MSDK_Win7_MFT_Disable
+RegisterDLLs = MSDK_w7_RegisterDLLs, CUI_Register_DLLs
+
+AddPowerSetting = PowerPlanSettings
+
+[iIVBD_w7.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iIVBD_w7.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iIVBD_w7.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iIVBD_w7.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+;=====================================================================
+[iVLV2M_w7]
+FeatureScore=E0
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32,  Opm.Copy, igfx.UMWow, Installer.Copy  , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen7.Copy , OpenGL_Gen7.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64  , MSDK_w7.copy   
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =  igfx_RemoveDeviceSettings
+
+AddReg  = CUI.AddReg
+AddReg  = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg = OpenGL_Gen7.AddReg , OpenGL.AddRegSmch.IVB
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg 	= Common_AddSwSettings
+DelReg 	= Common_DelSwSettings
+AddReg 	= Common_Mobile_AddSwSettings
+DelReg 	= Common_Mobile_DelSwSettings
+
+AddReg	 = PwrCons_VLV2_AddSwSettings
+DelReg 	 = PwrCons_Generic_DelSwSettings
+AddReg	 = AsyncFlips_VLV2_AddSwSettings
+DelReg     = AsyncFlips_VLV2_DelSwSettings
+AddReg    = ScalerToHDMI_VLV2_AddSwSettings
+DelReg    = ScalerToHDMI_VLV2_DelSwSettings
+AddReg    = igfx_SLT_NB_AddSwSettings
+DelReg     = igfx_SLT_NB_DelSwSettings
+AddReg    = Enable3DContexts_IVBM0_AddSwSettings
+DelReg    = Enable3DContexts_IVBM0_DelSwSettings
+AddReg   = DisplayOptimization_VLV2_AddSwSettings
+DelReg    = DisplayOptimization_Generic_DelSwSettings
+AddReg   = AvoidPPSOutsideModeSet_AddSwSettings
+DelReg   = AvoidPPSOutsideModeSet_DelSwSettings
+AddReg   = AudioLPE_WA_AddSwSettings
+DelReg   = AudioLPE_WA_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win7_MFT_Enable
+DelReg = MSDK_Win7_MFT_Disable
+RegisterDLLs = MSDK_w7_RegisterDLLs, CUI_Register_DLLs
+
+AddPowerSetting = PowerPlanSettings
+
+[iVLV2M_w7.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iVLV2M_w7.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iVLV2M_w7.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iVLV2M_w7.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+;=====================================================================
+[iHSWM_w7]
+FeatureScore=E6
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32, Opm.Copy, igfx.UMWow, Installer.Copy , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen75.Copy , OpenGL_Gen75.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64  , MSDK_w7.copy
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =   igfx_RemoveDeviceSettings
+
+AddReg = CUI.AddReg
+AddReg = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg = OpenGL_Gen75.AddReg , OpenGL.AddRegSmch.HSW
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg	 = Common_AddSwSettings
+DelReg	= Common_DelSwSettings
+AddReg	= Common_Mobile_AddSwSettings
+DelReg 	= Common_Mobile_DelSwSettings
+
+AddReg 	= PwrCons_HSW_AddSwSettings
+DelReg 	= PwrCons_Generic_DelSwSettings
+DelReg    = PwrCons_UserPolicy_DelSwSettings
+AddReg    = Enable3DContexts_IVBM0_AddSwSettings
+DelReg    = Enable3DContexts_IVBM0_DelSwSettings
+AddReg   =  DisplayOptimization_HSW_AddSwSettings
+DelReg    =  DisplayOptimization_Generic_DelSwSettings
+AddReg   =   AllowDeepCStates_AddSwSettings
+DelReg    =  AllowDeepCStates_DelSwSettings
+AddReg   = AlternateScramblerSupport_HSW_AddSwSettings
+DelReg   = AlternateScramblerSupport_HSW_DelSwSettings
+AddReg = EnableDetachableEDPSupport_HSW_AddSwSettings
+DelReg = EnableDetachableEDPSupport_HSW_DelSwSettings
+AddReg  = XVYCCFeature_AddSwSettings
+DelReg   = XVYCCFeature_DelSwSettings
+AddReg  = igfx_SLT_NB_AddSwSettings
+DelReg   = igfx_SLT_NB_DelSwSettings
+AddReg  = AUDIOWOVIDEOSupport_AddSwSettings
+DelReg   = AUDIOWOVIDEOSupport_DelSwSettings
+AddReg  = AUDIOPERSISTENCE_AddSwSettings
+DelReg   = AUDIOPERSISTENCE_DelSwSettings
+AddReg = TiledDisplay_AddSwSettings
+DelReg = TiledDisplay_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win7_MFT_Enable
+DelReg = MSDK_Win7_MFT_Disable
+RegisterDLLs = MSDK_w7_RegisterDLLs, CUI_Register_DLLs
+
+AddPowerSetting = PowerPlanSettings
+
+AddReg  = Compliance_HSW_AddSwSettings
+DelReg  = Compliance_HSW_DelSwSettings
+
+[iHSWM_w7.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iHSWM_w7.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iHSWM_w7.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iHSWM_w7.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+;=====================================================================
+
+[iHSWD_w7]
+FeatureScore=E6
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32, Opm.Copy, igfx.UMWow, Installer.Copy , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen75.Copy , OpenGL_Gen75.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64   , MSDK_w7.copy
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =   igfx_RemoveDeviceSettings
+
+AddReg = CUI.AddReg
+AddReg = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg =  OpenGL_Gen75.AddReg , OpenGL.AddRegSmch.HSW
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg 	= Common_AddSwSettings
+DelReg  	= Common_DelSwSettings
+AddReg	= Common_DT_AddSwSettings
+DelReg 	= Common_DT_DelSwSettings
+
+AddReg 	= PwrCons_HSW_AddSwSettings
+DelReg 	= PwrCons_Generic_DelSwSettings
+AddReg   = Enable3DContexts_IVBD0_AddSwSettings
+DelReg    = Enable3DContexts_IVBD0_DelSwSettings
+AddReg   = XVYCCFeature_AddSwSettings
+DelReg    = XVYCCFeature_DelSwSettings
+AddReg   = DisplayOptimization_HSW_AddSwSettings
+DelReg    = DisplayOptimization_Generic_DelSwSettings
+AddReg   =   AllowDeepCStates_AddSwSettings
+DelReg    =  AllowDeepCStates_DelSwSettings
+AddReg   = AlternateScramblerSupport_HSW_AddSwSettings
+DelReg   = AlternateScramblerSupport_HSW_DelSwSettings
+AddReg  = igfx_SLT_NB_AddSwSettings
+DelReg   = igfx_SLT_NB_DelSwSettings
+AddReg  = AUDIOWOVIDEOSupport_AddSwSettings
+DelReg   = AUDIOWOVIDEOSupport_DelSwSettings
+AddReg  = AUDIOPERSISTENCE_AddSwSettings
+DelReg   = AUDIOPERSISTENCE_DelSwSettings
+AddReg  = AUDIO_DT_WA_AddSwSettings
+DelReg  = AUDIO_DT_WA_DelSwSettings
+AddReg = TiledDisplay_AddSwSettings
+DelReg = TiledDisplay_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win7_MFT_Enable
+DelReg = MSDK_Win7_MFT_Disable
+RegisterDLLs = MSDK_w7_RegisterDLLs, CUI_Register_DLLs
+
+AddReg  = Compliance_HSW_AddSwSettings
+DelReg  = Compliance_HSW_DelSwSettings
+
+[iHSWD_w7.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iHSWD_w7.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iHSWD_w7.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iHSWD_w7.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+
+;=====================================================================
+;  Windows 8 Device Sections
+;=====================================================================
+[iIVBM_w8]
+FeatureScore=E0
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32, Opm.Copy, igfx.UMWow, Installer.Copy   , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen7.Copy , OpenGL_Gen7.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64  , MSDK_w8.copy    
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =  igfx_RemoveDeviceSettings
+
+AddReg  = CUI.AddReg
+AddReg  = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg = OpenGL_Gen7.AddReg , OpenGL.AddRegSmch.IVB
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg = Common_AddSwSettings
+DelReg = Common_DelSwSettings
+AddReg = Common_Mobile_AddSwSettings
+DelReg = Common_Mobile_DelSwSettings
+
+AddReg = PwrCons_IVB_AddSwSettings
+DelReg  = PwrCons_Generic_DelSwSettings
+DelReg  = PwrCons_UserPolicy_DelSwSettings
+AddReg = igfx_SLT_NB_AddSwSettings
+DelReg  = igfx_SLT_NB_DelSwSettings
+AddReg = Enable3DContexts_IVBM0_AddSwSettings
+DelReg  = Enable3DContexts_IVBM0_DelSwSettings
+AddReg = DisplayOptimization_IVB_AddSwSettings
+DelReg  = DisplayOptimization_Generic_DelSwSettings
+AddReg = XVYCCFeature_AddSwSettings
+DelReg  = XVYCCFeature_DelSwSettings
+AddReg   = AvoidPPSOutsideModeSet_AddSwSettings
+DelReg   = AvoidPPSOutsideModeSet_DelSwSettings
+AddReg   = DisplayDPP_IVB_AddSwSettings
+DelReg   = DisplayDPP_IVB_DelSwSettings
+AddReg = DualLFPRCR_AddSwSettings
+DelReg = DualLFPRCR_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win8_MFT_Enable
+DelReg = MSDK_Win8_MFT_Disable
+RegisterDLLs = MSDK_w8_RegisterDLLs, CUI_Register_DLLs
+
+AddPowerSetting = PowerPlanSettings
+
+[iIVBM_w8.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iIVBM_w8.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iIVBM_w8.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iIVBM_w8.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+;=====================================================================
+[iIVBD_w8]
+FeatureScore=E0
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32, Opm.Copy, igfx.UMWow, Installer.Copy   , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen7.Copy , OpenGL_Gen7.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64  , MSDK_w8.copy    
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =  igfx_RemoveDeviceSettings
+
+AddReg  = CUI.AddReg
+AddReg  = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg = OpenGL_Gen7.AddReg , OpenGL.AddRegSmch.IVB
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg 	= Common_AddSwSettings
+DelReg 	= Common_DelSwSettings
+
+AddReg	= PwrCons_IVB_AddSwSettings
+DelReg 	= PwrCons_Generic_DelSwSettings
+AddReg 	= igfx_SLT_NB_AddSwSettings
+DelReg 	= igfx_SLT_NB_DelSwSettings
+AddReg	= Common_DT_AddSwSettings
+DelReg 	= Common_DT_DelSwSettings
+AddReg   = Enable3DContexts_IVBD0_AddSwSettings
+DelReg    = Enable3DContexts_IVBD0_DelSwSettings
+AddReg   = DisplayOptimization_IVB_AddSwSettings
+DelReg    = DisplayOptimization_Generic_DelSwSettings
+AddReg   = XVYCCFeature_AddSwSettings
+DelReg    = XVYCCFeature_DelSwSettings
+AddReg   = AvoidPPSOutsideModeSet_AddSwSettings
+DelReg   = AvoidPPSOutsideModeSet_DelSwSettings
+AddReg   = DisplayDPP_IVB_AddSwSettings
+DelReg   = DisplayDPP_IVB_DelSwSettings
+AddReg = DualLFPRCR_AddSwSettings
+DelReg = DualLFPRCR_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win8_MFT_Enable
+DelReg = MSDK_Win8_MFT_Disable
+RegisterDLLs = MSDK_w8_RegisterDLLs, CUI_Register_DLLs
+
+AddPowerSetting = PowerPlanSettings
+[iIVBD_w8.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iIVBD_w8.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iIVBD_w8.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iIVBD_w8.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+;=====================================================================
+[iVLV2M_w8]
+FeatureScore=E0
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32,  Opm.Copy, igfx.UMWow, Installer.Copy  , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen7.Copy , OpenGL_Gen7.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64  , MSDK_w8.copy   
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =  igfx_RemoveDeviceSettings
+
+AddReg  = CUI.AddReg
+AddReg  = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg = OpenGL_Gen7.AddReg , OpenGL.AddRegSmch.IVB
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg 	= Common_AddSwSettings
+DelReg 	= Common_DelSwSettings
+AddReg 	= Common_Mobile_AddSwSettings
+DelReg 	= Common_Mobile_DelSwSettings
+
+AddReg	 = PwrCons_VLV2_AddSwSettings
+DelReg 	 = PwrCons_Generic_DelSwSettings
+AddReg	 = AsyncFlips_VLV2_AddSwSettings
+DelReg     = AsyncFlips_VLV2_DelSwSettings
+AddReg    = ScalerToHDMI_VLV2_AddSwSettings
+DelReg    = ScalerToHDMI_VLV2_DelSwSettings
+AddReg    = igfx_SLT_NB_AddSwSettings
+DelReg     = igfx_SLT_NB_DelSwSettings
+AddReg    = Enable3DContexts_IVBM0_AddSwSettings
+DelReg    = Enable3DContexts_IVBM0_DelSwSettings
+AddReg   = DisplayOptimization_VLV2_AddSwSettings
+DelReg    = DisplayOptimization_Generic_DelSwSettings
+AddReg   = AvoidPPSOutsideModeSet_AddSwSettings
+DelReg   = AvoidPPSOutsideModeSet_DelSwSettings
+AddReg   = AudioLPE_WA_AddSwSettings
+DelReg   = AudioLPE_WA_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win8_MFT_Enable
+DelReg = MSDK_Win8_MFT_Disable
+RegisterDLLs = MSDK_w8_RegisterDLLs, CUI_Register_DLLs
+
+AddPowerSetting = PowerPlanSettings
+
+[iVLV2M_w8.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iVLV2M_w8.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iVLV2M_w8.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iVLV2M_w8.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+;=====================================================================
+[iHSWM_w8]
+FeatureScore=E0
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32,  Opm.Copy, igfx.UMWow, Installer.Copy   , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen75.Copy , OpenGL_Gen75.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64  , MSDK_w8.copy    
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =   igfx_RemoveDeviceSettings
+
+AddReg = CUI.AddReg
+AddReg = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg = OpenGL_Gen75.AddReg , OpenGL.AddRegSmch.HSW
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg	 = Common_AddSwSettings
+DelReg	= Common_DelSwSettings
+AddReg	= Common_Mobile_AddSwSettings
+DelReg 	= Common_Mobile_DelSwSettings
+
+AddReg 	= PwrCons_HSW_AddSwSettings
+DelReg 	= PwrCons_Generic_DelSwSettings
+DelReg    = PwrCons_UserPolicy_DelSwSettings
+AddReg   = Enable3DContexts_IVBM0_AddSwSettings
+DelReg    = Enable3DContexts_IVBM0_DelSwSettings
+AddReg   = DisplayOptimization_HSW_AddSwSettings
+DelReg    = DisplayOptimization_Generic_DelSwSettings
+AddReg   =   AllowDeepCStates_AddSwSettings
+DelReg    =  AllowDeepCStates_DelSwSettings
+AddReg   = XVYCCFeature_AddSwSettings
+DelReg    = XVYCCFeature_DelSwSettings
+AddReg   = DisplayDPP_HSW_AddSwSettings
+DelReg   = DisplayDPP_HSW_DelSwSettings
+AddReg  = AlternateScramblerSupport_HSW_AddSwSettings
+DelReg   = AlternateScramblerSupport_HSW_DelSwSettings
+AddReg = EnableDetachableEDPSupport_HSW_AddSwSettings
+DelReg = EnableDetachableEDPSupport_HSW_DelSwSettings
+AddReg  = igfx_SLT_NB_AddSwSettings
+DelReg   = igfx_SLT_NB_DelSwSettings
+AddReg  = AUDIOWOVIDEOSupport_AddSwSettings
+DelReg   = AUDIOWOVIDEOSupport_DelSwSettings
+AddReg  = AUDIOPERSISTENCE_AddSwSettings
+DelReg   = AUDIOPERSISTENCE_DelSwSettings
+AddReg   = AvoidPPSOutsideModeSet_AddSwSettings
+DelReg   = AvoidPPSOutsideModeSet_DelSwSettings
+AddReg = TiledDisplay_AddSwSettings
+DelReg = TiledDisplay_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win8_MFT_Enable
+DelReg = MSDK_Win8_MFT_Disable
+RegisterDLLs = MSDK_w8_RegisterDLLs, CUI_Register_DLLs
+
+AddPowerSetting = PowerPlanSettings
+
+AddReg  = Compliance_HSW_AddSwSettings
+DelReg  = Compliance_HSW_DelSwSettings
+
+[iHSWM_w8.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iHSWM_w8.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iHSWM_w8.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iHSWM_w8.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+
+;=====================================================================
+
+[iHSWD_w8]
+FeatureScore=E0
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32,  Opm.Copy, igfx.UMWow, Installer.Copy   , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen75.Copy , OpenGL_Gen75.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64   , MSDK_w8.copy    
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =   igfx_RemoveDeviceSettings
+
+AddReg = CUI.AddReg
+AddReg = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg =  OpenGL_Gen75.AddReg , OpenGL.AddRegSmch.HSW
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg 	= Common_AddSwSettings
+DelReg  	= Common_DelSwSettings
+AddReg	= Common_DT_AddSwSettings
+DelReg 	= Common_DT_DelSwSettings
+
+AddReg 	= PwrCons_HSW_AddSwSettings
+DelReg 	= PwrCons_Generic_DelSwSettings
+AddReg 	= igfx_SLT_NB_AddSwSettings
+DelReg 	= igfx_SLT_NB_DelSwSettings
+AddReg   = Enable3DContexts_IVBD0_AddSwSettings
+DelReg    = Enable3DContexts_IVBD0_DelSwSettings
+AddReg   = DisplayOptimization_HSW_AddSwSettings
+DelReg    = DisplayOptimization_Generic_DelSwSettings
+AddReg   = AllowDeepCStates_AddSwSettings
+DelReg    = AllowDeepCStates_DelSwSettings
+AddReg   = XVYCCFeature_AddSwSettings
+DelReg    = XVYCCFeature_DelSwSettings
+AddReg   = DisplayDPP_HSW_AddSwSettings
+DelReg    = DisplayDPP_HSW_DelSwSettings
+AddReg   = AlternateScramblerSupport_HSW_AddSwSettings
+DelReg   = AlternateScramblerSupport_HSW_DelSwSettings
+AddReg  = igfx_SLT_NB_AddSwSettings
+DelReg   = igfx_SLT_NB_DelSwSettings
+AddReg  = AUDIOWOVIDEOSupport_AddSwSettings
+DelReg   = AUDIOWOVIDEOSupport_DelSwSettings
+AddReg  = AUDIOPERSISTENCE_AddSwSettings
+DelReg   = AUDIOPERSISTENCE_DelSwSettings
+AddReg   = AvoidPPSOutsideModeSet_AddSwSettings
+DelReg   = AvoidPPSOutsideModeSet_DelSwSettings
+AddReg  = AUDIO_DT_WA_AddSwSettings
+DelReg  = AUDIO_DT_WA_DelSwSettings
+AddReg = TiledDisplay_AddSwSettings
+DelReg = TiledDisplay_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win8_MFT_Enable
+DelReg = MSDK_Win8_MFT_Disable
+
+RegisterDLLs = MSDK_w8_RegisterDLLs, CUI_Register_DLLs
+
+AddReg  = Compliance_HSW_AddSwSettings
+DelReg  = Compliance_HSW_DelSwSettings
+
+[iHSWD_w8.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iHSWD_w8.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iHSWD_w8.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iHSWD_w8.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+
+;=====================================================================
+;  Windows 8.1 Device Sections
+;=====================================================================
+[iIVBM_w81]
+FeatureScore=DA
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32, Opm.Copy, igfx.UMWow, Installer.Copy   , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen7.Copy , OpenGL_Gen7.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64  , MSDK_w8.copy  , Miracast.Copy  
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =  igfx_RemoveDeviceSettings
+
+AddReg  = CUI.AddReg
+AddReg  = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg = OpenGL_Gen7.AddReg , OpenGL.AddRegSmch.IVB
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg = Common_AddSwSettings
+DelReg = Common_DelSwSettings
+AddReg = Common_Mobile_AddSwSettings
+DelReg = Common_Mobile_DelSwSettings
+
+AddReg = PwrCons_IVB_AddSwSettings
+DelReg  = PwrCons_Generic_DelSwSettings
+DelReg  = PwrCons_UserPolicy_DelSwSettings
+AddReg = igfx_SLT_NB_AddSwSettings
+DelReg  = igfx_SLT_NB_DelSwSettings
+AddReg = Enable3DContexts_IVBM0_AddSwSettings
+DelReg  = Enable3DContexts_IVBM0_DelSwSettings
+AddReg = DisplayOptimization_IVB_AddSwSettings
+DelReg  = DisplayOptimization_Generic_DelSwSettings
+AddReg = XVYCCFeature_AddSwSettings
+DelReg  = XVYCCFeature_DelSwSettings
+AddReg   = AvoidPPSOutsideModeSet_AddSwSettings
+DelReg   = AvoidPPSOutsideModeSet_DelSwSettings
+AddReg   = DisplayDPP_IVB_AddSwSettings
+DelReg   = DisplayDPP_IVB_DelSwSettings
+AddReg = DualLFPRCR_AddSwSettings
+DelReg = DualLFPRCR_DelSwSettings
+
+AddReg = igfx_MC_AddSwSettings
+DelReg  = igfx_MC_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win8_MFT_Enable
+DelReg = MSDK_Win8_MFT_Disable
+RegisterDLLs = MSDK_w8_RegisterDLLs, CUI_Register_DLLs
+
+AddPowerSetting = PowerPlanSettings
+
+[iIVBM_w81.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iIVBM_w81.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iIVBM_w81.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iIVBM_w81.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+;=====================================================================
+[iIVBD_w81]
+FeatureScore=DA
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32, Opm.Copy, igfx.UMWow, Installer.Copy   , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen7.Copy , OpenGL_Gen7.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64  , MSDK_w8.copy  , Miracast.Copy  
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =  igfx_RemoveDeviceSettings
+
+AddReg  = CUI.AddReg
+AddReg  = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg = OpenGL_Gen7.AddReg , OpenGL.AddRegSmch.IVB
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg 	= Common_AddSwSettings
+DelReg 	= Common_DelSwSettings
+
+AddReg	= PwrCons_IVB_AddSwSettings
+DelReg 	= PwrCons_Generic_DelSwSettings
+AddReg 	= igfx_SLT_NB_AddSwSettings
+DelReg 	= igfx_SLT_NB_DelSwSettings
+AddReg	= Common_DT_AddSwSettings
+DelReg 	= Common_DT_DelSwSettings
+AddReg   = Enable3DContexts_IVBD0_AddSwSettings
+DelReg    = Enable3DContexts_IVBD0_DelSwSettings
+AddReg   = DisplayOptimization_IVB_AddSwSettings
+DelReg    = DisplayOptimization_Generic_DelSwSettings
+AddReg   = XVYCCFeature_AddSwSettings
+DelReg    = XVYCCFeature_DelSwSettings
+AddReg   = AvoidPPSOutsideModeSet_AddSwSettings
+DelReg   = AvoidPPSOutsideModeSet_DelSwSettings
+AddReg   = DisplayDPP_IVB_AddSwSettings
+DelReg   = DisplayDPP_IVB_DelSwSettings
+AddReg = DualLFPRCR_AddSwSettings
+DelReg = DualLFPRCR_DelSwSettings
+
+AddReg = igfx_MC_AddSwSettings
+DelReg  = igfx_MC_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win8_MFT_Enable
+DelReg = MSDK_Win8_MFT_Disable
+RegisterDLLs = MSDK_w8_RegisterDLLs, CUI_Register_DLLs
+
+AddPowerSetting = PowerPlanSettings
+[iIVBD_w81.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iIVBD_w81.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iIVBD_w81.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iIVBD_w81.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+;=====================================================================
+[iVLV2M_w81]
+FeatureScore=DA
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32,  Opm.Copy, igfx.UMWow, Installer.Copy  , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen7.Copy , OpenGL_Gen7.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64  , MSDK_w8.copy  , Miracast.Copy  
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =  igfx_RemoveDeviceSettings
+
+AddReg  = CUI.AddReg
+AddReg  = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg = OpenGL_Gen7.AddReg , OpenGL.AddRegSmch.IVB
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg 	= Common_AddSwSettings
+DelReg 	= Common_DelSwSettings
+AddReg 	= Common_Mobile_AddSwSettings
+DelReg 	= Common_Mobile_DelSwSettings
+
+AddReg	 = PwrCons_VLV2_AddSwSettings
+DelReg 	 = PwrCons_Generic_DelSwSettings
+AddReg	 = AsyncFlips_VLV2_AddSwSettings
+DelReg     = AsyncFlips_VLV2_DelSwSettings
+AddReg    = ScalerToHDMI_VLV2_AddSwSettings
+DelReg    = ScalerToHDMI_VLV2_DelSwSettings
+AddReg    = igfx_SLT_NB_AddSwSettings
+DelReg     = igfx_SLT_NB_DelSwSettings
+AddReg    = Enable3DContexts_IVBM0_AddSwSettings
+DelReg    = Enable3DContexts_IVBM0_DelSwSettings
+AddReg   = DisplayOptimization_VLV2_AddSwSettings
+DelReg    = DisplayOptimization_Generic_DelSwSettings
+AddReg   = AvoidPPSOutsideModeSet_AddSwSettings
+DelReg   = AvoidPPSOutsideModeSet_DelSwSettings
+AddReg   = AudioLPE_WA_AddSwSettings
+DelReg   = AudioLPE_WA_DelSwSettings
+
+AddReg = igfx_MC_AddSwSettings
+DelReg  = igfx_MC_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win8_MFT_Enable
+DelReg = MSDK_Win8_MFT_Disable
+RegisterDLLs = MSDK_w8_RegisterDLLs, CUI_Register_DLLs
+
+AddPowerSetting = PowerPlanSettings
+
+[iVLV2M_w81.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iVLV2M_w81.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iVLV2M_w81.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iVLV2M_w81.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+;=====================================================================
+[iHSWM_w81]
+FeatureScore=DA
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32,  Opm.Copy, igfx.UMWow, Installer.Copy   , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen75.Copy , OpenGL_Gen75.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64  , MSDK_w8.copy  , Miracast.Copy  
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =   igfx_RemoveDeviceSettings
+
+AddReg = CUI.AddReg
+AddReg = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg = OpenGL_Gen75.AddReg , OpenGL.AddRegSmch.HSW
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg	 = Common_AddSwSettings
+DelReg	= Common_DelSwSettings
+AddReg	= Common_Mobile_AddSwSettings
+DelReg 	= Common_Mobile_DelSwSettings
+
+AddReg 	= PwrCons_HSW_AddSwSettings
+DelReg 	= PwrCons_Generic_DelSwSettings
+DelReg    = PwrCons_UserPolicy_DelSwSettings
+AddReg 	= igfx_SLT_NB_AddSwSettings
+DelReg 	= igfx_SLT_NB_DelSwSettings
+AddReg   = Enable3DContexts_IVBM0_AddSwSettings
+DelReg    = Enable3DContexts_IVBM0_DelSwSettings
+AddReg   = DisplayOptimization_HSW_AddSwSettings
+DelReg    = DisplayOptimization_Generic_DelSwSettings
+AddReg   =   AllowDeepCStates_AddSwSettings
+DelReg    =  AllowDeepCStates_DelSwSettings
+AddReg   = XVYCCFeature_AddSwSettings
+DelReg    = XVYCCFeature_DelSwSettings
+AddReg   = DisplayDPP_HSW_AddSwSettings
+DelReg   = DisplayDPP_HSW_DelSwSettings
+AddReg  = AlternateScramblerSupport_HSW_AddSwSettings
+DelReg   = AlternateScramblerSupport_HSW_DelSwSettings
+AddReg  = igfx_SLT_NB_AddSwSettings
+DelReg   = igfx_SLT_NB_DelSwSettings
+AddReg  = AUDIOWOVIDEOSupport_AddSwSettings
+DelReg   = AUDIOWOVIDEOSupport_DelSwSettings
+AddReg  = AUDIOPERSISTENCE_AddSwSettings
+DelReg   = AUDIOPERSISTENCE_DelSwSettings
+AddReg   = AvoidPPSOutsideModeSet_AddSwSettings
+DelReg   = AvoidPPSOutsideModeSet_DelSwSettings
+AddReg = TiledDisplay_AddSwSettings
+DelReg = TiledDisplay_DelSwSettings
+
+AddReg = igfx_MC_AddSwSettings
+DelReg  = igfx_MC_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win8_MFT_Enable
+DelReg = MSDK_Win8_MFT_Disable
+RegisterDLLs = MSDK_w8_RegisterDLLs, CUI_Register_DLLs
+
+AddPowerSetting = PowerPlanSettings
+
+AddReg  = Compliance_HSW_AddSwSettings
+DelReg  = Compliance_HSW_DelSwSettings
+
+[iHSWM_w81.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iHSWM_w81.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iHSWM_w81.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iHSWM_w81.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+
+;=====================================================================
+
+[iHSWD_w81]
+FeatureScore=DA
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32,  Opm.Copy, igfx.UMWow, Installer.Copy   , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen75.Copy , OpenGL_Gen75.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64   , MSDK_w8.copy  , Miracast.Copy  
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =   igfx_RemoveDeviceSettings
+
+AddReg = CUI.AddReg
+AddReg = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg =  OpenGL_Gen75.AddReg , OpenGL.AddRegSmch.HSW
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg 	= Common_AddSwSettings
+DelReg  	= Common_DelSwSettings
+AddReg	= Common_DT_AddSwSettings
+DelReg 	= Common_DT_DelSwSettings
+
+AddReg 	= PwrCons_HSW_AddSwSettings
+DelReg 	= PwrCons_Generic_DelSwSettings
+AddReg 	= igfx_SLT_NB_AddSwSettings
+DelReg 	= igfx_SLT_NB_DelSwSettings
+AddReg   = Enable3DContexts_IVBD0_AddSwSettings
+DelReg    = Enable3DContexts_IVBD0_DelSwSettings
+AddReg   = DisplayOptimization_HSW_AddSwSettings
+DelReg    = DisplayOptimization_Generic_DelSwSettings
+AddReg   =   AllowDeepCStates_AddSwSettings
+DelReg    =  AllowDeepCStates_DelSwSettings
+AddReg   = XVYCCFeature_AddSwSettings
+DelReg    = XVYCCFeature_DelSwSettings
+AddReg   = DisplayDPP_HSW_AddSwSettings
+DelReg    = DisplayDPP_HSW_DelSwSettings
+AddReg   = AlternateScramblerSupport_HSW_AddSwSettings
+DelReg   = AlternateScramblerSupport_HSW_DelSwSettings
+AddReg  = igfx_SLT_NB_AddSwSettings
+DelReg   = igfx_SLT_NB_DelSwSettings
+AddReg  = AUDIOWOVIDEOSupport_AddSwSettings
+DelReg   = AUDIOWOVIDEOSupport_DelSwSettings
+AddReg  = AUDIOPERSISTENCE_AddSwSettings
+DelReg   = AUDIOPERSISTENCE_DelSwSettings
+AddReg   = AvoidPPSOutsideModeSet_AddSwSettings
+DelReg   = AvoidPPSOutsideModeSet_DelSwSettings
+AddReg  = AUDIO_DT_WA_AddSwSettings
+DelReg  = AUDIO_DT_WA_DelSwSettings
+AddReg = TiledDisplay_AddSwSettings
+DelReg = TiledDisplay_DelSwSettings
+
+AddReg = igfx_MC_AddSwSettings
+DelReg  = igfx_MC_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win8_MFT_Enable
+DelReg = MSDK_Win8_MFT_Disable
+
+RegisterDLLs = MSDK_w8_RegisterDLLs, CUI_Register_DLLs
+
+AddReg  = Compliance_HSW_AddSwSettings
+DelReg  = Compliance_HSW_DelSwSettings
+
+[iHSWD_w81.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iHSWD_w81.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iHSWD_w81.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iHSWD_w81.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+
+;++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+;=====================================================================
+;  Windows 10.0 Device Sections
+;=====================================================================
+[iIVBM_w10]
+FeatureScore=D1
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32, Opm.Copy, igfx.UMWow, Installer.Copy   , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen7.Copy , OpenGL_Gen7.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64  , MSDK_w8.copy  , Miracast.Copy  
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =  igfx_RemoveDeviceSettings
+
+AddReg  = CUI.AddReg
+AddReg  = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg = OpenGL_Gen7.AddReg , OpenGL.AddRegSmch.IVB
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg = Common_AddSwSettings
+DelReg = Common_DelSwSettings
+AddReg = Common_Mobile_AddSwSettings
+DelReg = Common_Mobile_DelSwSettings
+
+AddReg = PwrCons_IVB_AddSwSettings
+DelReg  = PwrCons_Generic_DelSwSettings
+DelReg  = PwrCons_UserPolicy_DelSwSettings
+AddReg = igfx_SLT_NB_AddSwSettings
+DelReg  = igfx_SLT_NB_DelSwSettings
+AddReg = Enable3DContexts_IVBM0_AddSwSettings
+DelReg  = Enable3DContexts_IVBM0_DelSwSettings
+AddReg = DisplayOptimization_IVB_AddSwSettings
+DelReg  = DisplayOptimization_Generic_DelSwSettings
+AddReg = XVYCCFeature_AddSwSettings
+DelReg  = XVYCCFeature_DelSwSettings
+AddReg   = AvoidPPSOutsideModeSet_AddSwSettings
+DelReg   = AvoidPPSOutsideModeSet_DelSwSettings
+AddReg   = DisplayDPP_IVB_AddSwSettings
+DelReg   = DisplayDPP_IVB_DelSwSettings
+AddReg = DualLFPRCR_AddSwSettings
+DelReg = DualLFPRCR_DelSwSettings
+
+AddReg = igfx_MC_AddSwSettings
+DelReg  = igfx_MC_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win8_MFT_Enable
+DelReg = MSDK_Win8_MFT_Disable
+RegisterDLLs = MSDK_w8_RegisterDLLs, CUI_Register_DLLs
+
+AddPowerSetting = PowerPlanSettings
+
+[iIVBM_w10.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iIVBM_w10.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iIVBM_w10.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iIVBM_w10.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+;=====================================================================
+[iIVBD_w10]
+FeatureScore=D1
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32, Opm.Copy, igfx.UMWow, Installer.Copy   , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen7.Copy , OpenGL_Gen7.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64  , MSDK_w8.copy  , Miracast.Copy  
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =  igfx_RemoveDeviceSettings
+
+AddReg  = CUI.AddReg
+AddReg  = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg = OpenGL_Gen7.AddReg , OpenGL.AddRegSmch.IVB
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg 	= Common_AddSwSettings
+DelReg 	= Common_DelSwSettings
+
+AddReg	= PwrCons_IVB_AddSwSettings
+DelReg 	= PwrCons_Generic_DelSwSettings
+AddReg 	= igfx_SLT_NB_AddSwSettings
+DelReg 	= igfx_SLT_NB_DelSwSettings
+AddReg	= Common_DT_AddSwSettings
+DelReg 	= Common_DT_DelSwSettings
+AddReg   = Enable3DContexts_IVBD0_AddSwSettings
+DelReg    = Enable3DContexts_IVBD0_DelSwSettings
+AddReg   = DisplayOptimization_IVB_AddSwSettings
+DelReg    = DisplayOptimization_Generic_DelSwSettings
+AddReg   = XVYCCFeature_AddSwSettings
+DelReg    = XVYCCFeature_DelSwSettings
+AddReg   = AvoidPPSOutsideModeSet_AddSwSettings
+DelReg   = AvoidPPSOutsideModeSet_DelSwSettings
+AddReg   = DisplayDPP_IVB_AddSwSettings
+DelReg   = DisplayDPP_IVB_DelSwSettings
+AddReg = DualLFPRCR_AddSwSettings
+DelReg = DualLFPRCR_DelSwSettings
+
+AddReg = igfx_MC_AddSwSettings
+DelReg  = igfx_MC_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win8_MFT_Enable
+DelReg = MSDK_Win8_MFT_Disable
+RegisterDLLs = MSDK_w8_RegisterDLLs, CUI_Register_DLLs
+
+AddPowerSetting = PowerPlanSettings
+[iIVBD_w10.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iIVBD_w10.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iIVBD_w10.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iIVBD_w10.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+;=====================================================================
+[iVLV2M_w10]
+FeatureScore=D1
+DelFiles=CUI.DelFiles
+CopyFiles=igfx.Miniport, igfx.UserMode, DDE.Copy, DDE.Copy32,  Opm.Copy, igfx.UMWow, Installer.Copy  , CUI.Copy , CUISDK.Copy , CUISDK.Copy32 , Resource.Copy , OpenGL_Gen7.Copy , OpenGL_Gen7.Copy32 , IMOLA9.Copy64 , OpenCL_Cpu_Root.Copy , OpenCL_Cpu_System.Copy32 , OpenCL_Cpu_Bin_x86.Copy32 , OpenCL_Cpu_Bin_Tbb.Copy32 , OpenCL_Cpu_System.Copy64 , OpenCL_Cpu_Bin_x64.Copy64 , OpenCL_Cpu_Bin_Tbb.Copy64 , OpenCL_Gpu.Copy32 , OpenCL_Gpu.Copy64  , MSDK_w8.copy  , Miracast.Copy  
+AddReg =  igfx_SoftwareDX11Settings
+AddReg =  igfx_SoftwareCommonSettings
+DelReg =  igfx_RemoveDeviceSettings
+
+AddReg  = CUI.AddReg
+AddReg  = CUISDK.AddReg
+
+DelReg  = CUI.DelReg
+DelReg  = CUISDK.DelReg
+DelReg  = OpenGL.DelRegSmch
+
+AddReg = OpenGL_Gen7.AddReg , OpenGL.AddRegSmch.IVB
+AddReg  = OpenGL.Installed
+
+AddReg = OpenCL.AddReg
+
+DelReg = OpenCL.DelReg
+
+AddReg 	= Common_AddSwSettings
+DelReg 	= Common_DelSwSettings
+AddReg 	= Common_Mobile_AddSwSettings
+DelReg 	= Common_Mobile_DelSwSettings
+
+AddReg	 = PwrCons_VLV2_AddSwSettings
+DelReg 	 = PwrCons_Generic_DelSwSettings
+AddReg	 = AsyncFlips_VLV2_AddSwSettings
+DelReg     = AsyncFlips_VLV2_DelSwSettings
+AddReg    = ScalerToHDMI_VLV2_AddSwSettings
+DelReg    = ScalerToHDMI_VLV2_DelSwSettings
+AddReg    = igfx_SLT_NB_AddSwSettings
+DelReg     = igfx_SLT_NB_DelSwSettings
+AddReg    = Enable3DContexts_IVBM0_AddSwSettings
+DelReg    = Enable3DContexts_IVBM0_DelSwSettings
+AddReg   = DisplayOptimization_VLV2_AddSwSettings
+DelReg    = DisplayOptimization_Generic_DelSwSettings
+AddReg   = AvoidPPSOutsideModeSet_AddSwSettings
+DelReg   = AvoidPPSOutsideModeSet_DelSwSettings
+AddReg   = AudioLPE_WA_AddSwSettings
+DelReg   = AudioLPE_WA_DelSwSettings
+
+AddReg = igfx_MC_AddSwSettings
+DelReg  = igfx_MC_DelSwSettings
+
+AddReg = MSDK_4_0_AddSwSettings32
+DelReg  = MSDK_4_0_DelSwSettings32
+AddReg = MSDK_4_0_AddSwSettings64
+DelReg  = MSDK_4_0_DelSwSettings64
+AddReg = MSDK_Win8_MFT_Enable
+DelReg = MSDK_Win8_MFT_Disable
+RegisterDLLs = MSDK_w8_RegisterDLLs, CUI_Register_DLLs
+
+AddPowerSetting = PowerPlanSettings
+
+[iVLV2M_w10.HW]
+AddReg = igfx_MSI_HardwareDeviceSettings
+
+[iVLV2M_w10.CoInstallers]
+AddReg = CoInst.AddReg
+CopyFiles = CoInst.CopyFiles
+
+[iVLV2M_w10.GeneralConfigData]
+MaximumNumberOfDevices = 2
+MaximumDeviceMemoryConfiguration = 512
+
+[iVLV2M_w10.Services]
+AddService = igfx, 0x00000002, igfx_Service_Inst
+AddService = cphs,, CP_HECI_Service_Inst
+AddService = igfxCUIService1.0.0.0,, CUI_Service_Inst
+
+;=====================================================================
+; End Device Sections
+;=====================================================================
+
+[MSDK_4_0_AddSwSettings32]
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0162, DeviceID, %REG_DWORD%, 0x0162
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0162, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0162, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0162, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0162, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0166, DeviceID, %REG_DWORD%, 0x0166
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0166, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0166, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0166, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0166, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0152, DeviceID, %REG_DWORD%, 0x0152
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0152, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0152, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0152, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0152, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0156, DeviceID, %REG_DWORD%, 0x0156
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0156, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0156, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0156, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_0156, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_016A, DeviceID, %REG_DWORD%, 0x016A
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_016A, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_016A, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_016A, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_016A, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_015A, DeviceID, %REG_DWORD%, 0x015A
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_015A, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_015A, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_015A, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iIVB_015A, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+; VLV2
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iVLV2_0F31, DeviceID, %REG_DWORD%, 0x0F31
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iVLV2_0F31, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iVLV2_0F31, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iVLV2_0F31, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iVLV2_0F31, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+; HSW
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0402, DeviceID, %REG_DWORD%, 0x0402
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0402, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0402, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0402, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0402, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0406, DeviceID, %REG_DWORD%, 0x0406
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0406, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0406, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0406, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0406, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0412, DeviceID, %REG_DWORD%, 0x0412
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0412, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0412, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0412, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0412, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0416, DeviceID, %REG_DWORD%, 0x0416
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0416, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0416, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0416, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0416, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_041E, DeviceID, %REG_DWORD%, 0x041E
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_041E, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_041E, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_041E, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_041E, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+; HSW ULT
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A06, DeviceID, %REG_DWORD%, 0x0A06
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A06, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A06, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A06, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A06, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A16, DeviceID, %REG_DWORD%, 0x0A16
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A16, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A16, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A16, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A16, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A26, DeviceID, %REG_DWORD%, 0x0A26
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A26, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A26, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A26, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A26, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A2E, DeviceID, %REG_DWORD%, 0x0A2E
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A2E, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A2E, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A2E, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A2E, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A1E, DeviceID, %REG_DWORD%, 0x0A1E
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A1E, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A1E, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A1E, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A1E, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A0E, DeviceID, %REG_DWORD%, 0x0A0E
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A0E, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A0E, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A0E, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0A0E, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+; HSW CRW
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0D26, DeviceID, %REG_DWORD%, 0x0D26
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0D26, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0D26, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0D26, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0D26, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0D22, DeviceID, %REG_DWORD%, 0x0D22
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0D22, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0D22, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0D22, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_0D22, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+; HSW Server
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_041A, DeviceID, %REG_DWORD%, 0x041A
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_041A, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_041A, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_041A, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_041A, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_040A, DeviceID, %REG_DWORD%, 0x040A
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_040A, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_040A, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_040A, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch\iHSW_040A, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw32.dll"
+
+
+;=====================================================================
+[MSDK_4_0_AddSwSettings64]
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0162, DeviceID, %REG_DWORD%, 0x0162
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0162, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0162, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0162, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0162, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0166, DeviceID, %REG_DWORD%, 0x0166
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0166, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0166, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0166, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0166, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0152, DeviceID, %REG_DWORD%, 0x0152
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0152, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0152, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0152, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0152, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0156, DeviceID, %REG_DWORD%, 0x0156
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0156, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0156, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0156, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_0156, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_016A, DeviceID, %REG_DWORD%, 0x016A
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_016A, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_016A, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_016A, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_016A, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_015A, DeviceID, %REG_DWORD%, 0x015A
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_015A, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_015A, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_015A, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iIVB_015A, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+; VLV2
+HKLM, Software\Intel\MediaSDK\Dispatch\iVLV2_0F31, DeviceID, %REG_DWORD%, 0x0F31
+HKLM, Software\Intel\MediaSDK\Dispatch\iVLV2_0F31, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iVLV2_0F31, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iVLV2_0F31, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iVLV2_0F31, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+; HSW
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0402, DeviceID, %REG_DWORD%, 0x0402
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0402, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0402, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0402, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0402, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0406, DeviceID, %REG_DWORD%, 0x0406
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0406, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0406, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0406, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0406, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0412, DeviceID, %REG_DWORD%, 0x0412
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0412, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0412, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0412, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0412, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0416, DeviceID, %REG_DWORD%, 0x0416
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0416, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0416, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0416, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0416, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_041E, DeviceID, %REG_DWORD%, 0x041E
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_041E, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_041E, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_041E, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_041E, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+; HSW ULT
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A06, DeviceID, %REG_DWORD%, 0x0A06
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A06, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A06, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A06, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A06, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A16, DeviceID, %REG_DWORD%, 0x0A16
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A16, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A16, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A16, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A16, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A26, DeviceID, %REG_DWORD%, 0x0A26
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A26, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A26, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A26, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A26, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A2E, DeviceID, %REG_DWORD%, 0x0A2E
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A2E, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A2E, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A2E, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A2E, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A1E, DeviceID, %REG_DWORD%, 0x0A1E
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A1E, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A1E, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A1E, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A1E, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A0E, DeviceID, %REG_DWORD%, 0x0A0E
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A0E, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A0E, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A0E, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0A0E, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+; HSW CRW
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0D26, DeviceID, %REG_DWORD%, 0x0D26
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0D26, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0D26, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0D26, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0D26, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0D22, DeviceID, %REG_DWORD%, 0x0D22
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0D22, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0D22, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0D22, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_0D22, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+; HSW Server
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_041A, DeviceID, %REG_DWORD%, 0x041A
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_041A, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_041A, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_041A, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_041A, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_040A, DeviceID, %REG_DWORD%, 0x040A
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_040A, VendorID, %REG_DWORD%, 0x8086
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_040A, APIVersion, %REG_DWORD%, 0x108
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_040A, Merit, %REG_DWORD%, 0x08000015
+HKLM, Software\Intel\MediaSDK\Dispatch\iHSW_040A, Path, %REG_SZ%, "%16422%\Intel\Media SDK\libmfxhw64.dll"
+
+
+;=====================================================================
+[MSDK_4_0_DelSwSettings32]
+HKLM, Software\Wow6432Node\Intel\MediaSDK\Dispatch
+
+;=====================================================================
+[MSDK_4_0_DelSwSettings64]
+HKLM, Software\Intel\MediaSDK\Dispatch
+
+;===============================================
+[MSDK_Win7_MFT_Enable]
+HKLM, Software\Microsoft\Windows Media Foundation\HardwareMFT, EnableDecoders, %REG_DWORD%,  0x0001
+HKLM, Software\Microsoft\Windows Media Foundation\HardwareMFT, EnableEncoders, %REG_DWORD%,  0x0001
+HKLM, Software\Microsoft\Windows Media Foundation\HardwareMFT, EnableVideoProcessors, %REG_DWORD%, 0x0001
+HKLM, Software\Wow6432Node\Microsoft\Windows Media Foundation\HardwareMFT, EnableDecoders, %REG_DWORD%,  0x0001
+HKLM, Software\Wow6432Node\Microsoft\Windows Media Foundation\HardwareMFT, EnableEncoders, %REG_DWORD%,  0x0001
+HKLM, Software\Wow6432Node\Microsoft\Windows Media Foundation\HardwareMFT, EnableVideoProcessors, %REG_DWORD%, 0x0001
+
+[MSDK_Win7_MFT_Disable]
+HKLM, Software\Microsoft\Windows Media Foundation\HardwareMFT, EnableDecoders, %REG_DWORD%,  0x0000
+HKLM, Software\Microsoft\Windows Media Foundation\HardwareMFT, EnableEncoders, %REG_DWORD%,  0x0000
+HKLM, Software\Microsoft\Windows Media Foundation\HardwareMFT, EnableVideoProcessors, %REG_DWORD%, 0x0000
+HKLM, Software\Wow6432Node\Microsoft\Windows Media Foundation\HardwareMFT, EnableDecoders, %REG_DWORD%,  0x0000
+HKLM, Software\Wow6432Node\Microsoft\Windows Media Foundation\HardwareMFT, EnableEncoders, %REG_DWORD%,  0x0000
+HKLM, Software\Wow6432Node\Microsoft\Windows Media Foundation\HardwareMFT, EnableVideoProcessors, %REG_DWORD%, 0x0000
+
+[MSDK_w7.copy]
+; 32 bit
+libmfxhw32.dll,,,0x00004000   	     ; COPYFLG_IN_USE_TRY_RENAME	 Intel MediaSDK library
+mfxplugin32_hw.dll,,,0x00004000   ; COPYFLG_IN_USE_TRY_RENAME	 Media SDK Plugin
+mfx_mft_h264vd_w7_32.dll,,,0x00004000 ; COPYFLG_IN_USE_TRY_RENAME	 H.264 Decoder MFT 
+mfx_mft_h264ve_w7_32.dll,,,0x00004000 ; COPYFLG_IN_USE_TRY_RENAME	 H.264 Encoder MFT 
+mfx_mft_mjpgvd_w7_32.dll,,,0x00004000 ; COPYFLG_IN_USE_TRY_RENAME
+mfx_mft_mp2vd_w7_32.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME	 MPEG-2 Decoder MFT 
+mfx_mft_vc1vd_w7_32.dll,,,0x00004000    ; COPYFLG_IN_USE_TRY_RENAME	 VC-1 Decoder MFT 
+mfx_mft_vpp_w7_32.dll,,,0x00004000       ; COPYFLG_IN_USE_TRY_RENAME	 Video Pre-Processing MFT 
+m_w7_32.vp	
+v1_w7_32.vp	
+vp_w7_32.vp	
+c_w7_32.cpa	
+cpa_w7_32.vp	
+dev_w7_32.vp	
+h_w7_32.vp	
+he_w7_32.vp
+mj_w7_32.vp
+; 64 bit	
+libmfxhw64.dll,,,0x00004000   	     ; COPYFLG_IN_USE_TRY_RENAME	 Intel MediaSDK library
+mfxplugin64_hw.dll,,,0x00004000   ; COPYFLG_IN_USE_TRY_RENAME	 Media SDK Plugin
+mfx_mft_h264vd_w7_64.dll,,,0x00004000 ; COPYFLG_IN_USE_TRY_RENAME	 H.264 Decoder MFT 
+mfx_mft_h264ve_w7_64.dll,,,0x00004000 ; COPYFLG_IN_USE_TRY_RENAME	 H.264 Encoder MFT 
+mfx_mft_mjpgvd_w7_64.dll,,,0x00004000 ; COPYFLG_IN_USE_TRY_RENAME
+mfx_mft_mp2vd_w7_64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME	 MPEG-2 Decoder MFT 
+mfx_mft_vc1vd_w7_64.dll,,,0x00004000    ; COPYFLG_IN_USE_TRY_RENAME	 VC-1 Decoder MFT 
+mfx_mft_vpp_w7_64.dll,,,0x00004000       ; COPYFLG_IN_USE_TRY_RENAME	 Video Pre-Processing MFT 
+m_w7_64.vp	
+v1_w7_64.vp	
+vp_w7_64.vp	
+c_w7_64.cpa	
+cpa_w7_64.vp	
+dev_w7_64.vp	
+h_w7_64.vp	
+he_w7_64.vp
+mj_w7_64.vp
+
+[MSDK_w7_RegisterDLLs]
+16422,Intel\Media SDK,mfx_mft_h264ve_w7_32.dll,1
+16422,Intel\Media SDK,mfx_mft_h264vd_w7_32.dll,1
+16422,Intel\Media SDK,mfx_mft_mjpgvd_w7_32.dll,1
+16422,Intel\Media SDK,mfx_mft_mp2vd_w7_32.dll,1
+16422,Intel\Media SDK,mfx_mft_vc1vd_w7_32.dll,1
+16422,Intel\Media SDK,mfx_mft_vpp_w7_32.dll,1
+16422,Intel\Media SDK,mfx_mft_h264ve_w7_64.dll,1
+16422,Intel\Media SDK,mfx_mft_h264vd_w7_64.dll,1
+16422,Intel\Media SDK,mfx_mft_mjpgvd_w7_64.dll,1
+16422,Intel\Media SDK,mfx_mft_mp2vd_w7_64.dll,1
+16422,Intel\Media SDK,mfx_mft_vc1vd_w7_64.dll,1
+16422,Intel\Media SDK,mfx_mft_vpp_w7_64.dll,1
+
+;===============================================
+[MSDK_Win8_MFT_Enable]
+HKLM, Software\Microsoft\Windows Media Foundation\HardwareMFT, EnableEncoders, %REG_DWORD%, 0x0001
+HKLM, Software\Microsoft\Windows Media Foundation\HardwareMFT, EnableDecoders, %REG_DWORD%, 0x0001  
+HKLM, Software\Wow6432Node\Microsoft\Windows Media Foundation\HardwareMFT, EnableEncoders, %REG_DWORD%, 0x0001
+HKLM, Software\Wow6432Node\Microsoft\Windows Media Foundation\HardwareMFT, EnableDecoders, %REG_DWORD%, 0x0001
+
+[MSDK_Win8_MFT_Disable]
+HKLM, Software\Microsoft\Windows Media Foundation\HardwareMFT, EnableEncoders, %REG_DWORD%, 0x0000
+HKLM, Software\Microsoft\Windows Media Foundation\HardwareMFT, EnableDecoders, %REG_DWORD%, 0x0000  
+HKLM, Software\Wow6432Node\Microsoft\Windows Media Foundation\HardwareMFT, EnableEncoders, %REG_DWORD%, 0x0000
+HKLM, Software\Wow6432Node\Microsoft\Windows Media Foundation\HardwareMFT, EnableDecoders, %REG_DWORD%, 0x0000
+;===============================================
+
+[MSDK_w8.copy]
+; 32 bit
+libmfxhw32.dll,,,0x00004000  	   ; COPYFLG_IN_USE_TRY_RENAME	 Intel MediaSDK library
+mfxplugin32_hw.dll,,,0x00004000   ; COPYFLG_IN_USE_TRY_RENAME	 Media SDK Plugin
+mfx_mft_h264ve_32.dll,,,0x00004000 ; COPYFLG_IN_USE_TRY_RENAME	 H.264 Encoder MFT 
+mfx_mft_mjpgvd_32.dll,,,0x00004000 ; COPYFLG_IN_USE_TRY_RENAME	 H.264 Decoder MFT 
+he_32.vp,,,0x00004000   	; COPYFLG_IN_USE_TRY_RENAME
+c_32.cpa,,,0x00004000	; COPYFLG_IN_USE_TRY_RENAME
+cpa_32.vp,,,0x00004000	; COPYFLG_IN_USE_TRY_RENAME
+dev_32.vp,,,0x00004000	; COPYFLG_IN_USE_TRY_RENAME
+mj_32.vp,,,0x00004000	; COPYFLG_IN_USE_TRY_RENAME
+; 64 bit
+libmfxhw64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME		 Intel MediaSDK library
+mfxplugin64_hw.dll,,,0x00004000   ; COPYFLG_IN_USE_TRY_RENAME	 Media SDK Plugin
+mfx_mft_h264ve_64.dll,,,0x00004000 ; COPYFLG_IN_USE_TRY_RENAME	 H.264 Encoder MFT 
+mfx_mft_mjpgvd_64.dll,,,0x00004000 ; COPYFLG_IN_USE_TRY_RENAME	 H.264 Decoder MFT 
+he_64.vp,,,0x00004000   	; COPYFLG_IN_USE_TRY_RENAME
+c_64.cpa,,,0x00004000	; COPYFLG_IN_USE_TRY_RENAME
+cpa_64.vp,,,0x00004000	; COPYFLG_IN_USE_TRY_RENAME
+dev_64.vp,,,0x00004000	; COPYFLG_IN_USE_TRY_RENAME
+mj_64.vp,,,0x00004000	; COPYFLG_IN_USE_TRY_RENAME
+
+[MSDK_w8_RegisterDLLs]
+16422,Intel\Media SDK,mfx_mft_h264ve_32.dll,1
+16422,Intel\Media SDK,mfx_mft_mjpgvd_32.dll,1
+16422,Intel\Media SDK,mfx_mft_h264ve_64.dll,1
+16422,Intel\Media SDK,mfx_mft_mjpgvd_64.dll,1
+
+;===============================================================================
+
+[CoInst.AddReg]
+HKR,, CoInstallers32, %REG_MULTI_SZ%, "igfxCoIn_v4252.dll, CoDeviceInstall"
+
+[CoInst.CopyFiles]
+igfxCoIn_v4252.dll,igxpco64.dll,,0x00000010
+;
+; File sections
+;
+[CUI.DelFiles]
+; No files to delete now
+
+[igfx.Miniport]
+igdkmd64.sys
+
+[igfx.UserMode]
+igd10iumd64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igdusc64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igdmd64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igfxcmrt64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igfx11cmrt64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igfxcmjit64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+IccLibDll_x64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[Installer.Copy]
+difx64.exe
+
+[IMOLA9.COPY64]
+igdumdim64.dll,,,0x00004000	; COPYFLG_IN_USE_TRY_RENAME
+igdail64.dll,,,0x00004000	; COPYFLG_IN_USE_TRY_RENAME
+
+[igfx.UMWow]
+igdusc32.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igdmd32.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igd10iumd32.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+igdumdim32.dll,,,0x00004000      ; COPYFLG_IN_USE_TRY_RENAME
+igdail32.dll,,,0x00004000      ; COPYFLG_IN_USE_TRY_RENAME
+
+iglhcp32.dll,,,0x00004000    ; COPYFLG_IN_USE_TRY_RENAME
+iglhsip32.dll,,,0x00004000    ; COPYFLG_IN_USE_TRY_RENAME
+IntelCpHeciSvc.exe,,,0x00004000 ; COPYFLG_IN_USE_TRY_RENAME
+igfxcmrt32.dll,,,0x00004000 ; COPYFLG_IN_USE_TRY_RENAME
+igfx11cmrt32.dll,,,0x00004000 ; COPYFLG_IN_USE_TRY_RENAME
+igfxcmjit32.dll,,,0x00004000    ; COPYFLG_IN_USE_TRY_RENAME
+
+[Opm.Copy]
+iglhxs64.vp
+iglhxo64.vp
+iglhxc64.vp
+iglhxg64.vp
+iglhxo64_dev.vp
+iglhxc64_dev.vp
+iglhxg64_dev.vp
+iglhxa64.vp
+iglhxa64.cpa
+iglhcp64.dll
+iglhsip64.dll
+
+[DDE.Copy]
+igdde64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[DDE.Copy32]
+igdde32.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[Miracast.Copy]
+IntelWiDiMCUMD64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+IntelWiDiSecureSourceFilter64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+IntelWiDiAAC64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+IntelWiDiMux64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+IntelWiDiDDEAgent64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+IntelWiDiAudioFilter64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+IntelWiDiUtils64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+IntelWiDiLogServer64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+IntelWiDiWinNextAgent64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+IntelWiDiSilenceFilter64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+IntelWiDiVAD64.exe,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+IntelWiDiUMS64.exe,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+;===============================================================================
+;
+; Start CUI Copy Sections
+;
+[CUI.Copy]
+igfxDH.dll,,,0x00004000  			; COPYFLG_IN_USE_TRY_RENAME
+igfxDHLib.dll,,,0x00004000  			; COPYFLG_IN_USE_TRY_RENAME
+igfxDHLibv2_0.dll,,,0x00004000  		; COPYFLG_IN_USE_TRY_RENAME
+igfxDI.dll,,,0x00004000  			; COPYFLG_IN_USE_TRY_RENAME
+igfxDILib.dll,,,0x00004000  			; COPYFLG_IN_USE_TRY_RENAME
+igfxDILibv2_0.dll,,,0x00004000  		; COPYFLG_IN_USE_TRY_RENAME
+igfxLHM.dll,,,0x00004000  			; COPYFLG_IN_USE_TRY_RENAME
+igfxLHMLib.dll,,,0x00004000  			; COPYFLG_IN_USE_TRY_RENAME
+igfxLHMLibv2_0.dll,,,0x00004000  		; COPYFLG_IN_USE_TRY_RENAME
+igfxEM.exe,,,0x00004000  			; COPYFLG_IN_USE_TRY_RENAME
+igfxEMLib.dll,,,0x00004000  			; COPYFLG_IN_USE_TRY_RENAME
+igfxEMLibv2_0.dll,,,0x00004000  		; COPYFLG_IN_USE_TRY_RENAME
+GfxUIEx.exe,,,0x00004000 			; COPYFLG_IN_USE_TRY_RENAME
+Gfxv4_0.exe,,,0x00004000 			; COPYFLG_IN_USE_TRY_RENAME
+Gfxv4_0.exe.config,,,0x00004000 		; COPYFLG_IN_USE_TRY_RENAME
+Gfxv2_0.exe,,,0x00004000 			; COPYFLG_IN_USE_TRY_RENAME
+Gfxv2_0.exe.config,,,0x00004000 		; COPYFLG_IN_USE_TRY_RENAME
+MetroIntelGenericUIFramework.dll,,,0x00004000  	; COPYFLG_IN_USE_TRY_RENAME
+igfxCUIServicePS.dll,,,0x00004000  		; COPYFLG_IN_USE_TRY_RENAME
+igfxCUIService.exe,,,0x00004000  		; COPYFLG_IN_USE_TRY_RENAME
+igfxCPL.cpl,,,0x00004000  			; COPYFLG_IN_USE_TRY_RENAME
+igfxTray.exe,,,0x00004000  			; COPYFLG_IN_USE_TRY_RENAME
+igfxDTCM.dll,,,0x00004000  			; COPYFLG_IN_USE_TRY_RENAME
+igfxHK.exe,,,0x00004000  			; COPYFLG_IN_USE_TRY_RENAME
+igfxOSP.dll,,,0x00004000  			; COPYFLG_IN_USE_TRY_RENAME
+DPTopologyApp.exe,,,0x00004000 			; COPYFLG_IN_USE_TRY_RENAME
+DPTopologyApp.exe.config,,,0x00004000 		; COPYFLG_IN_USE_TRY_RENAME
+CustomModeApp.exe,,,0x00004000 			; COPYFLG_IN_USE_TRY_RENAME
+CustomModeApp.exe.config,,,0x00004000 		; COPYFLG_IN_USE_TRY_RENAME
+DPTopologyAppv2_0.exe,,,0x00004000 		; COPYFLG_IN_USE_TRY_RENAME
+DPTopologyAppv2_0.exe.config,,,0x00004000 	; COPYFLG_IN_USE_TRY_RENAME
+CustomModeAppv2_0.exe,,,0x00004000 		; COPYFLG_IN_USE_TRY_RENAME
+CustomModeAppv2_0.exe.config,,,0x00004000 	; COPYFLG_IN_USE_TRY_RENAME
+
+[CUISDK.Copy]
+igfxext.exe,,,0x00004000  			; COPYFLG_IN_USE_TRY_RENAME
+igfxexps.dll,,,0x00004000  			; COPYFLG_IN_USE_TRY_RENAME
+
+[CUISDK.Copy32]
+igfxexps32.dll,,,0x00004000  			; COPYFLG_IN_USE_TRY_RENAME
+
+[Resource.Copy]
+; Language Resource files
+resARA.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resCHS.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resCHT.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resCSY.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resDAN.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resDEU.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resELL.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resENU.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resESN.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resFIN.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resFRA.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resHEB.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resHRV.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resHUN.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resITA.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resJPN.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resKOR.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resNLD.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resNOR.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resPLK.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resPTB.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resPTG.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resROM.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resRUS.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resSKY.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resSLV.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resSVE.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resTHA.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+resTRK.cui,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+;
+; End CUI Copy Sections
+; 
+[CUI_Register_DLLs]
+11,,igfxDH.dll,1
+11,,igfxDI.dll,1
+11,,igfxLHM.dll,1
+11,,igfxDTCM.dll,1
+11,,igfxOSP.dll,1
+;===============================================================================
+
+;
+; OpenGL Installed
+;
+[OpenGL.Installed]
+HKR,,    OpenGLInstalled,        %REG_DWORD%,     0x01      ; Open GL drivers installed
+
+
+[OpenGL_Gen7.Copy]
+ig7icd64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[OpenGL_Gen7.Copy32]
+ig7icd32.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[OpenGL_Gen7.AddReg]
+HKR,, OpenGLDriverName,         %REG_MULTI_SZ%, ig7icd64.dll
+HKR,, OpenGLVersion,            %REG_DWORD%,    1
+HKR,, OpenGLFlags,              %REG_DWORD%,    3
+HKR,, OpenGLDriverNameWow,      %REG_MULTI_SZ%, ig7icd32.dll
+HKR,, OpenGLVersionWow,         %REG_DWORD%,    1
+HKR,, OpenGLFlagsWow,           %REG_DWORD%,    3
+
+[OpenGL.AddRegSmch.IVB]
+HKR,, _oglapp_Photoshop.exe, %REG_DWORD%, 0x00000005
+HKR,, _oglapp_Viewperf.exe, %REG_DWORD%, 0x00000008
+HKR,, _oglapp_Amnesia.exe, %REG_DWORD%, 0x00000020
+HKR,, _oglapp_GpuCapsViewer.exe, %REG_DWORD%, 0x00000040
+HKR,, _oglapp_brink.exe, %REG_DWORD%, 0x00000080
+HKR,, _oglapp_ugraf.exe, %REG_DWORD%, 0x00000100
+
+
+[OpenGL_Gen75.Copy]
+ig75icd64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[OpenGL_Gen75.Copy32]
+ig75icd32.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[OpenGL_Gen75.AddReg]
+HKR,, OpenGLDriverName,         %REG_MULTI_SZ%, ig75icd64.dll
+HKR,, OpenGLVersion,            %REG_DWORD%,    1
+HKR,, OpenGLFlags,              %REG_DWORD%,    3
+HKR,, OpenGLDriverNameWow,      %REG_MULTI_SZ%, ig75icd32.dll
+HKR,, OpenGLVersionWow,         %REG_DWORD%,    1
+HKR,, OpenGLFlagsWow,           %REG_DWORD%,    3
+
+[OpenGL.AddRegSmch.HSW]
+HKR,, _oglapp_Photoshop.exe, %REG_DWORD%, 0x00000005
+HKR,, _oglapp_Viewperf.exe, %REG_DWORD%, 0x00000008
+HKR,, _oglapp_Amnesia.exe, %REG_DWORD%, 0x00000020
+HKR,, _oglapp_GpuCapsViewer.exe, %REG_DWORD%, 0x00000040
+HKR,, _oglapp_brink.exe, %REG_DWORD%, 0x00000080
+HKR,, _oglapp_ugraf.exe, %REG_DWORD%, 0x00000100
+HKR,, _oglapp_xtop.exe, %REG_DWORD%, 0x00000200
+
+
+[OpenGL.DelRegSmch]
+HKR,, _oglapp_etqw.exe, %REG_DWORD%, 1
+HKR,, _oglapp_cinebench r10.exe, %REG_DWORD%, 1
+HKR,, _oglapp_cinebench r10 64bit.exe, %REG_DWORD%, 1
+HKR,, _oglapp_UT2004.exe
+HKR,, _oglapp_Photoshop.exe
+HKR,, _oglapp_GpuCapsViewer.exe
+HKR,, _oglapp_brink.exe
+HKR,, _oglapp_ugraf.exe
+HKR,, _oglapp_xtop.exe
+
+[OpenCL_Gpu.Copy64]
+Intel_OpenCL_ICD64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+IntelOpenCL64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igdbcl64.dll,,,0x00004000       ; COPYFLG_IN_USE_TRY_RENAME
+igdrcl64.dll,,,0x00004000       ; COPYFLG_IN_USE_TRY_RENAME
+igdfcl64.dll,,,0x00004000       ; COPYFLG_IN_USE_TRY_RENAME
+
+[OpenCL_Gpu.Copy32]
+Intel_OpenCL_ICD32.dll,,,0x00004000         ; COPYFLG_IN_USE_TRY_RENAME
+IntelOpenCL32.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+igdbcl32.dll,,,0x00004000       ; COPYFLG_IN_USE_TRY_RENAME
+igdrcl32.dll,,,0x00004000       ; COPYFLG_IN_USE_TRY_RENAME
+igdfcl32.dll,,,0x00004000       ; COPYFLG_IN_USE_TRY_RENAME
+
+[OpenCL.AddReg]
+HKLM,"SOFTWARE\Khronos\OpenCL\Vendors",IntelOpenCL64.dll,%REG_DWORD%,0
+HKLM,"SOFTWARE\Wow6432Node\Khronos\OpenCL\Vendors",IntelOpenCL32.dll,%REG_DWORD%,0
+
+[OpenCL.DelReg]
+HKLM,"SOFTWARE\Khronos\OpenCL\Vendors",igdrcl64.dll
+HKLM,"SOFTWARE\Wow6432Node\Khronos\OpenCL\Vendors",igdrcl32.dll
+
+[OpenCL_Cpu_Root.Copy]
+llvm_release_license.txt,ocl_cpu_llvm_release_license.txt,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+readme.txt,ocl_cpu_readme.txt,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+version.ini,ocl_cpu_version.ini,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[OpenCL_Cpu_System.Copy64]
+Intel_OpenCL_ICD64.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+IntelOpenCL64.dll,ocl_cpu_IntelOpenCL64.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[OpenCL_Cpu_Bin_x64.Copy64]
+task_executor64.dll,ocl_cpu_task_executor64.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+OclCpuBackend64.dll,ocl_cpu_OclCpuBackend64.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+intelocl64.dll,ocl_cpu_intelocl64.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+cpu_device64.dll,ocl_cpu_cpu_device64.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfnh8.rtl,ocl_cpu_clbltfnh8.rtl,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfnh8_img_cbk.o,ocl_cpu_clbltfnh8_img_cbk.o,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfnh8_img_cbk.rtl,ocl_cpu_clbltfnh8_img_cbk.rtl,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfne9.rtl,ocl_cpu_clbltfne9.rtl,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfne9_img_cbk.o,ocl_cpu_clbltfne9_img_cbk.o,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfne9_img_cbk.rtl,ocl_cpu_clbltfne9_img_cbk.rtl,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfnl9.rtl,ocl_cpu_clbltfnl9.rtl,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfnl9_img_cbk.o,ocl_cpu_clbltfnl9_img_cbk.o,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfnl9_img_cbk.rtl,ocl_cpu_clbltfnl9_img_cbk.rtl,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clang_compiler64.dll,ocl_cpu_clang_compiler64.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+__ocl_svml_h8.dll,ocl_cpu___ocl_svml_h8.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+__ocl_svml_e9.dll,ocl_cpu___ocl_svml_e9.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+__ocl_svml_l9.dll,ocl_cpu___ocl_svml_l9.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[OpenCL_Cpu_Bin_Tbb.Copy64]
+tbbmalloc.dll,ocl_cpu_tbbmalloc64.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+tbb.dll,ocl_cpu_tbb64.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[OpenCL_Cpu_System.Copy32]
+Intel_OpenCL_ICD32.dll,,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+IntelOpenCL32.dll,ocl_cpu_IntelOpenCL32.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[OpenCL_Cpu_Bin_x86.Copy32]
+task_executor32.dll,ocl_cpu_task_executor32.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+OclCpuBackend32.dll,ocl_cpu_OclCpuBackend32.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+intelocl32.dll,ocl_cpu_intelocl32.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+cpu_device32.dll,ocl_cpu_cpu_device32.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfnn8.rtl,ocl_cpu_clbltfnn8.rtl,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfnn8_img_cbk.o,ocl_cpu_clbltfnn8_img_cbk.o,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfnn8_img_cbk.rtl,ocl_cpu_clbltfnn8_img_cbk.rtl,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfng9.rtl,ocl_cpu_clbltfng9.rtl,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfng9_img_cbk.o,ocl_cpu_clbltfng9_img_cbk.o,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfng9_img_cbk.rtl,ocl_cpu_clbltfng9_img_cbk.rtl,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfns9.rtl,ocl_cpu_clbltfns9.rtl,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfns9_img_cbk.o,ocl_cpu_clbltfns9_img_cbk.o,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clbltfns9_img_cbk.rtl,ocl_cpu_clbltfns9_img_cbk.rtl,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+clang_compiler32.dll,ocl_cpu_clang_compiler32.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+__ocl_svml_n8.dll,ocl_cpu___ocl_svml_n8.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+__ocl_svml_g9.dll,ocl_cpu___ocl_svml_g9.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+__ocl_svml_s9.dll,ocl_cpu___ocl_svml_s9.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[OpenCL_Cpu_Bin_Tbb.Copy32]
+tbbmalloc.dll,ocl_cpu_tbbmalloc32.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+tbb.dll,ocl_cpu_tbb32.dll,,0x00004000  ; COPYFLG_IN_USE_TRY_RENAME
+
+[OpenCL.AddReg]
+HKLM,"SOFTWARE\Khronos\OpenCL\Vendors",IntelOpenCL64.dll,%REG_DWORD%,0
+HKLM,"SOFTWARE\Wow6432Node\Khronos\OpenCL\Vendors",IntelOpenCL32.dll,%REG_DWORD%,0
+
+[CUI.DelReg]
+HKLM,%CUIDeviceIndependentKey%
+HKLM,%DisplayKey%
+; Delete old style cui/driver share key
+HKLM,%CUIDriverOldShareKey%
+; Delete old style cui keys which are device dependent
+HKLM,Software\INTEL\igfxcui
+
+; Remove HKLM\Software\Microsoft\Windows\Currentversion\Run CUI entries
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Run","HotKeysCmds"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Run","Persistence"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Run","igfxtray"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Run","igfxhkcmd"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Run","igfxpers"
+
+HKR,igfxEM
+HKR,igfxHK
+HKR,igfxcfg
+HKR,igfxcpl
+HKR,igfxpph
+HKR,igfxsrvc
+HKR,igfxtray
+HKR,shellex\PropertySheetHandlers
+HKR,, Display1_EnableLFPPrimaryInDDC
+
+;
+; Service Installation
+;
+[igfx_Service_Inst]
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 0               ; SERVICE_ERROR_IGNORE
+LoadOrderGroup = Video
+ServiceBinary  = %12%\igdkmd64.sys
+
+[CP_HECI_Service_Inst]
+DisplayName    = "Intel(R) Content Protection HECI Service" 
+Description    = "Intel(R) Content Protection HECI Service - enables communication with the Content Protection FW"
+ServiceType    = 0x00000010      ; SERVICE_WIN32_OWN_PROCESS
+StartType      = 2               ; SERVICE_AUTO_START
+ErrorControl   = 1 	             ; SERVICE_ERROR_NORMAL              
+ServiceBinary  = %10%\SysWow64\IntelCpHeciSvc.exe
+
+[CUI_Service_Inst]
+DisplayName    = "Intel(R) HD Graphics Control Panel Service"
+Description    = "Service for Intel(R) HD Graphics Control Panel"
+ServiceType    = 0x00000010      ; SERVICE_WIN32_OWN_PROCESS
+StartType      = 2               ; SERVICE_AUTO_START
+ErrorControl   = 1 	         ; SERVICE_ERROR_NORMAL    
+LoadOrderGroup = ProfSvc_Group      
+Dependencies   = "SENS"
+ServiceBinary  = %11%\igfxCUIService.exe
+; DX11 Capable SKUS
+;
+[igfx_SoftwareDX11Settings]
+HKR,, InstalledDisplayDrivers,     %REG_MULTI_SZ%, igdumdim64, igd10iumd64, igd10iumd64, igdumdim32, igd10iumd32, igd10iumd32
+HKR,, UserModeDriverName,        %REG_MULTI_SZ%, igdumdim64.dll, igd10iumd64.dll, igd10iumd64.dll
+HKR,, UserModeDriverNameWow,  %REG_MULTI_SZ%, igdumdim32.dll, igd10iumd32.dll, igd10iumd32.dll
+
+;====================================================================
+; Miracast Specific Settings
+;=====================================================================
+[igfx_MC_AddSwSettings]
+HKR,, MiracastDriverName, %REG_SZ%, IntelWiDiMCUMD64.dll
+
+; Miracast com server registrations
+HKCR,CLSID\{1E719CDE-6B71-40AD-B442-AD02C129B3E2},,,"WD Secure Source Filter"
+HKCR,CLSID\{1E719CDE-6B71-40AD-B442-AD02C129B3E2}\InProcServer32,,,%11%"\IntelWiDiSecureSourceFilter64.dll"
+HKCR,CLSID\{1E719CDE-6B71-40AD-B442-AD02C129B3E2}\InProcServer32,"ThreadingModel",,"Both"
+
+HKCR,CLSID\{113FAE2B-FF38-4054-9229-467410D6EB27},,,"Intel® AAC encoder"
+HKCR,CLSID\{113FAE2B-FF38-4054-9229-467410D6EB27}\InProcServer32,,,%11%"\IntelWiDiAAC64.dll"
+HKCR,CLSID\{113FAE2B-FF38-4054-9229-467410D6EB27}\InProcServer32,"ThreadingModel",,"Both"
+
+HKCR,CLSID\{3B8F6B19-C9CE-4985-B09D-5A781EF85960},,,"Intel® properties"
+HKCR,CLSID\{3B8F6B19-C9CE-4985-B09D-5A781EF85960}\InProcServer32,,,%11%"\IntelWiDiAAC64.dll"
+HKCR,CLSID\{3B8F6B19-C9CE-4985-B09D-5A781EF85960}\InProcServer32,"ThreadingModel",,"Both"
+
+HKCR,CLSID\{1ABC749F-6FD8-429A-BA11-F3179033C196},,,"Intel® Mux Properties"
+HKCR,CLSID\{1ABC749F-6FD8-429A-BA11-F3179033C196}\InProcServer32,,,%11%"\IntelWiDiMux64.dll"
+HKCR,CLSID\{1ABC749F-6FD8-429A-BA11-F3179033C196}\InProcServer32,"ThreadingModel",,"Both"
+
+HKCR,CLSID\{241C022B-8D0B-447E-B8A6-525DAED49E4B},,,"Intel® Mux Renderer"
+HKCR,CLSID\{241C022B-8D0B-447E-B8A6-525DAED49E4B}\InProcServer32,,,%11%"\IntelWiDiMux64.dll"
+HKCR,CLSID\{241C022B-8D0B-447E-B8A6-525DAED49E4B}\InProcServer32,"ThreadingModel",,"Both"
+
+HKCR,CLSID\{0F0D27EA-8DDE-471A-B786-85B2444E2F55},,,"DDE Agent class"
+HKCR,CLSID\{0F0D27EA-8DDE-471A-B786-85B2444E2F55}\InProcServer32,,,%11%"\IntelWiDiDDEAgent64.dll"
+HKCR,CLSID\{0F0D27EA-8DDE-471A-B786-85B2444E2F55}\InProcServer32,"ThreadingModel",,"Both"
+
+HKCR,CLSID\{14E3BDA2-C480-4E09-8C71-A4A7031B341D},,,"WD Audio Filter"
+HKCR,CLSID\{14E3BDA2-C480-4E09-8C71-A4A7031B341D}\InProcServer32,,,%11%"\IntelWiDiAudioFilter64.dll"
+HKCR,CLSID\{14E3BDA2-C480-4E09-8C71-A4A7031B341D}\InProcServer32,"ThreadingModel",,"Both"
+
+HKCR,CLSID\{19E8E555-8374-4DC9-8FED-87C30AA74A52},,,"WD Silence Filter"
+HKCR,CLSID\{19E8E555-8374-4DC9-8FED-87C30AA74A52}\InProcServer32,,,%11%"\IntelWiDiSilenceFilter64.dll"
+HKCR,CLSID\{19E8E555-8374-4DC9-8FED-87C30AA74A52}\InProcServer32,"ThreadingModel",,"Both"
+
+[igfx_MC_DelSwSettings]
+HKR,, MiracastDriverName
+
+;=====================================================================
+; Common Device Settings
+;=====================================================================
+[igfx_SoftwareCommonSettings]
+HKR,, UserModeDriverGUID,       %REG_SZ%, "{6C4BE3D5-831A-42ED-AA62-2AEB34C8CBA4}"
+HKR,, MultifunctionSupported,   %REG_DWORD%,    1
+HKR,, VgaCompatible,            %REG_DWORD%,    0
+HKR,, NativeResolution,         %REG_DWORD%,    1
+HKR,, NativeBPP,                %REG_DWORD%,    1
+HKR,, ConfigID,                 %REG_DWORD%,    0
+HKR,, PC_Release_Major,         %REG_DWORD%,    15           ;Dummy value
+HKR,, PC_Release_Minor,         %REG_DWORD%,    26             ;
+HKR,, BIOSHPDSupport,           %REG_DWORD%,    00
+HKR,, EnableFakeTV,             %REG_DWORD%,    01
+HKR,, EnableFakeCRT,            %REG_DWORD%,    01
+HKR,, IntelDefaultPers,         %REG_DWORD%,    00
+HKR,, ApplyNativeMode,          %REG_DWORD%,    00
+HKR,, MPOFeatureEnable,         %REG_DWORD%,    01
+
+; Overlay Specific 
+HKR,, Disable_OverlayDSQualityEnhancement,  %REG_DWORD%,     0
+
+; Rotation Specific
+HKR,,   Display1_EnableRotation,    %REG_DWORD%,    0x1
+HKR,,   Display1_RotationCaps,      %REG_DWORD%,    0x7     ;Portrait, Inverted Landscape, Inverted Portrait
+HKR,,   Display2_RotationCaps,      %REG_DWORD%,    0x7     ;Portrait, Inverted Landscape, Inverted Portrait
+HKR,,   Display1_IndependentRotation,    %REG_DWORD%,    0x00
+HKR,,   Display1_EnableIndependentRotation,    %REG_DWORD%,    0x00
+HKR,,   Display1_EnableIDDC_WA,               %REG_DWORD%,    0x00
+HKR,,   RotationSPLCase,    %REG_DWORD%,    0x00
+HKR,,   SmoothRotationSupport,    %REG_DWORD%,    0x00
+HKR,,   Display_EnableSF,    %REG_DWORD%,    0x00
+HKR,,   Display_ReservePFForLFP,    %REG_DWORD%,    0x00
+
+; Event Manager Specific
+;HKR,,    DisplayPriority,        0x00000001,     0x08, 0x80, 0x01, 0x10, 0x04, 0x40, 0x02, 0x20 ;descending
+;HKR,,    EDIDDefaultXX,        %REG_DWORD%,    0x320
+;HKR,,    EDIDDefaultYY,        %REG_DWORD%,    0x258
+;HKR,,    EDIDDefaultRR,        %REG_DWORD%,    0x3c
+;HKR,,    EDIDDefaultBPP,        %REG_DWORD%,    0x20
+;HKR,,    LegacyDefaultXX,        %REG_DWORD%,    0x320
+;HKR,,    LegacyDefaultYY,        %REG_DWORD%,    0x258
+;HKR,,    LegacyDefaultRR,        %REG_DWORD%,    0x3c
+;HKR,,    LegacyDefaultBPP,        %REG_DWORD%,    0x20
+
+HKLM,"SYSTEM\CurrentControlSet\Control\GraphicsDrivers",UseXPModel,%REG_DWORD%,0
+HKLM,"SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Scheduler",EnablePreemption,%REG_DWORD%,1
+
+[igfx_MSI_HardwareDeviceSettings]   ; MSI Support
+HKR, "Interrupt Management", 0x00000010
+HKR, "Interrupt Management\MessageSignaledInterruptProperties", 0x00000010
+HKR, "Interrupt Management\MessageSignaledInterruptProperties", MSISupported, 0x00010001, 1
+
+[igfx_RemoveDeviceSettings]
+HKR,, VgaCompatible
+HKR,, NativeResolution
+HKR,, NativeBPP
+HKR,, ConfigID
+HKR,, PC_Release_Major
+HKR,, PC_Release_Minor
+HKR,, ApplyNativeMode
+HKR,, MPOFeatureEnable
+
+; Overlay Specific 
+HKR,, Disable_OverlayDSQualityEnhancement
+
+; Rotation Specific
+HKR,,   Display1_EnableRotation
+HKR,,   Display1_RotationCaps
+HKR,,   Display2_RotationCaps
+HKR,,   Display1_IndependentRotation
+HKR,,   Display1_EnableIndependentRotation
+HKR,,   Display1_EnableIDDC_WA
+HKR,,   RotationSPLCase
+HKR,,   SmoothRotationSupport
+
+; Event Manager Specific
+HKR,,    DisplayPriority
+HKR,,     EDIDDefaultXX
+HKR,,    EDIDDefaultYY
+HKR,,    EDIDDefaultRR
+HKR,,    EDIDDefaultBPP
+HKR,,    LegacyDefaultXX
+HKR,,    LegacyDefaultYY
+HKR,,    LegacyDefaultRR
+HKR,,    LegacyDefaultBPP
+
+HKR,,    AStatePersistence
+HKR,,    PerUserPersistence
+HKR,,    UseBIOSDataforDock
+HKR,,    HpDock
+HKR,,    TMM_Active
+HKR,,    RequestSig
+HKR,,    RequestedXRes
+HKR,,    RequestedYRes
+HKR,,    RequestedBPP
+HKR,,    RequestedRate
+
+HKR,,    HotKeyPersistence
+HKR,,    HotKeyPersistMDS
+HKR,,    LidPersistence
+HKR,,    DockPersistence
+HKR,,    HotPlugPersistence
+HKR,,    PowerPersistence
+HKR,,    EdidPersistence
+HKR,,    LFPAlwaysPrimary
+HKR,,    OpenGLInstalled
+
+;++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+;  Common RegKey Sections
+;  Many of the legacy RegKey sections have been combined into single sections called by 
+;  the Device Sections. The original old RegKey section names are  preserved for 
+;  documentation. Example  ; <-NonEDIDMode_AddSwSettings-> is the comment for 
+;  [NonEDIDMode_AddSwSettings]
+;  DO NOT touch these. DO NOT try to make them work as before.
+;++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+;=====================================================================
+; Common AddReg Section
+;=====================================================================
+[Common_AddSwSettings]
+
+; <-NonEDIDMode_AddSwSettings-> 
+HKR,, TotalDTDCount, %REG_DWORD%, 0      ; This shows number of DTDs to be used. ;  0-- Disable the feature.
+;Following keys have 20 bytes (18 byte DTD + 2 Byte flags)
+;the 2 bytes are as follows
+; First byte
+;Bit 0 -> 8Bpp Support Bit; 0-Disabled, 1-Enabled
+;Bit 1 -> 16Bpp Support Bit; 0-Disabled, 1-Enabled
+;Bit 2 -> 32Bpp Support Bit; 0-Disabled, 1-Enabled
+;Bit 3 ->	 Bit 3 Reserved for any new BPP mask.
+;Bit 4 -> Bit for DFP Support ; 0-Disabled, 1-Enabled
+;Bit 5 -> Bit for CRT Support ; 0-Disabled, 1-Enabled
+;Bit 6-7 -> Bits 7-6 Reserved for Device Masks, must be 0
+;Second Byte
+;Bit 0 -> DTD timing is added forcefully, even if timing is present in EDID.
+;Bit 1-7 -> Reserved Bits for any new masks
+HKR,, DTD_1,%REG_BINARY%, 01,1D,80,18,71,1C,16,20,58,2C,1A,00,00,00,00,00,00,86,37,01        ;1920x1080@60...Interlaced
+HKR,, DTD_2, %REG_BINARY%, 01,1D,80,D0,72,1C,16,20,10,2C,1A,80,00,00,00,00,00,86,37, 01        ;1920x1080@50...Interlaced
+HKR,, DTD_3,%REG_BINARY%, 01,1D,00,BC,52,D0,1E,20,B8,28,25,40,00,00,00,00,00,04,37, 01        ;1280x720@50....Non-interlaced
+HKR,, DTD_4, %REG_BINARY%, 01,1D,00,72,51,D0,1E,20,6E,28,25,00,00,00,00,00,00,06,37,01        ;1280x720@60....Non-interlaced
+HKR,, DTD_5,%REG_BINARY%, 00, 00, 00 ,00, 00, 00,00, 00, 00,00, 00, 00,00, 00, 00,00, 00, 00,00, 00    ;Fifth DTD
+
+; <-CRTHotPlugDefaultVrefVoltage_AddSwSettings->
+HKR,, Display1_EnableCRTHotPlugDefaultVrefVoltage,    %REG_DWORD%, 1      ; 1 - Enable(Default Value) and 0 - Disable(Customized Value)
+
+; <-DelayedDetectionForDP_AddSwSettings-> 
+HKR,, DelayedDetectionForDP,%REG_DWORD%, 500          ; Delay in ms Range - 0 - 1000
+
+; <-DelayedDetectionForHDMI_AddSwSettings-> 
+HKR,, DelayedDetectionForHDMI,%REG_DWORD%, 1000      ; Delay in ms Range - 0 - 1000
+
+;--ResendACTSignal_AddSwSettings--
+HKR,, ResendACTSignal,%REG_DWORD%, 1           ; 1 - Resend 0 - No Resend
+
+; <-EnableHDMIUnderScan_AddSwSettings->  
+HKR,, EnableHDMIUnderScan,%REG_DWORD%, 1        ; 1 - UnderScan and 0 - OverScan 
+
+; <-OEMStaticMode_AddSwSettings->
+HKR,, TotalStaticModes, %REG_DWORD%, 0    ; This shows number of Static modes to be used.
+;TotalStaticModes = 0-->Disable the feature.
+;Following keys have 8 bytes:
+; 2B XRes + 2B YRes
+; + 2B RRMask (Bit 0 - 60, 1 -70, 2 - 72, 3 - 75, 4 - 85,5 - 100,6 - 120,7-15 reserved)
+; + 1B BppMask(Bit 0 - 8bpp,1 - 16bpp,2 - 32bpp, 3-7 reserved)
+; + 1B reserved.
+; all values in Hex; l->low byte, h->high byte
+;Examples:
+;                                   xl xh yl yh rl rh bp Rv
+;HKR,, STATIC_MODE_1,%REG_BINARY%, 20,03,58,02,03,00,07,0F ;8x6 60,70
+;HKR,, STATIC_MODE_2,%REG_BINARY%, 20,03,58,02,20,00,04,0F ;8x6 100 : 32bpp
+
+; <-MediaRefreshRateMode_AddSwSettings->
+HKR,, MediaRefreshRateMask, %REG_DWORD%, 0 ; Mask to enable media refresh rates BIT0 - LFP BIT1-7 :Reserved
+
+; <-HDMI_VSI_AddSwSettings->
+HKR,, SPDIFVendorName,%REG_SZ%, "Intel" ; max 8 characters
+HKR,, SPDIFVendorDesc,%REG_SZ%, "9xxxx" ; max 16 characters
+
+; <-Underscan_AddSwSettings->
+;HDMI
+HKR,, Display1_AddUnderscanPercentageHDMI,%REG_DWORD%, 0  ; 0 - default 7.5% under scan and OEM's can give under scan like 8,9 an 10 ..
+
+; <-IncFixedSegWA_AddSwSettings->
+HKR,, IncreaseFixedSegment,%REG_DWORD%, 0   ; 0 - disabled, 1- enabled  
+      
+; <-DeepColorHDMI_AddSwSettings->
+HKR,, DeepColorHDMIDisable,%REG_DWORD%, 0 ; 0- Enable Deep Color, 1 - Disable Deep Color
+
+; <-WGFeature_AddSwSettings->
+HKR,, WideGamutFeatureEnable,%REG_DWORD%, 0x00 ; 0x01- Enable for LFP, 0x02 - Enable for DP, 0x04 - Enable for HDMI... 
+;  When Wide Gamut feature is enabled, xvYCC / Ycbcr is disabled on HDMI
+
+;<-NarrowGamut_AddSwSettings->
+HKR,,   NarrowGamutSplitGammaEnable,    %REG_DWORD%,    0x00 ;0x1 - Enable 0x0 - Disable 
+;For Enabling Split Gamma in Narrow Gamut Feature , by default its disabled
+
+; <-PdTogglingTimer_AddSwSettings->
+HKR,, PdTogglingTimerValue,%REG_DWORD%, 0xBF ;increasing the delay value.
+
+; <-eDPNoFLT_AddSwSettings
+;If this Registry is set to 1 then it will ignore the Fast Link Training and will always do Normal Link Training everytime
+HKR,, NoFastLinkTrainingForeDP, %REG_DWORD%, 1
+
+; <-ExtDPNoFLT_AddSwSettings->
+HKR,, NoFastLinkTrainingForExternalDP, %REG_DWORD%, 0
+
+; <-igfx_TPV_AddSwSettings
+HKR,, TPVSolutionEnabled,       %REG_DWORD%,    1
+HKR,, MAXViews,                 %REG_DWORD%,    2 
+HKR,, MAXDevicesInView,         %REG_DWORD%,    2 
+HKR,, MAXIntelDevicesActive,    %REG_DWORD%,    2 
+HKR,, MAXOtherDevicesActive,    %REG_DWORD%,    4
+HKR,, IsExtCloneSuppt,          %REG_DWORD%,    0
+
+ 
+; <-igfx_TPV_3Pipe_AddSwSettings
+HKR,, TPVSolutionEnabled,       %REG_DWORD%,    1
+HKR,, MAXViews,                 %REG_DWORD%,    3 
+HKR,, MAXDevicesInView,         %REG_DWORD%,    3 
+HKR,, MAXIntelDevicesActive,    %REG_DWORD%,    3 
+HKR,, MAXOtherDevicesActive,    %REG_DWORD%,    4
+HKR,, IsExtCloneSuppt,          %REG_DWORD%,    0
+
+; <-AsyncFlips_AddSwSettings->
+HKR,, Display1_DisableAsyncFlips,%REG_DWORD%, 0          ; 1 - Disable and 0 - Enable
+
+; <-DisableCommonUserInterface_AddSwSettings->
+;If this Registry key is set to 1 then CUI will not Loaded.
+HKR,, CUINotRequired, %REG_DWORD%, 0
+
+; <-Enable4KDisplay_AddSwSettings->
+HKR,, Enable4KDisplay,%REG_DWORD%, 0x01 ; 0x01- Enables 4K Display support, 0x00 - Disable 
+; bit 0 is for support and bit 1 is for enabling.
+HKR,, CollageModeFeature,%REG_DWORD%, 0x01; bit 0 indicates the feature support(default:supported), bit 1- indicates feature status in CUI(default:off)
+
+;--DriverInstallState_AddSwSettings--
+HKR,, Install_State, %REG_DWORD%, 0x1
+
+;--igfx_ForceVirtualDisplay_AddSwSettings--
+HKR,, ForceVirtualDisplay,                 %REG_DWORD%,    0
+;--igfx_MST_SideBandPollingDelay_AddSwSettings--
+HKR,, SideMsgPollingTimeOut100msecUnit,                 %REG_DWORD%,    25
+;--igfx_DP12WorkAroundFlags_AddSwSettings--
+HKR,, DP12WorkAroundFlags,                 %REG_DWORD%,    0
+
+;=====================================================================
+; Common Mobile AddReg Section
+;=====================================================================
+[Common_Mobile_AddSwSettings]
+; <-PNM_AddSwSettings->
+HKR,, PNMClkDeviation, %REG_DWORD%, 0   ;Clock deviation value which is multiplied by 10.
+HKR,, PNMFlags, %REG_DWORD%, 0   ; Bit0:Downward Deviation, Bit1: Upward Deviation. Bit2-31: Reserved.
+
+; <-General_AddSwSettings->
+HKR,, ModeEnumerationPreference,%REG_DWORD%, 0xFFFFFFFF     ; BitMask for Displays. If Set to 1, it indicates OEM Mode is preferred over EDID.
+; Default Value is OEM is preferred over EDID
+; Bit 0- CRT:Bit 2- DFP:Bit 1 and 3 reserved.
+
+; <-PwrCons_DPS_AddSwSettings->
+HKR,, DPSCheckboxDefault,%REG_DWORD%, 0x1
+HKR,, DPSBaseLoRRValue,%REG_DWORD%, 0x0
+HKR,, Display1_DPSPanel_Type,%REG_DWORD%, 0xFF ;Normal/Static DRRS = 0, Seamless = 2, or Disable INF option = 0xFF
+HKR,, DPSMotionArtifactMitigation,%REG_DWORD%, 0x1
+HKR,, SupportForStaticDRRS,%REG_DWORD%, 0x0
+
+; <-DynamicMediaRefreshRate_AddSwSettings->
+HKR,, MediaRefreshRateSupport,%REG_DWORD%, 0x3F     ;  bit7: reserved(0), bit6: reserved(0), bit5: 60 Hz , bit4: 50 Hz
+                                                    ;  bit3: 48 Hz, bit2: 30 Hz, bit1: 25 Hz, bit0: 24 Hz
+
+;=====================================================================
+; Common Desktop AddReg Section
+;=====================================================================
+[Common_DT_AddSwSettings]
+; <-FakeEDID_AddSwSettings->
+;EDID modified with private DTD for 357MHz max pixel rate, for eDP on Port D
+HKR,, FakeEDID_14_0_af0d_1723,%REG_BINARY%,0,FF,FF,FF,FF,FF,FF,0,D,AF,23,17,0,0,0,0,2,15,1,4,95,26,15,78,2,D1,F5,93,5D,59,90,26,1D,50,54,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1D,36,80,A0,70,38,1E,40,2E,1E,24,0,7E,D7,10,0,0,18,0,0,0,5,0,74,8B,80,50,70,38,97,41,8,40,6,0,0,0,0,0,FE,0,43,4D,49,A,20,20,20,20,20,20,20,20,20,0,0,0,FE,0,4E,31,37,33,48,48,46,2D,45,32,31,20,20,0,39
+HKR,, ReadEDIDFromRegistry, %REG_DWORD%, 1
+
+;=====================================================================
+; Common DelReg Section
+;=====================================================================
+[Common_DelSwSettings]
+
+; <-NonEDIDMode_DelSwSettings 
+HKR,, TotalDTDCount
+HKR,, DTD_1
+HKR,, DTD_2
+HKR,, DTD_3
+HKR,, DTD_4
+HKR,, DTD_5
+; <-CRTHotPlugDefaultVrefVoltage_DelSwSettings 
+HKR,, Display1_EnableCRTHotPlugDefaultVrefVoltage
+
+; <-DelayedDetectionForDP_DelSwSettings 
+HKR,, DelayedDetectionForDP
+
+; <-DelayedDetectionForHDMI_DelSwSettings 
+HKR,, DelayedDetectionForHDMI
+
+;--ResendACTSignal_DelSwSettings--
+HKR,, ResendACTSignal
+
+; <-EnableHDMIUnderScan_DelSwSettings  
+HKR,, EnableHDMIUnderScan 
+
+; <-INFVBTOverride_DelSwSettings 
+HKR,, INF_VBT_Override_EnableFeature
+
+; <-OEMStaticMode_DelSwSettings 
+;HKR,, STATIC_MODE_1
+;HKR,, STATIC_MODE_2
+
+; <-MediaRefreshRateMode_DelSwSettings 
+HKR,, MediaRefreshRateMask
+
+; <-HDMI_VSI_DelSwSettings 
+HKR,, SPDIFVendorName
+HKR,, SPDIFVendorDesc
+
+; <-HotPlug_DelSwSettings 
+HKR,, Display1_DVIHotPlugWAFlag
+
+; <-Underscan_DelSwSettings 
+HKR,, Display1_AddUnderscanPercentageHDMI
+
+; <-IncFixedSegWA_DelSwSettings 
+HKR,, IncreaseFixedSegment
+
+; <-DeepColorHDMI_DelSwSettings 
+HKR,, DeepColorHDMIDisable
+
+; <-WGFeature_DelSwSettings 
+HKR,, WideGamutFeatureEnable
+
+;<-NarrowGamut_DelSwSettings>
+HKR,,   NarrowGamutSplitGammaEnable
+
+; <-PdTogglingTimer_DelSwSettings 
+HKR,, PdTogglingTimerValue
+
+; <-DualLFPRCR_DelSwSettings 
+HKR,, DualLFPEnable
+
+; <-eDPNoFLT_DelSwSettings
+HKR,, NoFastLinkTrainingForeDP
+
+; <-ExtDPNoFLT_DelSwSettings->
+HKR,, NoFastLinkTrainingForExternalDP
+
+; <-igfx_TPV_DelSwSettings
+HKR,, TPVSolutionEnabled
+HKR,, MAXViews
+HKR,, MAXDevicesInView
+HKR,, MAXIntelDevicesActive
+HKR,, MAXOtherDevicesActive
+HKR,, IsExtCloneSuppt
+
+
+; <-igfx_TPV_3Pipe_DelSwSettings
+HKR,, TPVSolutionEnabled
+HKR,, MAXViews
+HKR,, MAXDevicesInView
+HKR,, MAXIntelDevicesActive
+HKR,, MAXOtherDevicesActive
+HKR,, IsExtCloneSuppt
+
+; <-AsyncFlips_DelSwSettings 
+HKR,, Display1_DisableAsyncFlips
+
+; <-DisableCommonUserInterface_DelSwSettings 
+HKR,, CUINotRequired
+
+; <-Enable4KDisplay_DelSwSettings 
+HKR,, Enable4KDisplay
+HKR,, CollageModeFeature
+
+;--DriverInstallState_DelSwSettings--
+HKR,, Install_State
+
+;--igfx_ForceVirtualDisplay_DelSwSettings--
+HKR,, ForceVirtualDisplay
+;--igfx_MST_SideBandPollingDelay_DelSwSettings--
+HKR,, SideMsgPollingTimeOut100msecUnit
+;--igfx_DP12WorkAroundFlags_DelSwSettings--
+HKR,, DP12WorkAroundFlags
+
+;=====================================================================
+; Common Mobile DelReg Section
+;=====================================================================
+[Common_Mobile_DelSwSettings]
+; <-PNM_DelSwSettings 
+HKR,, PNMClkDeviation
+HKR,, PNMFlags
+
+; <-PwrCons_DPS_DelSwSettings 
+HKR,, DPSCheckboxDefault
+HKR,, DPSControlMode
+HKR,, DPSBaseLoRRValue
+HKR,, Display1_DPSPanel_Type
+HKR,, DPSMotionArtifactMitigation
+HKR,, SupportForStaticDRRS
+
+; <-DynamicMediaRefreshRate_DelSwSettings
+HKR,, MediaRefreshRateSupport
+
+; <-FakeISV_DelSwSettings 
+HKR,, FakeISV
+
+; <-General_DelSwSettings 
+HKR,, ModeEnumerationPreference
+
+;=====================================================================
+; Common Desktop DelReg Section
+;=====================================================================
+[Common_DT_DelSwSettings]
+; <-FakeEDID_DelSwSettings 
+HKR,, FakeEDID_14_0_af0d_1723
+HKR,, ReadEDIDFromRegistry
+
+;=====================================================================
+;  Device Specific RegKeys Section
+;=====================================================================
+[Enable3DContexts_IVBD0_AddSwSettings]
+; Workstation apps settings
+HKR,, @acad.exe, %REG_DWORD%, 1
+HKR,, @MstnBenchmark.exe, %REG_DWORD%, 1
+; Game apps settings
+HKR,, SupportAIL, %REG_DWORD%, 1
+HKR,, @fifa.exe, %REG_DWORD%, 1
+HKR,, @mnc.exe, %REG_DWORD%, 1
+HKR,, @bf3.exe, %REG_DWORD%, 1
+HKR,, @bf2.exe, %REG_DWORD%, 1
+HKR,, @CivilizationV_DX11.exe, %REG_DWORD%, 1
+HKR,, @NFS11.exe, %REG_DWORD%, 1
+HKR,, @RE6.exe, %REG_DWORD%, 1
+HKR,, @3dsmax.exe, %REG_DWORD%, 1
+HKR,, @SSFIV.exe, %REG_DWORD%, 1
+HKR,, @CoJGunslinger.exe, %REG_DWORD%, 1
+HKR,, @F1_2012.exe, %REG_DWORD%, 1
+HKR,, @Dishonored.exe, %REG_DWORD%, 1
+HKR,, @dota.exe, %REG_DWORD%, 1
+HKR,, @AAGame.exe, %REG_DWORD%, 1
+HKR,, @Borderlands2.exe, %REG_DWORD%, 1
+HKR,, @Halo2.exe, %REG_DWORD%, 1
+HKR,, @gta_sa.exe, %REG_DWORD%, 1
+
+[Enable3DContexts_IVBD0_DelSwSettings]
+; Workstation apps settings
+HKR,, @acad.exe 
+HKR,, @MstnBenchmark.exe
+; Game apps settings
+HKR,, SupportAIL
+HKR,, @fifa.exe 
+HKR,, @mnc.exe
+HKR,, @bf3.exe
+HKR,, @bf2.exe
+HKR,, @CivilizationV_DX11.exe 
+HKR,, @NFS11.exe 
+HKR,, @RE6.exe 
+HKR,, @3dsmax.exe 
+HKR,, @SSFIV.exe 
+HKR,, @CoJGunslinger.exe 
+HKR,, @F1_2012.exe, %REG_DWORD%
+HKR,, @Dishonored.exe, %REG_DWORD%
+HKR,, @dota.exe, %REG_DWORD%
+HKR,, @AAGame.exe, %REG_DWORD%
+HKR,, @Borderlands2.exe, %REG_DWORD%
+HKR,, @Halo2.exe, %REG_DWORD%
+HKR,, @gta_sa.exe, %REG_DWORD%
+
+[Enable3DContexts_IVBM0_AddSwSettings]
+; Workstation apps settings
+HKR,, @acad.exe, %REG_DWORD%, 1
+HKR,, @MstnBenchmark.exe, %REG_DWORD%, 1
+
+; Game apps settings
+HKR,, SupportAIL, %REG_DWORD%, 1
+HKR,, @fifa.exe, %REG_DWORD%, 1
+HKR,, @mnc.exe, %REG_DWORD%, 1
+HKR,, @bf3.exe, %REG_DWORD%, 1
+HKR,, @bf2.exe, %REG_DWORD%, 1
+HKR,, @CivilizationV_DX11.exe, %REG_DWORD%, 1
+HKR,, @NFS11.exe, %REG_DWORD%, 1
+HKR,, @RE6.exe, %REG_DWORD%, 1
+HKR,, @3dsmax.exe, %REG_DWORD%, 1
+HKR,, @SSFIV.exe, %REG_DWORD%, 1
+HKR,, @CoJGunslinger.exe, %REG_DWORD%, 1
+HKR,, @F1_2012.exe, %REG_DWORD%, 1
+HKR,, @Dishonored.exe, %REG_DWORD%, 1
+HKR,, @dota.exe, %REG_DWORD%, 1
+HKR,, @AAGame.exe, %REG_DWORD%, 1
+HKR,, @Borderlands2.exe, %REG_DWORD%, 1
+HKR,, @Halo2.exe, %REG_DWORD%, 1
+HKR,, @gta_sa.exe, %REG_DWORD%, 1
+
+[Enable3DContexts_IVBM0_DelSwSettings]
+; Workstation apps settings
+HKR,, @acad.exe 
+HKR,, @MstnBenchmark.exe
+
+; Game apps settings
+HKR,, SupportAIL
+HKR,, @fifa.exe 
+HKR,, @mnc.exe
+HKR,, @bf3.exe
+HKR,, @bf2.exe
+HKR,, @CivilizationV_DX11.exe 
+HKR,, @NFS11.exe 
+HKR,, @RE6.exe 
+HKR,, @3dsmax.exe 
+HKR,, @SSFIV.exe 
+HKR,, @CoJGunslinger.exe 
+HKR,, @F1_2012.exe, %REG_DWORD%
+HKR,, @Dishonored.exe, %REG_DWORD%
+HKR,, @dota.exe, %REG_DWORD%
+HKR,, @AAGame.exe, %REG_DWORD%
+HKR,, @Borderlands2.exe, %REG_DWORD%
+HKR,, @Halo2.exe, %REG_DWORD%
+HKR,, @gta_sa.exe, %REG_DWORD%
+
+[XVYCCFeature_AddSwSettings]
+HKR,, XVYCCFeatureEnable,%REG_DWORD%, 0x01 ; 0x00- Disable, 0x01 - Enable... 
+                       ; When XVYCC feature is enabled, on corresponding display Hue and Saturation feature is disabled
+[XVYCCFeature_DelSwSettings]
+HKR,, XVYCCFeatureEnable
+
+[AUDIOWOVIDEOSupport_AddSwSettings]
+HKR,, AudioWoVideoSupport,%REG_DWORD%, 0x01 ; 0x01- Enable, 0x00 - Disable
+HKR,, AudioWoVideoStatus,%REG_DWORD%, 0x00 ; 0x01- Enable, 0x00 - Disable 
+
+[AUDIOWOVIDEOSupport_DelSwSettings]
+HKR,, AudioWoVideoSupport
+HKR,, AudioWoVideoStatus
+
+[AUDIOPERSISTENCE_AddSwSettings]
+HKR,, DefaultAudioPolicyForClone,%REG_DWORD%, 0x01  ; 0x01- Cloned Audio Policy, 0x02 - Independent Audio Policy
+HKR,, DefaultAudioPolicyForEDS,%REG_DWORD%, 0x02     ; 0x01- Cloned Audio Policy, 0x02 - Independent Audio Policy
+HKR,, DriverUpgradeKey,%REG_DWORD%, 0x01                  ; 0x01 - Driver Upgrade , Other values - Reboot
+HKR,, AudioPointAggregationDelay,%REG_DWORD%, 0x0F ; Delay in ms
+HKR,, BasicAudioSupportForHDMI,%REG_DWORD%, 0x0    ; Default is 0. OEMs to make it one to explicitly check for this bit.
+HKR,, AudioControllerEnableDelay,%REG_DWORD%, 0x1F4 ;Delay in ms
+HKR,, AudioDisableInCSSupport,%REG_DWORD%, 0x0 ; 0x0 - No audio disabling in CS. 0x1 - OEMS have to explicitly set it to 1.
+
+[AUDIOPERSISTENCE_DelSwSettings]
+HKR,, DefaultAudioPolicyForClone
+HKR,, DefaultAudioPolicyForEDS
+HKR,, DriverUpgradeKey
+HKR,, AudioPointAggregationDelay
+HKR,, BasicAudioSupportForHDMI
+HKR,, AudioControllerEnableDelay
+HKR,, AudioDisableInCSSupport
+
+[AudioLPE_WA_AddSwSettings]
+HKR,, Audio_MultiMonitorWA,%REG_DWORD%, 0x0 ; 0x0 - Generic . 0x1 - OEMS have to explicitly set it to 1 for VGA/HDMI docking issue 
+
+[AudioLPE_WA_DelSwSettings]
+HKR,, Audio_MultiMonitorWA
+
+[AUDIO_DT_WA_AddSwSettings]
+HKR,, KeepAudioHwEnableInDT,%REG_DWORD%, 0x00 ; 0x01- Enable, 0x00 - Disable
+
+[AUDIO_DT_WA_DelSwSettings]
+HKR,, KeepAudioHwEnableInDT
+
+[AvoidPPSOutsideModeSet_AddSwSettings]
+HKR,, AvoidPPSOutsideModeSet, %REG_DWORD%, 0x1 
+
+[AvoidPPSOutsideModeSet_DelSwSettings]
+HKR,, AvoidPPSOutsideModeSet
+
+[PwrCons_IVB_AddSwSettings]
+HKR,, FeatureTestControl,%REG_DWORD%, 0xF000
+
+[DisplayOptimization_IVB_AddSwSettings]
+;BIT0: Fastmodeset,  BIT1 : T3 Optimization, BIT2 : Power off optimization
+HKR,, DisplayOptimizations, %REG_DWORD%, 0x01
+
+[DisplayDPP_IVB_AddSwSettings]
+HKLM,"SOFTWARE\Intel\IGFX\DPP","SupportedDPP",%REG_DWORD%, 0x00
+
+[DisplayDPP_IVB_DelSwSettings]
+HKLM,"SOFTWARE\Intel\IGFX\DPP" 
+
+[DualLFPRCR_AddSwSettings]
+;If this Registry key is set to 1 then dual LFP panels will be enabled.
+HKR,, DualLFPEnable, %REG_DWORD%, 0
+
+[DualLFPRCR_DelSwSettings]
+HKR,, DualLFPEnable
+
+[PwrCons_VLV2_AddSwSettings]
+HKR,, FeatureTestControl,%REG_DWORD%, 0xF000 
+
+[DisplayOptimization_VLV2_AddSwSettings]
+;BIT0: Fastmodeset,  BIT1 : T3 Optimization, BIT2 : Power off optimization
+HKR,, DisplayOptimizations, %REG_DWORD%, 0x19 
+
+[AsyncFlips_VLV2_AddSwSettings]
+HKR,, Display1_DisableAsyncFlips,%REG_DWORD%, 1          ; 1 - Disable and 0 - Enable
+
+[AsyncFlips_VLV2_DelSwSettings]
+HKR,, Display1_DisableAsyncFlips
+
+[ScalerToHDMI_VLV2_AddSwSettings]
+HKR,, ScalerToHDMI_Enable,%REG_DWORD%, 0          ; 0 - Disable and 1 - Enable
+
+[ScalerToHDMI_VLV2_DelSwSettings]
+HKR,, ScalerToHDMI_Enable
+
+[PwrCons_HSW_AddSwSettings]
+HKR,, FeatureTestControl,%REG_DWORD%, 0xC200  ; Enable FBC, BLC, DPST, ALS, DRRS, RS, BLC DDI, Turbo, CxSR, PSR, DFPS, ADT
+
+[DisplayOptimization_HSW_AddSwSettings]
+;BIT0: Fastmodeset,  BIT1 : T3 Optimization, BIT2 : Power off optimization
+HKR,, DisplayOptimizations, %REG_DWORD%, 0x1d 
+
+[AllowDeepCStates_AddSwSettings]
+;BIT0: Allow Deep C States
+HKR,, AllowDeepCStates, %REG_DWORD%, 0x1 
+
+[DisplayDPP_HSW_AddSwSettings]
+HKLM,"SOFTWARE\Intel\IGFX\DPP","NumApps",%REG_DWORD%, 0x01 ; uncomment the below instructions if more apps are required, also change the NumApps value accordingly
+HKLM,"SOFTWARE\Intel\IGFX\DPP","ApplicationName1",%REG_SZ%, "blankd2d.exe"
+;HKLM,"SOFTWARE\Intel\IGFX\DPP","ApplicationName2",%REG_SZ%, "blankd2d1.exe"
+;HKLM,"SOFTWARE\Intel\IGFX\DPP","ApplicationName3",%REG_SZ%, "blankd2d2.exe"
+;HKLM,"SOFTWARE\Intel\IGFX\DPP","ApplicationName4",%REG_SZ%, "blankd2d3.exe"
+HKLM,"SOFTWARE\Intel\IGFX\DPP","SupportedDPP",%REG_DWORD%, 0x01
+HKLM,"SOFTWARE\Intel\IGFX\DPP","SupportedCustomLUT",%REG_DWORD%, 0x01
+HKLM,"SOFTWARE\Intel\IGFX\DPP","EnabledDPP",%REG_DWORD%, 0x00
+HKLM,"SOFTWARE\Intel\IGFX\DPP","EnabledManualMode",%REG_DWORD%, 0x00	
+HKLM,"SOFTWARE\Intel\IGFX\DPP","AmbientKelvin",%REG_DWORD%, 0x1964		;Default value 6500
+HKLM,"SOFTWARE\Intel\IGFX\DPP","AmbientLux",%REG_DWORD%, 0x12C			;Default value 300
+HKLM,"SOFTWARE\Intel\IGFX\DPP","Brightness",%REG_DWORD%, 0x64			;Default value 100
+HKLM,"SOFTWARE\Intel\IGFX\DPP","SkinTone",%REG_DWORD%, 0x64			;Default value 100
+
+[DisplayDPP_HSW_DelSwSettings]
+HKLM,"SOFTWARE\Intel\IGFX\DPP" 
+
+[AlternateScramblerSupport_HSW_AddSwSettings]
+HKR,, AlternateScramblerSupport, %REG_DWORD%, 0x00
+
+[AlternateScramblerSupport_HSW_DelSwSettings]
+HKR,, AlternateScramblerSupport
+
+[EnableDetachableEDPSupport_HSW_AddSwSettings]
+HKR,, EnableDetachableEDPSupport, %REG_DWORD%, 0x00
+
+[EnableDetachableEDPSupport_HSW_DelSwSettings]
+HKR,, EnableDetachableEDPSupport
+
+[Compliance_HSW_AddSwSettings]
+HKR,, EnableDitheringOn6bpc, %REG_DWORD%, 0x00
+
+[Compliance_HSW_DelSwSettings]
+HKR,, EnableDitheringOn6bpc
+
+[AllowDeepCStates_DelSwSettings]
+HKR,, AllowDeepCStates
+[TiledDisplay_AddSwSettings]
+HKR,, TiledDisplaySupport,%REG_DWORD%, 0x01; 0x01- Enable ; 0x0 - disable
+
+[TiledDisplay_DelSwSettings]
+HKR,, TiledDisplaySupport
+
+
+[PwrCons_Generic_DelSwSettings]
+HKR,, FeatureTestControl
+
+[PwrCons_UserPolicy_DelSwSettings]
+HKR,, ACPowerPolicyVersion
+HKR,, DCPowerPolicyVersion
+HKR,, PowerAcPolicy
+HKR,, PowerDcPolicy
+HKR,, ACUserPreferencePolicy
+HKR,, DCUserPreferencePolicy
+HKR,, ACSettingIndex
+HKR,, DCSettingIndex
+HKR,, TurboAcPolicy
+HKR,, TurboDcPolicy
+HKR,, PowerDpstAggressivenessLevel
+HKR,, PowerGpsAggressivenessLevel
+
+[DisplayOptimization_Generic_DelSwSettings]
+HKR,, DisplayOptimizations
+;
+; Auto Notebook\Slate Convertible Specific Settings
+;
+[igfx_SLT_NB_AddSwSettings]
+;HKR,, ConvertibleSupport,       %REG_DWORD%,    0
+;HKR,, KeySltDockSupport,        %REG_DWORD%,    0
+;HKR,, KeyButtonSupport,         %REG_DWORD%,    0
+
+[igfx_SLT_NB_DelSwSettings]
+;HKR,, ConvertibleSupport
+;HKR,, KeySltDockSupport
+;HKR,, KeyButtonSupport
+
+;=====================================================================
+; End Device specific settings
+;=====================================================================
+
+;=====================================================================
+; Source file information
+;=====================================================================
+[SourceDisksNames]
+1 = %DiskId%
+
+[SourceDisksFiles]
+igdkmd64.sys  = 1
+iglhxs64.vp = 1
+iglhxo64.vp = 1
+iglhxc64.vp = 1
+iglhxg64.vp = 1
+iglhxo64_dev.vp = 1
+iglhxc64_dev.vp = 1
+iglhxg64_dev.vp = 1
+iglhxa64.vp = 1
+iglhxa64.cpa = 1
+iglhcp64.dll = 1
+iglhcp32.dll = 1
+iglhsip64.dll = 1
+iglhsip32.dll = 1
+IntelCpHeciSvc.exe = 1
+
+difx64.exe = 1
+igxpco64.dll = 1
+IccLibDll_x64.dll = 1
+igfxcmrt32.dll = 1
+igfxcmrt64.dll = 1
+igfx11cmrt32.dll = 1
+igfx11cmrt64.dll = 1
+igfxcmjit32.dll = 1
+igfxcmjit64.dll = 1
+igdde64.dll = 1
+igdde32.dll = 1
+
+igfxDH.dll = 1
+igfxDHLib.dll = 1
+igfxDHLibv2_0.dll = 1
+igfxDI.dll = 1
+igfxDILib.dll = 1
+igfxDILibv2_0.dll = 1
+igfxLHM.dll = 1
+igfxLHMLib.dll = 1
+igfxLHMLibv2_0.dll = 1
+igfxEM.exe = 1
+igfxEMLib.dll = 1
+igfxEMLibv2_0.dll = 1
+GfxUIEx.exe = 1
+Gfxv4_0.exe = 1
+Gfxv4_0.exe.config  = 1
+Gfxv2_0.exe = 1
+Gfxv2_0.exe.config  = 1
+MetroIntelGenericUIFramework.dll = 1
+igfxCUIServicePS.dll = 1
+igfxCUIService.exe = 1
+igfxCPL.cpl = 1
+igfxTray.exe = 1
+igfxDTCM.dll = 1
+igfxHK.exe = 1
+igfxOSP.dll = 1
+igfxext.exe = 1
+igfxexps.dll = 1
+igfxexps32.dll = 1
+DPTopologyApp.exe = 1
+DPTopologyApp.exe.config = 1
+CustomModeApp.exe = 1
+CustomModeApp.exe.config = 1
+DPTopologyAppv2_0.exe = 1
+DPTopologyAppv2_0.exe.config = 1
+CustomModeAppv2_0.exe = 1
+CustomModeAppv2_0.exe.config = 1
+resARA.cui = 1
+resCHS.cui = 1
+resCHT.cui = 1
+resCSY.cui = 1
+resDAN.cui = 1
+resDEU.cui = 1
+resELL.cui = 1
+resENU.cui = 1
+resESN.cui = 1
+resFIN.cui = 1
+resFRA.cui = 1
+resHEB.cui = 1
+resHRV.cui = 1
+resHUN.cui = 1
+resITA.cui = 1
+resJPN.cui = 1
+resKOR.cui = 1
+resNLD.cui = 1
+resNOR.cui = 1
+resPLK.cui = 1
+resPTB.cui = 1
+resPTG.cui = 1
+resROM.cui = 1
+resRUS.cui = 1
+resSKY.cui = 1
+resSLV.cui = 1
+resSVE.cui = 1
+resTHA.cui = 1
+resTRK.cui = 1
+
+
+ig7icd64.dll = 1
+ig7icd32.dll = 1
+
+
+ig75icd32.dll = 1
+ig75icd64.dll = 1
+
+
+
+
+igd10iumd32.dll = 1
+igd10iumd64.dll = 1
+igdusc32.dll = 1
+igdusc64.dll = 1
+igdmd32.dll = 1
+igdmd64.dll = 1
+
+igdumdim32.dll = 1
+igdumdim64.dll = 1
+igdail32.dll = 1
+igdail64.dll = 1
+
+Intel_OpenCL_ICD32.dll = 1
+Intel_OpenCL_ICD64.dll = 1
+IntelOpenCL64.dll = 1
+igdbcl64.dll = 1
+igdrcl64.dll = 1
+igdfcl64.dll = 1
+IntelOpenCL32.dll = 1
+igdbcl32.dll = 1
+igdrcl32.dll = 1
+igdfcl32.dll = 1
+
+ocl_cpu_llvm_release_license.txt = 1
+ocl_cpu_readme.txt = 1
+ocl_cpu_version.ini = 1
+Intel_OpenCL_ICD64.dll = 1
+ocl_cpu_IntelOpenCL64.dll = 1
+ocl_cpu_task_executor64.dll = 1
+ocl_cpu_OclCpuBackend64.dll = 1
+ocl_cpu_intelocl64.dll = 1
+ocl_cpu_cpu_device64.dll = 1
+ocl_cpu_clbltfnh8.rtl = 1
+ocl_cpu_clbltfnh8_img_cbk.o = 1
+ocl_cpu_clbltfnh8_img_cbk.rtl = 1
+ocl_cpu_clbltfne9.rtl = 1
+ocl_cpu_clbltfne9_img_cbk.o = 1
+ocl_cpu_clbltfne9_img_cbk.rtl = 1
+ocl_cpu_clbltfnl9.rtl = 1
+ocl_cpu_clbltfnl9_img_cbk.o = 1
+ocl_cpu_clbltfnl9_img_cbk.rtl = 1
+ocl_cpu_clang_compiler64.dll = 1
+ocl_cpu___ocl_svml_h8.dll = 1
+ocl_cpu___ocl_svml_e9.dll = 1
+ocl_cpu___ocl_svml_l9.dll = 1
+ocl_cpu_tbbmalloc64.dll = 1
+ocl_cpu_tbb64.dll = 1
+Intel_OpenCL_ICD32.dll = 1
+ocl_cpu_IntelOpenCL32.dll = 1
+ocl_cpu_task_executor32.dll = 1
+ocl_cpu_OclCpuBackend32.dll = 1
+ocl_cpu_intelocl32.dll = 1
+ocl_cpu_cpu_device32.dll = 1
+ocl_cpu_clbltfnn8.rtl = 1
+ocl_cpu_clbltfnn8_img_cbk.o = 1
+ocl_cpu_clbltfnn8_img_cbk.rtl = 1
+ocl_cpu_clbltfng9.rtl = 1
+ocl_cpu_clbltfng9_img_cbk.o = 1
+ocl_cpu_clbltfng9_img_cbk.rtl = 1
+ocl_cpu_clbltfns9.rtl = 1
+ocl_cpu_clbltfns9_img_cbk.o = 1
+ocl_cpu_clbltfns9_img_cbk.rtl = 1
+ocl_cpu_clang_compiler32.dll = 1
+ocl_cpu___ocl_svml_n8.dll = 1
+ocl_cpu___ocl_svml_g9.dll = 1
+ocl_cpu___ocl_svml_s9.dll = 1
+ocl_cpu_tbbmalloc32.dll = 1
+ocl_cpu_tbb32.dll = 1
+
+libmfxhw32.dll = 1
+mfxplugin32_hw.dll = 1
+mfx_mft_h264vd_w7_32.dll = 1
+mfx_mft_h264ve_w7_32.dll = 1
+mfx_mft_h264ve_32.dll = 1
+mfx_mft_mjpgvd_w7_32.dll = 1
+mfx_mft_mp2vd_w7_32.dll = 1
+mfx_mft_vc1vd_w7_32.dll = 1
+mfx_mft_vpp_w7_32.dll = 1
+m_w7_32.vp = 1
+v1_w7_32.vp = 1
+vp_w7_32.vp = 1
+c_w7_32.cpa = 1
+cpa_w7_32.vp = 1
+dev_w7_32.vp = 1
+h_w7_32.vp = 1
+he_w7_32.vp = 1
+mj_w7_32.vp = 1
+c_32.cpa = 1
+cpa_32.vp = 1
+dev_32.vp = 1
+he_32.vp = 1
+mj_32.vp = 1
+libmfxhw64.dll = 1
+mfxplugin64_hw.dll = 1
+mfx_mft_h264vd_w7_64.dll  = 1
+mfx_mft_h264ve_w7_64.dll = 1
+mfx_mft_mjpgvd_w7_64.dll = 1
+mfx_mft_mp2vd_w7_64.dll  = 1
+mfx_mft_vc1vd_w7_64.dll = 1
+mfx_mft_vpp_w7_64.dll = 1 
+m_w7_64.vp = 1	
+v1_w7_64.vp = 1	
+vp_w7_64.vp = 1	
+c_w7_64.cpa = 1	
+cpa_w7_64.vp = 1	
+dev_w7_64.vp = 1	
+h_w7_64.vp = 1	
+he_w7_64.vp = 1
+mj_w7_64.vp = 1
+mfx_mft_h264ve_64.dll = 1
+mfx_mft_mjpgvd_64.dll = 1
+mfx_mft_mjpgvd_32.dll = 1
+he_64.vp = 1
+c_64.cpa = 1
+cpa_64.vp = 1
+dev_64.vp = 1
+mj_64.vp = 1
+
+IntelWiDiMCUMD64.dll = 1
+IntelWiDiSecureSourceFilter64.dll = 1
+IntelWiDiAAC64.dll = 1
+IntelWiDiMux64.dll = 1	
+IntelWiDiDDEAgent64.dll = 1
+IntelWiDiAudioFilter64.dll = 1
+IntelWiDiUtils64.dll = 1
+IntelWiDiLogServer64.dll = 1
+IntelWiDiWinNextAgent64.dll = 1
+IntelWiDiSilenceFilter64.dll = 1
+IntelWiDiVAD64.exe = 1
+IntelWiDiUMS64.exe = 1
+
+;
+; Start CUI Registry Sections
+;
+[CUI.AddReg]
+;Add INTEL/CUI keys
+HKLM,"Software\INTEL"
+HKLM,%DisplayKey%
+HKLM,%CUIDeviceIndependentKey%
+
+HKLM, "%CUIDeviceIndependentKey%","Inst",%REG_DWORD%,1
+
+;HKLM,"%CUIDeviceIndependentKey%\igfxdev","MaxSuppXX",%REG_DWORD%,800
+;HKLM,"%CUIDeviceIndependentKey%\igfxdev","MaxSuppYY",%REG_DWORD%,480
+
+; Device Independent registry location
+HKCR,"CLSID\{280A8F40-E382-11D2-B561-00A0C92E6848}",,,%CUIDeviceIndependentKey%
+
+; Hide Graphics Property String for SG
+HKLM,"%CUIDeviceIndependentKey%\igfxpph\resources","3060",%REG_SZ%,""
+HKLM,"%CUIDeviceIndependentKey%\igfxpph\resources","3061",%REG_SZ%,""
+
+;Enable STE value by default
+HKLM,"%CUIDeviceIndependentKey%\Media","EnableSTE",%REG_DWORD%,0x1
+
+;Enable ACE value by default
+HKLM,"%CUIDeviceIndependentKey%\Media","EnableACE",%REG_DWORD%,0x1
+
+;Set hot keys state
+HKLM,"%CUIDeviceIndependentKey%\HotKeys","HotKeyState",%REG_DWORD%,0x1
+
+;Intel Application Name
+HKLM,"%CUIDeviceIndependentKey%\igfxcfg\resources","Application",%REG_SZ%,"GfxUIEx.exe"
+
+;Enable Custom Resolutions by default
+HKLM,"%CUIDeviceIndependentKey%\CustomResolutions","ShowCustomResolutions",%REG_DWORD%,0x1
+
+; Add all Customization changes here- Start
+;Removal of Image Stabilization feature in CUI
+HKLM,"%CUIDeviceIndependentKey%\igfxcfg\resources","MediaImageEnhIS",%REG_SZ%,""
+; Add all Customization changes here- END
+HKLM,"%CUIDeviceIndependentKey%\igfxtray\TrayIcon","ShowTrayIcon",%REG_DWORD%,1
+; tray resource
+HKLM,"%CUIDeviceIndependentKey%\igfxtray","ShowOptimalBalloon",%REG_DWORD%,1
+; Virtual Keyboard
+HKLM,"%CUIDeviceIndependentKey%\virtualKeyboard","ShowVirtualKeyBoard",%REG_DWORD%,0
+;CUI Aspect Scaling hotkey expansion RCR 942979
+HKLM,"%CUIDeviceIndependentKey%\hkcmd","ExpansionAllDisplay",%REG_DWORD%,0x1
+;This flag is used to enable WA for setting LFP as Primary in DDC
+HKR,,   Display1_EnableLFPPrimaryInDDC,    %REG_DWORD%,    0x00
+;CUI AC/DC Rotation uncomment the below line to enable this feature
+;HKLM,"%CUIDeviceIndependentKey%\igfxcfg","DCRotationCaps",%REG_DWORD%,0x1
+;CUI default mode selection policy
+HKLM,"%CUIDeviceIndependentKey%\igfxsrvc","ModeSelectionPolicy",%REG_DWORD%,0x01
+;preset profiles
+HKLM,"%CUIDeviceIndependentKey%\profiles\Media\Default Profile","ProcAmpHue",%REG_SZ%,0.00
+HKLM,"%CUIDeviceIndependentKey%\profiles\Media\Default Profile","ProcAmpSaturation",%REG_SZ%,1.00
+HKLM,"%CUIDeviceIndependentKey%\profiles\Media\Default Profile","ProcAmpBrightness",%REG_SZ%,0.00
+HKLM,"%CUIDeviceIndependentKey%\profiles\Media\Default Profile","ProcAmpContrast",%REG_SZ%,1.00
+
+HKLM,"%CUIDeviceIndependentKey%\profiles\Media\Darken Movie","ProcAmpHue",%REG_SZ%,0.00
+HKLM,"%CUIDeviceIndependentKey%\profiles\Media\Darken Movie","ProcAmpSaturation",%REG_SZ%,1.00
+HKLM,"%CUIDeviceIndependentKey%\profiles\Media\Darken Movie","ProcAmpBrightness",%REG_SZ%,-30.00
+HKLM,"%CUIDeviceIndependentKey%\profiles\Media\Darken Movie","ProcAmpContrast",%REG_SZ%,1.00
+
+HKLM,"%CUIDeviceIndependentKey%\profiles\Media\Brighten Movie","ProcAmpHue",%REG_SZ%,0.00
+HKLM,"%CUIDeviceIndependentKey%\profiles\Media\Brighten Movie","ProcAmpSaturation",%REG_SZ%,1.00
+HKLM,"%CUIDeviceIndependentKey%\profiles\Media\Brighten Movie","ProcAmpBrightness",%REG_SZ%,30.00
+HKLM,"%CUIDeviceIndependentKey%\profiles\Media\Brighten Movie","ProcAmpContrast",%REG_SZ%,1.00
+
+HKLM,"%CUIDeviceIndependentKey%\profiles\Media\Vivid Colors","ProcAmpHue",%REG_SZ%,0.00
+HKLM,"%CUIDeviceIndependentKey%\profiles\Media\Vivid Colors","ProcAmpSaturation",%REG_SZ%,1.70
+HKLM,"%CUIDeviceIndependentKey%\profiles\Media\Vivid Colors","ProcAmpBrightness",%REG_SZ%,0.00
+HKLM,"%CUIDeviceIndependentKey%\profiles\Media\Vivid Colors","ProcAmpContrast",%REG_SZ%,1.50
+
+; Context menu handler entry.
+HKCR, "Directory\Background\shellex\ContextMenuHandlers\igfxcui",,,"{3AB1675A-CCFF-11D2-8B20-00A0C93CB1F4}"
+
+; CUI Service Self Registration
+HKCR,"Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}",,0x0,"ITheLaunchTimeEnhancer"
+HKCR,"Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\ProxyStubClsid32",,0x0,"{00020424-0000-0000-C000-000000000046}"
+HKCR,"Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKCR,"Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\TypeLib","Version",0x0,"1.0"
+HKCR,"Wow6432Node\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}",,0x0,"ITheLaunchTimeEnhancer"
+HKCR,"Wow6432Node\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\ProxyStubClsid32",,0x0,"{00020424-0000-0000-C000-000000000046}"
+HKCR,"Wow6432Node\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKCR,"Wow6432Node\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\TypeLib","Version",0x0,"1.0"
+HKCR,"TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}",,0x10
+HKCR,"TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0",,0x0,"igfxCUIServiceLib"
+HKCR,"TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\0",,0x10
+HKCR,"TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\0\win64",,0x0,%11%\igfxCUIService.exe
+HKCR,"TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\FLAGS",,0x0,"0"
+HKCR,"TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\HELPDIR",,0x0,%11%
+HKCR,"Wow6432Node\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}",,0x10
+HKCR,"Wow6432Node\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0",,0x0,"igfxCUIServiceLib"
+HKCR,"Wow6432Node\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\0",,0x10
+HKCR,"Wow6432Node\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\0\win64",,0x0,%11%\igfxCUIService.exe
+HKCR,"Wow6432Node\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\FLAGS",,0x0,"0"
+HKCR,"Wow6432Node\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\HELPDIR",,0x0,%11%
+HKCR,"CLSID\{45244F59-BE44-45D2-8B67-C8D4FE270EB6}",,0x0,"TheLaunchTimeEnhancer Class"
+HKCR,"CLSID\{45244F59-BE44-45D2-8B67-C8D4FE270EB6}\LocalServer32",,0x0,%11%\igfxCUIService.exe
+HKCR,"CLSID\{45244F59-BE44-45D2-8B67-C8D4FE270EB6}\LocalServer32","ServerExecutable",0x0,%11%\igfxCUIService.exe
+HKCR,"CLSID\{45244F59-BE44-45D2-8B67-C8D4FE270EB6}\Programmable",,0x10
+HKCR,"CLSID\{45244F59-BE44-45D2-8B67-C8D4FE270EB6}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKCR,"CLSID\{45244F59-BE44-45D2-8B67-C8D4FE270EB6}\Version",,0x0,"1.0"
+HKCR,"Wow6432Node\AppID\{278A87E1-1BC2-4E19-82E9-8BBE31D67D20}","LocalService",0x0,"igfxCUIService1.0.0.0"
+HKCR,"AppID\{278A87E1-1BC2-4E19-82E9-8BBE31D67D20}","LocalService",0x0,"igfxCUIService1.0.0.0"
+HKCR,"Classes\AppID\{278A87E1-1BC2-4E19-82E9-8BBE31D67D20}","LocalService",0x0,"igfxCUIService1.0.0.0"
+
+HKLM,"SOFTWARE\Classes\Wow6432Node\AppID\{278A87E1-1BC2-4E19-82E9-8BBE31D67D20}","LocalService",0x0,"igfxCUIService1.0.0.0"
+HKLM,"SOFTWARE\Wow6432Node\Classes\AppID\{278A87E1-1BC2-4E19-82E9-8BBE31D67D20}","LocalService",0x0,"igfxCUIService1.0.0.0"
+HKLM,"SOFTWARE\Classes\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}",,0x0,"ITheLaunchTimeEnhancer"
+HKLM,"SOFTWARE\Classes\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\ProxyStubClsid32",,0x0,"{00020424-0000-0000-C000-000000000046}"
+HKLM,"SOFTWARE\Classes\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKLM,"SOFTWARE\Classes\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\TypeLib","Version",0x0,"1.0"
+HKLM,"SOFTWARE\Classes\Wow6432Node\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}",,0x0,"ITheLaunchTimeEnhancer"
+HKLM,"SOFTWARE\Classes\Wow6432Node\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\ProxyStubClsid32",,0x0,"{00020424-0000-0000-C000-000000000046}"
+HKLM,"SOFTWARE\Classes\Wow6432Node\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKLM,"SOFTWARE\Classes\Wow6432Node\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\TypeLib","Version",0x0,"1.0"
+HKLM,"SOFTWARE\Wow6432Node\Classes\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}",,0x0,"ITheLaunchTimeEnhancer"
+HKLM,"SOFTWARE\Wow6432Node\Classes\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\ProxyStubClsid32",,0x0,"{00020424-0000-0000-C000-000000000046}"
+HKLM,"SOFTWARE\Wow6432Node\Classes\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKLM,"SOFTWARE\Wow6432Node\Classes\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\TypeLib","Version",0x0,"1.0"
+HKLM,"SOFTWARE\Classes\CLSID\{45244F59-BE44-45D2-8B67-C8D4FE270EB6}",,0x0,"TheLaunchTimeEnhancer Class"
+HKLM,"SOFTWARE\Classes\CLSID\{45244F59-BE44-45D2-8B67-C8D4FE270EB6}\LocalServer32",,0x0,%11%\igfxCUIService.exe
+HKLM,"SOFTWARE\Classes\CLSID\{45244F59-BE44-45D2-8B67-C8D4FE270EB6}\LocalServer32","ServerExecutable",0x0,%11%\igfxCUIService.exe
+HKLM,"SOFTWARE\Classes\CLSID\{45244F59-BE44-45D2-8B67-C8D4FE270EB6}\Programmable",,0x10
+HKLM,"SOFTWARE\Classes\CLSID\{45244F59-BE44-45D2-8B67-C8D4FE270EB6}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKLM,"SOFTWARE\Classes\CLSID\{45244F59-BE44-45D2-8B67-C8D4FE270EB6}\Version",,0x0,"1.0"
+HKLM,"SOFTWARE\Classes\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}",,0x10
+HKLM,"SOFTWARE\Classes\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0",,0x0,"igfxCUIServiceLib"
+HKLM,"SOFTWARE\Classes\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\0",,0x10
+HKLM,"SOFTWARE\Classes\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\0\win64",,0x0,%11%\igfxCUIService.exe
+HKLM,"SOFTWARE\Classes\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\FLAGS",,0x0,"0"
+HKLM,"SOFTWARE\Classes\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\HELPDIR",,0x0,%11%
+HKLM,"SOFTWARE\Classes\Wow6432Node\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}",,0x0,"ITheLaunchTimeEnhancer"
+HKLM,"SOFTWARE\Classes\Wow6432Node\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\ProxyStubClsid32",,0x0,"{00020424-0000-0000-C000-000000000046}"
+HKLM,"SOFTWARE\Classes\Wow6432Node\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKLM,"SOFTWARE\Classes\Wow6432Node\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\TypeLib","Version",0x0,"1.0"
+HKLM,"SOFTWARE\Classes\Wow6432Node\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}",,0x10
+HKLM,"SOFTWARE\Classes\Wow6432Node\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0",,0x0,"igfxCUIServiceLib"
+HKLM,"SOFTWARE\Classes\Wow6432Node\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\0",,0x10
+HKLM,"SOFTWARE\Classes\Wow6432Node\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\0\win64",,0x0,%11%\igfxCUIService.exe
+HKLM,"SOFTWARE\Classes\Wow6432Node\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\FLAGS",,0x0,"0"
+HKLM,"SOFTWARE\Classes\Wow6432Node\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\HELPDIR",,0x0,%11%
+HKLM,"SOFTWARE\Wow6432Node\Classes\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}",,0x0,"ITheLaunchTimeEnhancer"
+HKLM,"SOFTWARE\Wow6432Node\Classes\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\ProxyStubClsid32",,0x0,"{00020424-0000-0000-C000-000000000046}"
+HKLM,"SOFTWARE\Wow6432Node\Classes\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKLM,"SOFTWARE\Wow6432Node\Classes\Interface\{385CA744-51AD-4B42-AC76-8E83D2729D01}\TypeLib","Version",0x0,"1.0"
+HKLM,"SOFTWARE\Wow6432Node\Classes\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}",,0x10
+HKLM,"SOFTWARE\Wow6432Node\Classes\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0",,0x0,"igfxCUIServiceLib"
+HKLM,"SOFTWARE\Wow6432Node\Classes\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\0",,0x10
+HKLM,"SOFTWARE\Wow6432Node\Classes\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\0\win64",,0x0,%11%\igfxCUIService.exe
+HKLM,"SOFTWARE\Wow6432Node\Classes\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\FLAGS",,0x0,"0"
+HKLM,"SOFTWARE\Wow6432Node\Classes\TypeLib\{99174E61-CDBC-469F-AA7A-E3A45C2572C7}\1.0\HELPDIR",,0x0,%11%
+
+HKCR,"CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}",,0x0,"TheIntelSmartFrame Class"
+HKCR,"CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}","AppID",0x0,"{278A87E1-1BC2-4E19-82E9-8BBE31D67D20}"
+HKCR,"CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}\LocalServer32",,0x0,%11%\igfxCUIService.exe
+HKCR,"CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}\LocalServer32","ServerExecutable",0x0,%11%\igfxCUIService.exe
+HKCR,"CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}\Programmable",,0x10
+HKCR,"CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKCR,"CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}\Version",,0x0,"1.0"
+
+HKCR,"Interface\{1E3B3626-4746-42D9-B643-746231609AB3}",,0x0,"ITheIntelSmartFrame"
+HKCR,"Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\ProxyStubClsid32",,0x0,"{00020424-0000-0000-C000-000000000046}"
+HKCR,"Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKCR,"Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\TypeLib","Version",0x0,"1.0"
+HKCR,"Wow6432Node\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}",,0x0,"ITheIntelSmartFrame"
+HKCR,"Wow6432Node\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\ProxyStubClsid32",,0x0,"{00020424-0000-0000-C000-000000000046}"
+HKCR,"Wow6432Node\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKCR,"Wow6432Node\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\TypeLib","Version",0x0,"1.0"
+HKLM,"SOFTWARE\Classes\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}",,0x0,"ITheIntelSmartFrame"
+HKLM,"SOFTWARE\Classes\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\ProxyStubClsid32",,0x0,"{00020424-0000-0000-C000-000000000046}"
+HKLM,"SOFTWARE\Classes\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKLM,"SOFTWARE\Classes\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\TypeLib","Version",0x0,"1.0"
+HKLM,"SOFTWARE\Classes\Wow6432Node\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}",,0x0,"ITheIntelSmartFrame"
+HKLM,"SOFTWARE\Classes\Wow6432Node\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\ProxyStubClsid32",,0x0,"{00020424-0000-0000-C000-000000000046}"
+HKLM,"SOFTWARE\Classes\Wow6432Node\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKLM,"SOFTWARE\Classes\Wow6432Node\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\TypeLib","Version",0x0,"1.0"
+HKLM,"SOFTWARE\Wow6432Node\Classes\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}",,0x0,"ITheIntelSmartFrame"
+HKLM,"SOFTWARE\Wow6432Node\Classes\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\ProxyStubClsid32",,0x0,"{00020424-0000-0000-C000-000000000046}"
+HKLM,"SOFTWARE\Wow6432Node\Classes\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKLM,"SOFTWARE\Wow6432Node\Classes\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\TypeLib","Version",0x0,"1.0"
+HKLM,"SOFTWARE\Classes\Wow6432Node\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}",,0x0,"ITheIntelSmartFrame"
+HKLM,"SOFTWARE\Classes\Wow6432Node\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\ProxyStubClsid32",,0x0,"{00020424-0000-0000-C000-000000000046}"
+HKLM,"SOFTWARE\Classes\Wow6432Node\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKLM,"SOFTWARE\Classes\Wow6432Node\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\TypeLib","Version",0x0,"1.0"
+HKLM,"SOFTWARE\Wow6432Node\Classes\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}",,0x0,"ITheIntelSmartFrame"
+HKLM,"SOFTWARE\Wow6432Node\Classes\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\ProxyStubClsid32",,0x0,"{00020424-0000-0000-C000-000000000046}"
+HKLM,"SOFTWARE\Wow6432Node\Classes\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKLM,"SOFTWARE\Wow6432Node\Classes\Interface\{1E3B3626-4746-42D9-B643-746231609AB3}\TypeLib","Version",0x0,"1.0"
+
+HKCR,"SOFTWARE\Classes\CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}",,0x0,"TheIntelSmartFrame Class"
+HKCR,"SOFTWARE\Classes\CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}","AppID",0x0,"{278A87E1-1BC2-4E19-82E9-8BBE31D67D20}"
+HKCR,"SOFTWARE\Classes\CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}\LocalServer32",,0x0,%11%\igfxCUIService.exe
+HKCR,"SOFTWARE\Classes\CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}\LocalServer32","ServerExecutable",0x0,%11%\igfxCUIService.exe
+HKCR,"SOFTWARE\Classes\CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}\Programmable",,0x10
+HKCR,"SOFTWARE\Classes\CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKCR,"SOFTWARE\Classes\CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}\Version",,0x0,"1.0"
+
+HKLM,"SOFTWARE\Classes\CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}",,0x0,"TheIntelSmartFrame Class"
+HKLM,"SOFTWARE\Classes\CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}","AppID",0x0,"{278A87E1-1BC2-4E19-82E9-8BBE31D67D20}"
+HKLM,"SOFTWARE\Classes\CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}\LocalServer32",,0x0,%11%\igfxCUIService.exe
+HKLM,"SOFTWARE\Classes\CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}\LocalServer32","ServerExecutable",0x0,%11%\igfxCUIService.exe
+HKLM,"SOFTWARE\Classes\CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}\Programmable",,0x10
+HKLM,"SOFTWARE\Classes\CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}\TypeLib",,0x0,"{99174E61-CDBC-469F-AA7A-E3A45C2572C7}"
+HKLM,"SOFTWARE\Classes\CLSID\{071BCD17-1720-430B-AB8B-D6E4AB56689F}\Version",,0x0,"1.0"
+
+; Disable Hot Key action 
+;HKLM,"%CUIDeviceIndependentKey%\igfxsrvc\resources","2658",,"Disable"
+
+;Hide Custom Mode Blade
+;HKLM,"%CUIDeviceIndependentKey%\igfxcfg\resources","MainWindowDisplayCustomModes",,""
+
+[CUISDK.AddReg]
+;
+; igfxext.exe self registration entries
+;
+HKCR,"IgfxExt.CUIExternal\CLSID",,,"{7160A13D-73DA-4CEA-95B9-37356478588A}"
+HKCR,"IgfxExt.CUIExternal\CurVer",,,"IgfxExt.CUIExternal.1"
+HKCR,"IgfxExt.CUIExternal.1\CLSID",,,"{7160A13D-73DA-4CEA-95B9-37356478588A}"
+HKCR,"CLSID\{7160A13D-73DA-4CEA-95B9-37356478588A}",,,"CUIExternal Class"
+HKCR,"CLSID\{7160A13D-73DA-4CEA-95B9-37356478588A}\LocalServer32",,,%11%"\igfxext.exe"
+HKCR,"CLSID\{7160A13D-73DA-4CEA-95B9-37356478588A}\ProgID",,,"IgfxExt.CUIExternal.1"
+HKCR,"CLSID\{7160A13D-73DA-4CEA-95B9-37356478588A}\VersionIndependentProgID",,,"IgfxExt.CUIExternal"
+;
+
+;
+;proxy stub for igfxext.exe (igfxexps.dll)
+;
+HKCR,"CLSID\{27E7234F-429F-4787-AC8F-8AADDED01355}",,,"PSFactoryBuffer"
+HKCR,"CLSID\{27E7234F-429F-4787-AC8F-8AADDED01355}\InProcServer32",,,%11%"\IGFXEXPS.DLL"
+HKCR,"CLSID\{27E7234F-429F-4787-AC8F-8AADDED01355}\InProcServer32","ThreadingModel",,"Both"
+
+HKCR,"Interface\{F4C4B98D-F59E-4a0c-AEE9-801E0CDB671E}",,,"ICUIExtClientNotify"
+HKCR,"Interface\{F4C4B98D-F59E-4a0c-AEE9-801E0CDB671E}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKCR,"Interface\{F4C4B98D-F59E-4a0c-AEE9-801E0CDB671E}\NumMethods",,,"1"
+
+HKCR,"Interface\{27E7234F-429F-4787-AC8F-8AADDED01355}",,,"ICUIExternal2"
+HKCR,"Interface\{27E7234F-429F-4787-AC8F-8AADDED01355}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKCR,"Interface\{27E7234F-429F-4787-AC8F-8AADDED01355}\NumMethods",,,"8"
+
+HKCR,"Interface\{70F8C65F-06AA-443b-9E6B-7C73808F07E5}",,,"ICUIExternal3"
+HKCR,"Interface\{70F8C65F-06AA-443b-9E6B-7C73808F07E5}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKCR,"Interface\{70F8C65F-06AA-443b-9E6B-7C73808F07E5}\NumMethods",,,"2"
+
+HKCR,"Interface\{3473E05A-3317-4df5-9098-E5387C94D1B0}",,,"ICUIExternalDual"
+HKCR,"Interface\{3473E05A-3317-4df5-9098-E5387C94D1B0}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKCR,"Interface\{3473E05A-3317-4df5-9098-E5387C94D1B0}\NumMethods",,,"0"
+
+HKCR,"Interface\{5DC5B31E-0C28-4679-B8D8-32CF2F9BACED}",,,"ICUIExternal4"
+HKCR,"Interface\{5DC5B31E-0C28-4679-B8D8-32CF2F9BACED}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKCR,"Interface\{5DC5B31E-0C28-4679-B8D8-32CF2F9BACED}\NumMethods",,,"7"
+
+HKCR,"Interface\{A05C525D-B4CB-4108-BFF7-1ACF1A14F00A}",,,"ICUIExternal5"
+HKCR,"Interface\{A05C525D-B4CB-4108-BFF7-1ACF1A14F00A}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKCR,"Interface\{A05C525D-B4CB-4108-BFF7-1ACF1A14F00A}\NumMethods",,,"5"
+
+HKCR,"Interface\{AFB6489F-4515-44AA-8DF7-ED28EA46283C}",,,"ICUIExternal6"
+HKCR,"Interface\{AFB6489F-4515-44AA-8DF7-ED28EA46283C}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKCR,"Interface\{AFB6489F-4515-44AA-8DF7-ED28EA46283C}\NumMethods",,,"12"
+
+HKCR,"Interface\{2CED2F89-627B-4E5D-840F-B126EE858CD8}",,,"ICUIExternal7"
+HKCR,"Interface\{2CED2F89-627B-4E5D-840F-B126EE858CD8}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKCR,"Interface\{2CED2F89-627B-4E5D-840F-B126EE858CD8}\NumMethods",,,"2"
+
+HKCR,"Interface\{F932C038-6484-45ca-8FA1-7C8C279F7AEE}",,,"ICUIExternal8"
+HKCR,"Interface\{F932C038-6484-45ca-8FA1-7C8C279F7AEE}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKCR,"Interface\{F932C038-6484-45ca-8FA1-7C8C279F7AEE}\NumMethods",,,"2"
+
+HKLM,"Software\Classes\Interface\{86709F66-89C5-4b19-A83F-E4995E21599A}",,,"ICUIDownScale"
+HKLM,"Software\Classes\Interface\{86709F66-89C5-4b19-A83F-E4995E21599A}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKLM,"Software\Classes\Interface\{86709F66-89C5-4b19-A83F-E4995E21599A}\NumMethods",,,"4"
+;
+;proxy stub for igfxext32.exe (igfxexps32.dll)
+;
+HKLM,"Software\Wow6432Node\Classes\CLSID\{27E7234F-429F-4787-AC8F-8AADDED01355}",,,"PSFactoryBuffer"
+HKLM,"Software\Wow6432Node\Classes\CLSID\{27E7234F-429F-4787-AC8F-8AADDED01355}\InProcServer32",,,%10%\SysWOW64"\igfxexps32.DLL"
+HKLM,"Software\Wow6432Node\Classes\CLSID\{27E7234F-429F-4787-AC8F-8AADDED01355}\InProcServer32","ThreadingModel",,"Both"
+
+HKLM,"Software\Wow6432Node\Classes\Interface\{F4C4B98D-F59E-4a0c-AEE9-801E0CDB671E}",,,"ICUIExtClientNotify"
+HKLM,"Software\Wow6432Node\Classes\Interface\{F4C4B98D-F59E-4a0c-AEE9-801E0CDB671E}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKLM,"Software\Wow6432Node\Classes\Interface\{F4C4B98D-F59E-4a0c-AEE9-801E0CDB671E}\NumMethods",,,"1"
+
+HKLM,"Software\Wow6432Node\Classes\Interface\{27E7234F-429F-4787-AC8F-8AADDED01355}",,,"ICUIExternal2"
+HKLM,"Software\Wow6432Node\Classes\Interface\{27E7234F-429F-4787-AC8F-8AADDED01355}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKLM,"Software\Wow6432Node\Classes\Interface\{27E7234F-429F-4787-AC8F-8AADDED01355}\NumMethods",,,"8"
+
+HKLM,"Software\Wow6432Node\Classes\Interface\{70F8C65F-06AA-443b-9E6B-7C73808F07E5}",,,"ICUIExternal3"
+HKLM,"Software\Wow6432Node\Classes\Interface\{70F8C65F-06AA-443b-9E6B-7C73808F07E5}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKLM,"Software\Wow6432Node\Classes\Interface\{70F8C65F-06AA-443b-9E6B-7C73808F07E5}\NumMethods",,,"2"
+
+HKLM,"Software\Wow6432Node\Classes\Interface\{3473E05A-3317-4df5-9098-E5387C94D1B0}",,,"ICUIExternalDual"
+HKLM,"Software\Wow6432Node\Classes\Interface\{3473E05A-3317-4df5-9098-E5387C94D1B0}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKLM,"Software\Wow6432Node\Classes\Interface\{3473E05A-3317-4df5-9098-E5387C94D1B0}\NumMethods",,,"0"
+
+HKLM,"Software\Wow6432Node\Classes\Interface\{5DC5B31E-0C28-4679-B8D8-32CF2F9BACED}",,,"ICUIExternal4"
+HKLM,"Software\Wow6432Node\Classes\Interface\{5DC5B31E-0C28-4679-B8D8-32CF2F9BACED}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKLM,"Software\Wow6432Node\Classes\Interface\{5DC5B31E-0C28-4679-B8D8-32CF2F9BACED}\NumMethods",,,"7"
+
+HKLM,"Software\Wow6432Node\Classes\Interface\{A05C525D-B4CB-4108-BFF7-1ACF1A14F00A}",,,"ICUIExternal5"
+HKLM,"Software\Wow6432Node\Classes\Interface\{A05C525D-B4CB-4108-BFF7-1ACF1A14F00A}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKLM,"Software\Wow6432Node\Classes\Interface\{A05C525D-B4CB-4108-BFF7-1ACF1A14F00A}\NumMethods",,,"5"
+
+HKLM,"Software\Wow6432Node\Classes\Interface\{AFB6489F-4515-44AA-8DF7-ED28EA46283C}",,,"ICUIExternal6"
+HKLM,"Software\Wow6432Node\Classes\Interface\{AFB6489F-4515-44AA-8DF7-ED28EA46283C}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKLM,"Software\Wow6432Node\Classes\Interface\{AFB6489F-4515-44AA-8DF7-ED28EA46283C}\NumMethods",,,"12"
+
+HKLM,"Software\Wow6432Node\Classes\Interface\{2CED2F89-627B-4E5D-840F-B126EE858CD8}",,,"ICUIExternal7"
+HKLM,"Software\Wow6432Node\Classes\Interface\{2CED2F89-627B-4E5D-840F-B126EE858CD8}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKLM,"Software\Wow6432Node\Classes\Interface\{2CED2F89-627B-4E5D-840F-B126EE858CD8}\NumMethods",,,"2"
+
+HKLM,"Software\Wow6432Node\Classes\Interface\{F932C038-6484-45ca-8FA1-7C8C279F7AEE}",,,"ICUIExternal8"
+HKLM,"Software\Wow6432Node\Classes\Interface\{F932C038-6484-45ca-8FA1-7C8C279F7AEE}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKLM,"Software\Wow6432Node\Classes\Interface\{F932C038-6484-45ca-8FA1-7C8C279F7AEE}\NumMethods",,,"2"
+
+HKLM,"Software\Wow6432Node\Classes\Interface\{86709F66-89C5-4b19-A83F-E4995E21599A}",,,"ICUIDownScale"
+HKLM,"Software\Wow6432Node\Classes\Interface\{86709F66-89C5-4b19-A83F-E4995E21599A}\ProxyStubClsid32",,,"{27E7234F-429F-4787-AC8F-8AADDED01355}"
+HKLM,"Software\Wow6432Node\Classes\Interface\{86709F66-89C5-4b19-A83F-E4995E21599A}\NumMethods",,,"4"
+
+[CUISDK.DelReg]
+HKR,Igfxext
+;  
+; End CUI Registry Sections
+;
+[PowerPlanSettings]
+;Intel Graphics Power Plan
+Subgroup = {44F3BECA-A7C0-460e-9DF2-BB8B99E0CBA6}, "Intel(R) Graphics Settings", "Configure Intel(R) Graphics Settings"
+Setting = {3619C3F2-AFB2-4afc-B0E9-E7FEF372DE36},"Intel(R) Graphics Power Plan", "Configure Intel(R) Graphics Power Plan"
+
+Value = 0, "Maximum Battery Life", "Maximum Battery Life", %REG_DWORD%, 0
+Value = 1, "Balanced", "Balanced", %REG_DWORD%, 1
+Value = 2, "Maximum Performance", "Maximum Performance", %REG_DWORD%, 2
+
+Default = %GUID_MAX_POWER_SAVINGS%, %AC%, 0
+Default = %GUID_MAX_POWER_SAVINGS%, %DC%, 0
+Default = %GUID_TYPICAL_POWER_SAVINGS%, %AC%, 1
+Default = %GUID_TYPICAL_POWER_SAVINGS%, %DC%, 1 
+Default = %GUID_MIN_POWER_SAVINGS%, %AC%, 2
+Default = %GUID_MIN_POWER_SAVINGS%, %DC%, 2
+
+[Strings]
+;DPPE
+GUID_MAX_POWER_SAVINGS = "{a1841308-3541-4fab-bc81-f71556f20b4a}"
+GUID_TYPICAL_POWER_SAVINGS = "{381b4222-f694-41f0-9685-ff5bb260df2e}"
+GUID_MIN_POWER_SAVINGS = "{8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c}"
+AC = 0
+DC = 1
+
+;
+; Customizable Strings
+;
+CUIDeviceIndependentKey="Software\Intel\Display\igfxcui"
+DisplayKey="Software\Intel\Display"
+CUIDriverOldShareKey="Software\Intel\CUI"
+;
+; Non-Localizable Strings
+;
+REG_SZ         = 0x00000000
+REG_MULTI_SZ   = 0x00010000
+REG_DWORD      = 0x00010001
+REG_BINARY     = 0x00000001
+SERVICEROOT    = "System\CurrentControlSet\Services"
+;
+; Localizable Strings
+;
+DiskId      	 = "Intel(R) Graphics Media Accelerator Driver for Windows"
+Intel        		= "Intel Corporation"
+iIVBGD0      	= "Intel(R) HD Graphics 4000"
+iIVBGM0      	= "Intel(R) HD Graphics 4000"
+iIVBGD0SRV   	= "Intel(R) HD Graphics"
+iIVBGD0GT1   	= "Intel(R) HD Graphics"
+iIVBGM0GT1   	= "Intel(R) HD Graphics"
+iIVBGD0SRVGT1 	= "Intel(R) HD Graphics"
+iVLVGMT0    	= "Intel(R) HD Graphics"
+; HSW Classic
+iHSWGT1D   	= "Intel(R) HD Graphics"
+iHSWGT1M    	= "Intel(R) HD Graphics"
+iHSWGT15D    	= "Intel(R) HD Graphics 4400"
+iHSWGT2D    	= "Intel(R) HD Graphics 4600"
+iHSWGT2M    	= "Intel(R) HD Graphics 4600"
+; HSW ULT
+iHSWGT1UT   	= "Intel(R) HD Graphics"
+iHSWGT2UT   	= "Intel(R) HD Graphics Family"
+iHSWGT3UT   	= "Intel(R) HD Graphics 5000"
+iHSWGT3UT28W   	= "Intel(R) Iris(TM) Graphics 5100"
+iHSWGT2UX   	= "Intel(R) HD Graphics Family"
+iHSWGT1ULX	= "Intel(R) HD Graphics"
+; HSW CRW
+iHSWGT3CW  	= "Intel(R) Iris(TM) Pro Graphics 5200"
+iHSWGT3CWDT  	= "Intel(R) Iris(TM) Pro Graphics 5200"
+; HSW SRVR
+iHSWSVGT2  	= "Intel(R) HD Graphics P4600/P4700"
+iHSWSVGT1  	= "Intel(R) HD Graphics"
+;
+; Do not modify or copy the following line
+; set SIGNING_KEY_VERSION=2
+;
+

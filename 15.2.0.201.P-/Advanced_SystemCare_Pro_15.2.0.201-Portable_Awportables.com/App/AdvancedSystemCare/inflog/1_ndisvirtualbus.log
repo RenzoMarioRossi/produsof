@@ -1,0 +1,42 @@
+;--------------------------------------------------------
+; NdisVirtualBus.INF -- Microsoft NDIS Virtual Bus Driver
+;
+; Copyright (c) Microsoft Corporation
+;--------------------------------------------------------
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider=%MSFT%
+DriverVer = 06/21/2006,10.0.19041.1
+
+[DeviceInstall32]
+AddDevice = ROOT\NdisVirtualBus\0000,,NdisVirtualBus_Device_Install
+
+[NdisVirtualBus_Device_Install]
+HardwareIds = ROOT\NdisVirtualBus
+
+[Manufacturer]
+%MSFT%=Microsoft,NTamd64
+
+[Microsoft.NTamd64]
+%NdisVirtualBus_DeviceDesc%=NdisVirtualBus_Device, ROOT\NdisVirtualBus
+
+[NdisVirtualBus_Device.NT]
+AddReg=NdisVirtualBus_Device.NT.AddReg
+
+[NdisVirtualBus_Device.NT.AddReg]
+
+[NdisVirtualBus_Device.NT.Services]
+AddService = NdisVirtualBus, 0x00000002, NdisVirtualBus_Device.NT.Services.Installation
+
+[NdisVirtualBus_Device.NT.Services.Installation]
+DisplayName    = "@%%SystemRoot%%\System32\drivers\NdisVirtualBus.sys,-200"
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\NdisVirtualBus.sys
+
+[Strings]
+MSFT = "Microsoft"
+NdisVirtualBus_DeviceDesc = "NDIS Virtual Network Adapter Enumerator"

@@ -1,0 +1,142 @@
+PRODUSOFT Spooler v1.7: 
+=======================
+Septiembre 2007
+
+Módulo de impresión con soporte para impresoras gráficas,
+en sus distintas alternativas de puertos ( USB, Paralelo,
+Serie )
+
+
+INSTALACION:
+------------
+
+Se recomienda utilizar el instalador para evitar posibles errores.
+
+Para instalar el Spooler, de forma manual, agregar un acceso
+directo en el "Menu de Inicio", carpeta "Inicio", pasadole como 
+parametro el directorio donde se copie el programa.
+Por ejemplo:
+	C:\PRODUSOF\ProSpool\ProSpool.exe C:\PRODUSOF\ProSpool\
+
+
+Una vez instaldo el spooler, es necesario reiniar la pc para
+que el mismo se cargue durante el inicio del sistema. O bien
+puede iniciarse manualmente, ejecutando el acceso directo
+(ubicado en Inicio --> Programas --> Inicio)
+
+Luego de instalado e iniciado, deberá aparecer el logo de Produsoft
+en la badeja de notificaciones del sistema (donde se encuentra
+el reloj, en el rincón derecho de la barra de tareas).
+
+
+Formato del encabezado de archivo (*.PSP)
+-----------------------------------------
+
+Este encabezado se coloca al principo de cada modelo de impresión
+que se pretenda adaptar (o redireccionar) a la nueva impresora de
+formato gráfico.
+
+
+[PES]			(Principio de Encabezado de Spooler)
+
+FN=<NOMBRE_FUENTE>	(String, sin comillas: Courier New ó Lucida Console)
+FS=<TAMAÑO_FUENTE>	(En puntos)
+PS=<TAMAÑO_PAGINA>	(O=OFicio, A=A4, C=Carta, 5=A5, 3=A3, 2=A2, U=Continuo US,
+			 S=Continuo German Std, L=Continuo German Legal, P=Personal)
+PW=<ANCHO_PAGINA>	(Si PS=P, ancho en milimetros)
+PL=<LARGO_PAGINA>       (Si PS=P, largo en milimetros)
+PO=<ORIENTACION_PAPEL>	(H=Horizontal, V=Vertical)
+MT=<MARGEN_SUPERIOR>	(En milimetros, aprox.)
+MB=<MARGEN_INFERIOR>
+ML=<MARGEN_IZQUIERDO>
+MR=<MARGEN_DERECHO>
+MI=<MODO_IMPRESION>	(G=Grafico, T=Texto)
+PRN=<IMPRESORA>		(String: Nombre de Impresora, Nombre de puerto o 
+			 direccion de red donde se encuentre la impresora)
+PQ=<CALIDAD_IMPRESION>  (0=ALTA, 1=MEDIA, 2=BAJA, 3=BORRADOR)
+
+[FES]			(Fin de Encabezado de Spooler)
+
+
+Las palabras clave [PES] y [FES] son obligatorias.
+Si no se encuentran al principio del modelo de impresión,
+el informe se lanzará en la forma normal (En modo texto
+y por alguno de los puertos paralelo/serie)
+El resto de los parámetros de configuración, son
+todos opcionales, si no se epecifican, se utilizarán
+los valores por defecto.
+
+
+NUEVAS FUNCIONES (v 1.7)
+=========================
+
+Impresion de una foto o logo:
+-----------------------------
+
+PIC=< NOMBRE_PIC >, < X >, < Y >
+
+Permite imprimir una imagen de fondo en la salida.
+Se especifica dentro del encabezado [PES]-[FES].
+El texto saldra sobre la imagen, en caso de superponerse.
+<NOMBRE_PIC>: es el archivo de imagen (BMP, GIF, JPG),
+	      incluido el path completo
+< X > < Y > : posición en x e y de la imagen en la salida
+	      (En milimetros, desde la esquina superior izquierda)
+
+
+Selección múltiple de tipos de letra:
+-------------------------------------
+
+FONX=< NOMBRE_FUENTE >, <TAMAÑO>, <NEGRITA>, <CURSIVA>, <SUBRAYADA>
+
+Con FONX se pueden utilizar hasta 6 fuentes, FON0 a FON5.
+Se especifica dentro del encabezado [PES]-[FES]
+FON0 es la fuente estandard para todo el documento, reemplaza
+y extiende a las palabras clave FN y FS.
+FON1 a FON5 perimten especificar, opcionalmente, hasta 5 fuentes
+adicionales.
+<TAMAÑO> : Tamaño de la fuente en puntos
+<NEGRITA>  : 0 desactivado (por defecto), 1 es activado
+<CURSIVA>  : idem
+<SUBRAYADA>: idem
+
+Si se desea utilizar más de una fuente (la FON 'cero'
+tendría definirse siempre, si no, se usa la predeterminada),
+se debe realizar en 2 pasos.
+1) Definir las entradas FON1, FON2, etc., en el encabezado.
+2) En el cuerpo del informe determinar las palabras o frases
+que usaran tal numero de fuente.  Esto se define por renglón.
+Ej:
+
+	Resumen de Movimientos: <>1<JUAN PEREZ> al 01/01/2007
+
+esto hara que en la salida, todo el renglon use la fuente 0 (la
+predeterminada o que se definio con FON0) y el fragmento 
+"JUAN PEREZ" se muestre utilizando la fuente 1 (la que se 
+definio con FON1)
+El patron "<>X<.....>" es obligatorio para q sea efectivo
+el cambio de letra (donde X de 1 a 5)
+
+
+Opciones del Archivo de Configuración (ProSpool.cfg)
+----------------------------------------------------
+(Valores por Defecto)
+
+"FontSize"=<TAMAÑO_FUENTE>
+"FontName"=<NOMBRE_FUENTE>
+"PaperSize"=<TAMAÑO_PAGINA>
+"PaperOrient"=<ORIENTACION_PAPEL>
+"MarginLeft"=<MARGEN_IZQUIERDO>
+"MarginRight"=<MARGEN_DERECHO>
+"MarginTop"=<MARGEN_SUPERIOR>
+"MarginBottom"=<MARGEN_INFERIOR>
+
+Las dos siguientes son muy importantes:
+
+"Spool"=<PATH_SPOOL>	(Path del directorio donde se almacenan los archivos
+			 temporales (*.PSP) para imprimirse. Generalmente es
+			 C:\PRODUSOF\ProSpool\Spool\. DEBE TERMINAR CON '\'.)
+
+"Timer"=<CICLO_TIMER>	(Ciclo del timer en segundos.
+			 Cada cuanto tiempo se verifica si hay nuevos trabajos
+			 para ser impresos.)

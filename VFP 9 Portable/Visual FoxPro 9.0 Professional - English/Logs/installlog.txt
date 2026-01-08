@@ -1,0 +1,248 @@
+[04/17/09,14:41:28] Setup.exe: GetGlobalCustomProperty(B51015E7-26A5-4c8f-B871-26ABA9BEFB65)
+[04/17/09,14:41:28] Setup.exe: LoadSetupDatabase()
+[04/17/09,14:41:28] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:28] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:28] Setup.exe: IsRunningUnattended
+[04/17/09,14:41:28] Setup.exe: AddGlobalCustomProperty
+[04/17/09,14:41:28] Setup.exe: IsRunningUnattended
+[04/17/09,14:41:28] Setup.exe: inside ISetupManager::LoadHelpManager()
+[04/17/09,14:41:28] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:29] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:29] Setup.exe: ISetupManager::LoadCommandLineMgr() completed
+[04/17/09,14:41:29] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:29] Setup.exe: ISetupManager::LoadSetupLog() completed
+[04/17/09,14:41:29] Setup.exe: ISetupManager::RunIntro() starting
+[04/17/09,14:41:29] Setup.exe: inside ISetupManager::LoadDependencyMgr()
+[04/17/09,14:41:29] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:29] Setup.exe: inside ISetupManager::LoadCDInfoMgr()
+[04/17/09,14:41:29] Setup.exe: GetCustomProperties()
+[04/17/09,14:41:29] Setup.exe: get_CustomProperties()
+[04/17/09,14:41:29] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:29] Setup.exe: inside ISetupManager::LoadTemplMgr()
+[04/17/09,14:41:30] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:30] Setup.exe: inside ISetupManager::LoadDiskInfoMgr()
+[04/17/09,14:41:30] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:30] Setup.exe: inside ISetupManager::LoadUIManager()
+[04/17/09,14:41:30] vs70uimgr: Entering InitializeModule() method.
+[04/17/09,14:41:30] Setup.exe: AddGlobalCustomProperty
+[04/17/09,14:41:30] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:30] Setup.exe: inside ISetupManager::LoadAccountManager()
+[04/17/09,14:41:30] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:30] Setup.exe: inside ISetupManager::LoadValidationManager()
+[04/17/09,14:41:30] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:30] Setup.exe: inside ISetupManager::LoadDependencyManagerUI()
+[04/17/09,14:41:30] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:30] Setup.exe: inside ISetupManager::LoadServerGroupManager()
+[04/17/09,14:41:30] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:30] Setup.exe: inside ISetupManager::LoadChangeFolder()
+[04/17/09,14:41:30] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:30] Setup.exe: GetCustomProperties()
+[04/17/09,14:41:31] Setup.exe: get_CustomProperties()
+[04/17/09,14:41:31] Setup.exe: GetGlobalCustomProperty({9AB7F66B-DBC6-4D44-8C09-E16F0EB162E7})
+[04/17/09,14:41:31] Setup.exe: GetGlobalCustomProperty({9AB7F66B-DBC6-4D44-8C09-E16F0EB162E7})
+[04/17/09,14:41:31] Setup.exe: GetGlobalCustomProperty({CF5ED780-9627-4D59-8530-1BCDE23E7E32})
+[04/17/09,14:41:32] Setup.exe: inside ISetupManager::LoadActionOverrides()
+[04/17/09,14:41:32] Setup.exe: inside ISetupManager::LoadScenarioFactory()
+[04/17/09,14:41:32] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:32] Default Scenario Factory: Default scenario not specified or not found in [Scenario Factory Information] section of DefFactory.dat, defaulting to the first specified
+[04/17/09,14:41:32] Setup.exe: inside ISetupManager::InitializeUIManager()
+[04/17/09,14:41:32] vs70uimgr: Entering Start() method.
+[04/17/09,14:41:32] Setup.exe: GetGlobalCustomProperty({340F7930-0E41-11D3-ACE2-00C04F8EEBA1})
+[04/17/09,14:41:32] Setup.exe: GetGlobalCustomProperty({AA62DF98-3F2C-11D3-887B-00C04F8ECDD6})
+[04/17/09,14:41:32] Setup.exe: GetGlobalCustomProperty({BCC78D7A-89AE-11D2-AF03-00C04F797FB8})
+[04/17/09,14:41:32] vs70uimgr: Entering GetAdminMode.
+[04/17/09,14:41:32] Setup.exe: GetGlobalCustomProperty({27B34574-6B5B-409F-9F93-D1E927B39E9C})
+[04/17/09,14:41:32] vs70uimgr: ISetupManager::GetGlobalCustomProperty() failed to find global prop in CUIMgr::GetGlobalProperty()
+[04/17/09,14:41:32] Setup.exe: AddGlobalCustomProperty
+[04/17/09,14:41:32] vs70uimgr: CUIMgr::GetAdminMode m_AdminMode = AM_NOMODE
+[04/17/09,14:41:32] vs70uimgr: Entering LoagPages() method.
+[04/17/09,14:41:32] vs70uimgr: Entering AddPageToList() method. Loading: vs70pgui.dll : {bb81d810-3f9b-11d3-a50c-00c04f5e0ba5}
+[04/17/09,14:41:33] VS70pgui: Entered InitializeModule Method of Start Page
+[04/17/09,14:41:33] vs70uimgr: Returning from CUIMgr::AddPageToList()
+[04/17/09,14:41:33] vs70uimgr: Entering AddPageToList() method. Loading: vs70pgui.dll : {9fe307c0-3646-11d3-a508-00c04f5e0ba5}
+[04/17/09,14:41:33] vs70uimgr: Returning from CUIMgr::AddPageToList()
+[04/17/09,14:41:33] vs70uimgr: Entering AddPageToList() method. Loading: vs70pgui.dll : {bb81d811-3f9b-11d3-a50c-00c04f5e0ba5}
+[04/17/09,14:41:33] vs70uimgr: Returning from CUIMgr::AddPageToList()
+[04/17/09,14:41:33] vs70uimgr: Entering AddPageToList() method. Loading: vs70pgui.dll : {1920cc5d-5be5-45d4-9c1c-3513d334c71c}
+[04/17/09,14:41:33] vs70uimgr: Returning from CUIMgr::AddPageToList()
+[04/17/09,14:41:33] Setup.exe: IsRunningUnattended
+[04/17/09,14:41:33] vs70uimgr: Entering ThreadUI() method.
+[04/17/09,14:41:33] vs70uimgr: Entering DisplayStartup() method. - not custom implemented
+[04/17/09,14:41:33] Setup.exe: ISetupManager::ResetBaselineActions() : SMP_SUITEBASELINE
+[04/17/09,14:41:33] Setup.exe: ISetupManager::GetBaslineComponents()
+[04/17/09,14:41:33] Setup.exe: ISetupManager::ResetBaselineActions() : SMP_SUITEBASELINE
+[04/17/09,14:41:34] Setup.exe: ISetupManager::GetBaslineComponents()
+[04/17/09,14:41:34] Setup.exe: ISetupManager::ResetBaselineActions() : SMP_SCENARIOBASELINE
+[04/17/09,14:41:34] Setup.exe: GetCustomProperties()
+[04/17/09,14:41:34] Setup.exe: get_CustomProperties()
+[04/17/09,14:41:34] Client Scenario: ISetupScenarioImpl::GetBaslineComponents()
+[04/17/09,14:41:34] vs70uimgr: Entering SelectScenario() method. - not custom implemented
+[04/17/09,14:41:34] Setup.exe: GetCustomProperties()
+[04/17/09,14:41:34] Setup.exe: get_CustomProperties()
+[04/17/09,14:41:34] Setup.exe: StartUIManager()
+[04/17/09,14:41:34] vs70uimgr: Entering RunScenario() method.
+[04/17/09,14:41:34] Setup.exe: GetGlobalCustomProperty({AA62DF98-3F2C-11D3-887B-00C04F8ECDD6})
+[04/17/09,14:41:34] VS70pgui: Creating Start Page
+[04/17/09,14:41:34] VS70pgui: Initializing the Start Page dialog
+[04/17/09,14:41:34] VS70pgui: Entered InitGDIResources method
+[04/17/09,14:41:35] VS70pgui: Entered InitStaticControls method
+[04/17/09,14:41:35] VS70pgui: Entered InitStateBar method
+[04/17/09,14:41:35] VS70pgui: Entered InitNavLinks method
+[04/17/09,14:41:35] VS70pgui: Entered InitStaticToolTips method
+[04/17/09,14:41:35] VS70pgui: Created the Start Page
+[04/17/09,14:41:35] VS70pgui: Entered OnShowWindow method
+[04/17/09,14:41:35] VS70pgui: Entered COptionsPage::OnInitDialog method
+[04/17/09,14:41:35] VS70pgui: Entered COptionsPage::InitStaticControls method
+[04/17/09,14:41:35] VS70pgui: Entered COptionsPage::InitGDIResources method
+[04/17/09,14:41:35] VS70pgui: Entered COptionsPage::InitPropertyList method
+[04/17/09,14:41:35] VS70pgui: Entered COptionsPage::InitStateBar method
+[04/17/09,14:41:35] VS70pgui: Entered COptionsPage::InitNavLinks method
+[04/17/09,14:41:35] VS70pgui: Entered COptionsPage::InitStaticToolTips method
+[04/17/09,14:41:35] Setup.exe: GetGlobalCustomProperty({710A502B-4669-405C-A985-BA21545509BA})
+[04/17/09,14:41:35] Setup.exe: GetGlobalCustomProperty({710A502B-4669-405C-A985-BA21545509BA})
+[04/17/09,14:41:36] VS70pgui: Entered COptionsPage::InitFeatureTips method
+[04/17/09,14:41:36] VS70pgui: Entered COptionsPage::OnShowWindow method
+[04/17/09,14:41:36] Setup.exe: in RegisterSetupService()
+[04/17/09,14:41:36] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:36] Setup.exe: in RegisterSetupService()
+[04/17/09,14:41:36] Setup.exe: in InternalRegisterSetupService()
+[04/17/09,14:41:36] VS70pgui: Entered CPageHeaderDynamic::SetCallingPageBrowser method
+[04/17/09,14:41:36] VS70pgui: Entered CPageHeaderDynamic::OnInitDialog method
+[04/17/09,14:41:36] VS70pgui: Entered OnShowWindow method
+[04/17/09,14:41:36] Setup.exe: GetGlobalCustomProperty(DF8FF64A-1967-4871-9E32-CA2F819BAB81)
+[04/17/09,14:41:40] VS70pgui: Entered OnClickedAccept method
+[04/17/09,14:42:41] VS70pgui: Clicked Next on the Start Page
+[04/17/09,14:42:41] VS70pgui: Entered PidIsValid method
+[04/17/09,14:42:41] Setup.exe: GetGlobalCustomProperty({A5F918AF-5E66-11D2-ACCA-00C04F8EEBA1})
+[04/17/09,14:42:41] Setup.exe: GetGlobalCustomProperty({A5F918AC-5E66-11D2-ACCA-00C04F8EEBA1})
+[04/17/09,14:42:41] vs70uimgr: Entering Next() method.
+[04/17/09,14:42:41] VS70pgui: Entered COptionsPage::OnShowWindow method
+[04/17/09,14:42:41] VS70pgui: Entered OnShowWindow method
+[04/17/09,14:42:51] Setup.exe: ISetupManager::GetFullComponents()
+[04/17/09,14:42:51] Setup.exe: GetGlobalCustomProperty({0969412C-7281-11D2-AF01-00C04F797FB8})
+[04/17/09,14:42:51] VS70pgui: Entered COptionsPage::Next method
+[04/17/09,14:42:51] vs70uimgr: Entering Next() method.
+[04/17/09,14:42:52] VS70pgui: Entered CPageHeaderDynamic::OnShowWindow method
+[04/17/09,14:42:52] Setup.exe: GetGlobalCustomProperty({710A502B-4669-405C-A985-BA21545509BA})
+[04/17/09,14:42:52] VS70pgui: Entered COptionsPage::OnShowWindow method
+[04/17/09,14:42:52] Setup.exe: ISetupManager::RunIntro() complete
+[04/17/09,14:42:52] Setup.exe: ValidateAndCorrectTheInstallOrder()
+[04/17/09,14:42:52] Setup.exe: Attempted Order
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro 9.0 Professional - English [{9BAAE963-E16D-4E17-AFE6-1965F5AA0292}]
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro 9.0 Professional [{62352DD6-C0EC-4871-9A8E-C077609948C6}]
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro Samples [{87EB03B4-B603-4398-A83F-1D8490CF835A}]
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro Tools [{5A9EFC63-AB9B-40DD-A1B0-FDA1AE86E6B9}]
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro Shared Features [{EC8A01E6-6B4A-4E9C-BD03-CA03630B0240}]
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro Graphics Library [{5C713238-197E-4AC8-96F5-3322D21057AE}]
+[04/17/09,14:42:52] Setup.exe: ValidateAndCorrectTheInstallOrder()
+[04/17/09,14:42:52] Setup.exe: Attempted Order
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro 9.0 Professional - English [{9BAAE963-E16D-4E17-AFE6-1965F5AA0292}]
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro 9.0 Professional [{62352DD6-C0EC-4871-9A8E-C077609948C6}]
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro Samples [{87EB03B4-B603-4398-A83F-1D8490CF835A}]
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro Tools [{5A9EFC63-AB9B-40DD-A1B0-FDA1AE86E6B9}]
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro Shared Features [{EC8A01E6-6B4A-4E9C-BD03-CA03630B0240}]
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro Graphics Library [{5C713238-197E-4AC8-96F5-3322D21057AE}]
+[04/17/09,14:42:52] Setup.exe: ValidateAndCorrectTheInstallOrder()
+[04/17/09,14:42:52] Setup.exe: Attempted Order
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro 9.0 Professional - English [{9BAAE963-E16D-4E17-AFE6-1965F5AA0292}]
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro 9.0 Professional [{62352DD6-C0EC-4871-9A8E-C077609948C6}]
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro Samples [{87EB03B4-B603-4398-A83F-1D8490CF835A}]
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro Tools [{5A9EFC63-AB9B-40DD-A1B0-FDA1AE86E6B9}]
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro Shared Features [{EC8A01E6-6B4A-4E9C-BD03-CA03630B0240}]
+[04/17/09,14:42:52] Setup.exe: Visual FoxPro Graphics Library [{5C713238-197E-4AC8-96F5-3322D21057AE}]
+[04/17/09,14:42:52] Setup.exe: ISetupManager::RunLoadSetup() complete
+[04/17/09,14:42:52] Setup.exe: RunInstall()
+[04/17/09,14:42:52] Setup.exe: ISetupManager::RunInstallLists() starting
+[04/17/09,14:42:52] Setup.exe: CSetupManager::InstallSetupFiles() starting
+[04/17/09,14:42:52] Setup.exe: CreateDirectoryLayout()
+[04/17/09,14:42:52] vs70uimgr: Entering ShowSmallProgress() method.
+[04/17/09,14:42:53] Setup.exe: IsRunningUnattended
+[04/17/09,14:42:53] vs70uimgr: Entering DisplayProgressScreen() method.
+[04/17/09,14:42:53] Setup.exe: ISetupManager::RunInstallFromList(IP_PREINSTALL) starting
+[04/17/09,14:42:53] Setup.exe: ValidateAndCorrectTheInstallOrder()
+[04/17/09,14:42:53] Setup.exe: Attempted Order
+[04/17/09,14:42:53] Setup.exe: Visual FoxPro 9.0 Professional - English [{9BAAE963-E16D-4E17-AFE6-1965F5AA0292}]
+[04/17/09,14:42:53] Setup.exe: Visual FoxPro 9.0 Professional [{62352DD6-C0EC-4871-9A8E-C077609948C6}]
+[04/17/09,14:42:53] Setup.exe: Visual FoxPro Samples [{87EB03B4-B603-4398-A83F-1D8490CF835A}]
+[04/17/09,14:42:53] Setup.exe: Visual FoxPro Tools [{5A9EFC63-AB9B-40DD-A1B0-FDA1AE86E6B9}]
+[04/17/09,14:42:53] Setup.exe: Visual FoxPro Shared Features [{EC8A01E6-6B4A-4E9C-BD03-CA03630B0240}]
+[04/17/09,14:42:53] Setup.exe: Visual FoxPro Graphics Library [{5C713238-197E-4AC8-96F5-3322D21057AE}]
+[04/17/09,14:42:53] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:42:53] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:42:53] Setup.exe: GetGlobalCustomProperty({CDD00162-2E69-11D3-A829-00C04FB1799F})
+[04/17/09,14:42:53] Setup.exe: GetGlobalCustomProperty({6B9948CF-0275-4B0A-BD4C-BD51A98D9D1C})
+[04/17/09,14:42:53] Setup.exe: GetGlobalCustomProperty({A5F918AC-5E66-11D2-ACCA-00C04F8EEBA1})
+[04/17/09,14:42:53] Setup.exe: GetGlobalCustomProperty({A5F918AD-5E66-11D2-ACCA-00C04F8EEBA1})
+[04/17/09,14:42:53] Setup.exe: GetGlobalCustomProperty({A5F918AF-5E66-11D2-ACCA-00C04F8EEBA1})
+[04/17/09,14:42:53] Setup.exe: IsRunningUnattended
+[04/17/09,14:42:53] vs70uimgr: Entering GetActiveHWND() method.
+[04/17/09,14:42:53] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:42:53] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:42:53] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:42:53] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:42:53] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:42:54] Setup.exe: ISetupManager::RunInstallFromList(IP_PREINSTALL) completed
+[04/17/09,14:42:54] Setup.exe: ISetupManager::RunInstallFromList(IP_INSTALL) starting
+[04/17/09,14:42:54] Setup.exe: ValidateAndCorrectTheInstallOrder()
+[04/17/09,14:42:54] Setup.exe: Attempted Order
+[04/17/09,14:42:54] Setup.exe: Visual FoxPro 9.0 Professional - English [{9BAAE963-E16D-4E17-AFE6-1965F5AA0292}]
+[04/17/09,14:42:54] Setup.exe: Visual FoxPro 9.0 Professional [{62352DD6-C0EC-4871-9A8E-C077609948C6}]
+[04/17/09,14:42:54] Setup.exe: Visual FoxPro Samples [{87EB03B4-B603-4398-A83F-1D8490CF835A}]
+[04/17/09,14:42:54] Setup.exe: Visual FoxPro Tools [{5A9EFC63-AB9B-40DD-A1B0-FDA1AE86E6B9}]
+[04/17/09,14:42:54] Setup.exe: Visual FoxPro Shared Features [{EC8A01E6-6B4A-4E9C-BD03-CA03630B0240}]
+[04/17/09,14:42:54] Setup.exe: Visual FoxPro Graphics Library [{5C713238-197E-4AC8-96F5-3322D21057AE}]
+[04/17/09,14:42:54] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:42:54] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:42:54] Setup.exe: GetGlobalCustomProperty({A4421CB8-2DFF-4FB4-B59E-5E79F9DC09A0})
+[04/17/09,14:42:54] Visual FoxPro 9.0 Professional - English: MsiInstallProduct initiated with command line:  SUITEINTEGRATIONKEY="{025A882A-C8A2-4b3d-8583-FE9941C111A6}" VSEXTUI="1" SETUPWINDOW="66752" REINSTALLMODE="omus" INSTALLLEVEL="2" USERNAME="Pablo" REBOOT="Suppress" PIDKEY="W7YCJ2RRMDMMHGG3MB7CVBMYB" ALLUSERS="1" ADDLOCAL="VFP9_Professional,VFP_Samples,VFP_Tools,VFP_Shared_Features,VFP_Graphics_Library"  ARPINSTALLLOCATION="C:\Archivos de programa\Microsoft Visual FoxPro 9\" 
+[04/17/09,14:44:02] Setup.exe: AddGlobalCustomProperty
+[04/17/09,14:44:02] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:44:02] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:44:02] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:44:02] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:44:02] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:44:02] Setup.exe: ISetupManager::RunInstallFromList(IP_INSTALL) completed
+[04/17/09,14:44:02] Setup.exe: ISetupManager::RunSharedInstall starting
+[04/17/09,14:44:02] Setup.exe: ISetupManager::RunSharedInstall completed
+[04/17/09,14:44:02] Setup.exe: ISetupManager::RunInstallFromList(IP_POSTINSTALL) starting
+[04/17/09,14:44:02] Setup.exe: ValidateAndCorrectTheInstallOrder()
+[04/17/09,14:44:02] Setup.exe: Attempted Order
+[04/17/09,14:44:02] Setup.exe: Visual FoxPro 9.0 Professional - English [{9BAAE963-E16D-4E17-AFE6-1965F5AA0292}]
+[04/17/09,14:44:02] Setup.exe: Visual FoxPro 9.0 Professional [{62352DD6-C0EC-4871-9A8E-C077609948C6}]
+[04/17/09,14:44:02] Setup.exe: Visual FoxPro Samples [{87EB03B4-B603-4398-A83F-1D8490CF835A}]
+[04/17/09,14:44:03] Setup.exe: Visual FoxPro Tools [{5A9EFC63-AB9B-40DD-A1B0-FDA1AE86E6B9}]
+[04/17/09,14:44:03] Setup.exe: Visual FoxPro Shared Features [{EC8A01E6-6B4A-4E9C-BD03-CA03630B0240}]
+[04/17/09,14:44:03] Setup.exe: Visual FoxPro Graphics Library [{5C713238-197E-4AC8-96F5-3322D21057AE}]
+[04/17/09,14:44:03] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:44:03] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:44:03] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:44:03] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:44:03] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:44:03] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:44:03] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:44:03] Setup.exe: ISetupManager::RunInstallFromList(IP_POSTINSTALL) completed
+[04/17/09,14:44:03] Setup.exe: ISetupManager::RunInstallLists() completing
+[04/17/09,14:44:04] vs70uimgr: Entering RunningComponent() method.
+[04/17/09,14:44:04] Setup.exe: IsRunningUnattended
+[04/17/09,14:44:04] vs70uimgr: Entering DisplayFinal() method.
+[04/17/09,14:44:04] Setup.exe: GetGlobalCustomProperty({710A502B-4669-405C-A985-BA21545509BA})
+[04/17/09,14:44:04] vs70uimgr: ISetupManager::GetGlobalCustomProperty() failed to find global prop in CUIMgr::GetGlobalProperty()
+[04/17/09,14:44:04] Setup.exe: GetGlobalCustomProperty({47EAF7DE-458C-4C05-B3E1-82B9C563679B})
+[04/17/09,14:44:04] vs70uimgr: Entering PromptForReboot() method.
+[04/17/09,14:44:04] Setup.exe: GetGlobalCustomProperty({9AB7F66B-DBC6-4D44-8C09-E16F0EB162E7})
+[04/17/09,14:44:04] Setup.exe: IsRunningUnattended
+[04/17/09,14:47:51] vs70uimgr: Entering OnDestroy() Method.
+[04/17/09,14:47:51] VS70pgui: Destroying the Start Page
+[04/17/09,14:47:51] VS70pgui: Entered TermGDIResources method
+[04/17/09,14:47:51] VS70pgui: Entered COptionsPage::OnDestroy method
+[04/17/09,14:47:51] VS70pgui: Entered COptionsPage::TermGDIResources method
+[04/17/09,14:47:51] VS70pgui: Entered CPageHeaderDynamic::OnShowWindow method
+[04/17/09,14:47:51] VS70pgui: Entered CPageHeaderDynamic::OnDestroy method
+[04/17/09,14:47:51] Setup.exe: GetGlobalCustomProperty({710A502B-4669-405C-A985-BA21545509BA})
+[04/17/09,14:47:51] vs70uimgr: ISetupManager::GetGlobalCustomProperty() failed to find global prop in CUIMgr::GetGlobalProperty()
+[04/17/09,14:47:51] Setup.exe: GetGlobalCustomProperty({47EAF7DE-458C-4C05-B3E1-82B9C563679B})
+[04/17/09,14:47:51] Setup.exe: GetGlobalCustomProperty({0DA26FFA-E386-4638-B01C-F9E71776E985})
+[04/17/09,14:47:51] vs70uimgr: ISetupManager::GetGlobalCustomProperty() failed to find global prop in CUIMgr::GetGlobalProperty()
+[04/17/09,14:47:52] vs70uimgr: Entering Exit() method.
+[04/17/09,14:47:52] Setup.exe: SetReboot()
+[04/17/09,14:47:52] Setup.exe: UnloadSuiteComponents()

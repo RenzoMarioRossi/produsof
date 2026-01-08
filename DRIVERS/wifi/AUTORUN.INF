@@ -1,0 +1,3 @@
+[AUTORUN]
+open=bin\i386\shelexec inicio.html
+icon=logo.ico

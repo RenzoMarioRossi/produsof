@@ -1,0 +1,6 @@
+@ECHO OFF
+@ECHO.
+cls
+net use LPT2: \\MARIO-PC\POS-58A
+cls
+GEC.EXE

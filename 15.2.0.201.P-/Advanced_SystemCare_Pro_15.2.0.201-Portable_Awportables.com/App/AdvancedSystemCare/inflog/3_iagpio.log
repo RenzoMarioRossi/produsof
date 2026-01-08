@@ -1,0 +1,87 @@
+;/*++
+;
+;Copyright (c) 2009-2012 Intel Corporation All rights Reserved
+;
+;Module Name:
+;
+;    iagpio.inf
+;
+;Abstract:
+;    INF file for installing SoC GPIO Controller (INT33FF) driver
+;
+;Installation Notes:
+;    Right click iagpio.inf, choose "install" menu
+;
+;--*/
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider=%INTEL%
+DriverVer = 07/23/2018,20.100.1830.1
+PnPLockDown=1
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+; ================= Class section =====================
+
+[SourceDisksNames]
+1 = %DiskId1%,,,""
+
+[SourceDisksFiles]
+iagpio.sys  = 1,,
+
+;*****************************************
+; Install Section
+;*****************************************
+
+[Manufacturer]
+%INTEL%=Intel,NTamd64
+
+[Intel.NTamd64]
+%iagpio.DeviceDesc1%=iagpio_Device, ACPI\INT33FF
+
+[iagpio_Device.NT]
+AddProperty=WDTFSOCDeviceCategory 
+CopyFiles=Drivers_Dir
+Reboot
+
+[Drivers_Dir]
+iagpio.sys
+
+;-------------- Service installation
+[iagpio_Device.NT.Services]
+AddService = iagpio,%SPSVCINST_ASSOCSERVICE%, iagpio_Service_Inst
+
+; -------------- inteli2c driver install sections
+[iagpio_Service_Inst]
+DisplayName    = %iagpio.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START 
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\iagpio.sys
+Dependencies   = GPIOClx
+
+;
+;--- iagpio_Device Coinstaller installation ------
+;
+
+[Strings]
+SPSVCINST_ASSOCSERVICE= 0x00000002
+INTEL = "Intel Corporation"
+DiskId1 = "Intel Serial IO GPIO Controller Installation Disk #1"
+iagpio.SVCDESC = "Intel Serial IO GPIO Controller Driver"
+iagpio.DeviceDesc1 ="Intel Serial IO GPIO Controller"
+
+ 
+[WDTFSOCDeviceCategory]
+{5D078032-6378-437B-8DA5-9B32B7CA3FDD},2,7,,2
+
+
+
+;--------------------------------
+
+[PackageInfo]
+Name=iagpio.x64.100

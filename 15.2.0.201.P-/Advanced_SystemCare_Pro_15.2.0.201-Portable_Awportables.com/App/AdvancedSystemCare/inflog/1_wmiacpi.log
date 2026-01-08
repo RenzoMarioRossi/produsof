@@ -1,0 +1,64 @@
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%MSFT%
+DriverVer = 06/21/2006,10.0.19041.1
+
+[SourceDisksNames]
+3426=windows cd
+
+[SourceDisksFiles]
+wmiacpi.sys 		= 3426
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[ControlFlags]
+BasicDriverOk = *
+ExcludeFromSelect = *
+
+[Manufacturer]
+%MSFT%=Microsoft,NTamd64
+
+[Microsoft.NTamd64]
+%*pnp0c14.DeviceDesc% = WMIMAP_Inst,*pnp0c14
+%*pnp0c14.DeviceDesc% = WMIMAP_Inst,pnp0c14
+
+[WMIMAP_Inst.NT]
+Copyfiles = WmiAcpiCopyFiles
+
+[WmiAcpiCopyFiles]
+wmiacpi.sys,,,0x100
+
+[WMIMAP_Inst.NT.Services]
+AddService = WmiAcpi,%SPSVCINST_ASSOCSERVICE%,WMIMAP_Service_Inst
+
+[WMIMAP_Service_Inst]
+DisplayName    = %WMIMAP.SvcDesc%
+ServiceType    = %SERVICE_KERNEL_DRIVER%
+StartType      = %SERVICE_DEMAND_START%
+ErrorControl   = %SERVICE_ERROR_NORMAL%
+ServiceBinary  = %12%\wmiacpi.sys
+LoadOrderGroup = Extended Base
+
+[strings]
+; localizable strings
+MSFT                  = "Microsoft"
+*pnp0c14.DeviceDesc   = "Microsoft Windows Management Interface for ACPI"
+WMIMAP.SvcDesc        = "Microsoft Windows Management Interface for ACPI"
+
+; non-localizable strings
+SPSVCINST_TAGTOFRONT   = 0x00000003
+SPSVCINST_ASSOCSERVICE = 0x00000002
+SERVICE_KERNEL_DRIVER  = 1
+SERVICE_BOOT_START     = 0
+SERVICE_SYSTEM_START   = 1
+SERVICE_DEMAND_START   = 3
+SERVICE_ERROR_NORMAL   = 1
+SERVICE_ERROR_IGNORE   = 0
+SERVICE_ERROR_CRITICAL = 3
+REG_EXPAND_SZ          = 0x00020000
+REG_DWORD              = 0x00010001
+REG_SZ                 = 0x00000000
